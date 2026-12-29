@@ -1,0 +1,55 @@
+/* YummyDay V21 — profile layout; all scope limited to #profileModal. */
+#profileModal.yd-profile-modal-v21{--ydp-deep:#154c32;--ydp-green:#21834a;--ydp-pale:#f0f7ef;--ydp-border:#d9e8dc;--ydp-text:#244235;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ydp-text)}
+#profileModal.yd-profile-modal-v21 .modal-dialog{max-width:min(1250px,calc(100vw - 32px))}
+#profileModal.yd-profile-modal-v21 .modal-content{border:1px solid #dbe7dc;border-radius:19px;overflow:hidden;background:#f8fbf8;box-shadow:0 28px 75px #123f2c32}
+#profileModal.yd-profile-modal-v21 .yd-profile-v21-header{background:linear-gradient(105deg,#e9f5e9,#f9fcf7)!important;border-bottom:1px solid var(--ydp-border);padding:19px 26px;align-items:flex-start;gap:12px}
+#profileModal .yd-profile-v21-eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;color:#4c835c}
+#profileModal #profileTitle{font-size:22px;font-weight:800;color:var(--ydp-deep);line-height:1.4}
+#profileModal .yd-profile-v21-body{padding:22px 24px 28px;max-height:calc(100vh - 165px)}
+#profileModal #profileStatus:empty,#profileModal #profileAvatarStatus:empty,#profileModal #profilePasswordStatus:empty{display:none}
+#profileModal #profileStatus:not(:empty),#profileModal #profilePasswordStatus:not(:empty){padding:9px 12px;margin-bottom:12px;border-radius:9px;background:#eaf5ec}
+#profileModal .yd-profile-v21-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px;align-items:stretch;margin-bottom:20px}
+#profileModal .yd-profile-v21-card{background:#fff;border:1px solid var(--ydp-border);border-radius:16px;padding:23px;box-shadow:0 3px 18px #214d3410;min-width:0}
+#profileModal .yd-profile-v21-card-heading{display:flex;align-items:center;gap:10px;margin-bottom:21px}
+#profileModal .yd-profile-v21-card-heading h3{font-size:18px;font-weight:800;color:var(--ydp-deep);margin:0}
+#profileModal .yd-profile-v21-title-icon{width:37px;height:37px;border-radius:11px;display:inline-flex;justify-content:center;align-items:center;background:#e7f4e8;color:var(--ydp-deep);font-size:17px}
+#profileModal .yd-profile-v21-avatar-row{display:flex;gap:18px;align-items:center;padding:0 0 19px;margin-bottom:18px;border-bottom:1px solid #e5ede5}
+#profileModal .yd-profile-v21-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 80px;width:80px;height:80px;border-radius:50%;background:#e0f1e3;border:2px solid #b7d6be;font-size:27px;font-weight:800;color:var(--ydp-deep);overflow:hidden}
+#profileModal .yd-profile-v21-avatar img{width:100%;height:100%;object-fit:cover}
+#profileModal .yd-profile-v21-avatar-description{min-width:0}
+#profileModal .yd-profile-v21-avatar-description strong{display:block;color:var(--ydp-deep);font-size:14px}
+#profileModal .yd-profile-v21-avatar-description p{font-size:12px;color:#718276;margin:3px 0 10px;line-height:1.5}
+#profileModal .yd-profile-v21-upload{display:inline-flex;align-items:center;gap:8px;border:1px solid #a9d2b2;border-radius:9px;color:#22643c;padding:7px 12px;cursor:pointer;background:#f9fffa;font-size:12px;font-weight:700}
+#profileModal .yd-profile-v21-upload:hover{background:#e8f6e9}
+#profileModal .yd-profile-v21-fields{display:grid;gap:13px}
+#profileModal .form-label{display:block;margin-bottom:6px;color:#244c32;font-weight:750;font-size:12.5px}
+#profileModal .form-control{border:1px solid #cbded0;border-radius:10px;background:#fff;min-height:43px;padding:9px 12px;font-size:13px;color:#234535}
+#profileModal .form-control:focus{box-shadow:0 0 0 3px #35a15a24;border-color:#56ab6d}
+#profileModal .form-control:disabled{background:#f3f6f3;color:#6b7f70}
+#profileModal .yd-profile-v21-field-note{display:block;color:#718277;font-size:10.5px;line-height:1.5;margin-top:4px}
+#profileModal .yd-profile-v21-history-option{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid var(--ydp-border);background:#f6fbf5;border-radius:10px;cursor:pointer}
+#profileModal .yd-profile-v21-history-option strong{display:block;font-size:12.5px;color:#245737}
+#profileModal .yd-profile-v21-history-option small{display:block;color:#748477;font-size:11px;margin-top:2px}
+#profileModal .yd-profile-v21-history-option input{margin:2px 0 0;accent-color:#287b45;flex-shrink:0}
+#profileModal .yd-profile-v21-primary{background:linear-gradient(100deg,#16613a,#299354);border:0;color:#fff;display:inline-flex;justify-content:center;align-items:center;gap:9px;border-radius:10px;min-height:42px;padding:10px 20px;font-size:13px;font-weight:800;margin-top:16px;cursor:pointer;box-shadow:0 4px 12px #21683a20}
+#profileModal .yd-profile-v21-primary:hover{filter:brightness(1.07)}
+#profileModal .yd-profile-v21-primary:disabled{opacity:.65;cursor:wait}
+#profileModal .yd-profile-v21-intro{font-size:13px;color:#708373;line-height:1.7;margin:-3px 0 23px}
+#profileModal .yd-profile-v21-password-hint{font-size:11.5px;color:#637d6a;line-height:1.65;margin:12px 0 4px}
+#profileModal .yd-profile-v21-shelf{background:#fff;border:1px solid #dbe9dc;border-radius:15px;padding:19px 21px;margin-bottom:15px;box-shadow:0 3px 14px #214d340c}
+#profileModal .yd-profile-v21-shelf:first-of-type{background:linear-gradient(100deg,#f0f8ee,#fff)}
+#profileModal .yd-profile-v21-shelf-title{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+#profileModal .yd-profile-v21-shelf-title h3{font-size:17px;margin:0;color:#194d30;font-weight:800;line-height:1.5}
+#profileModal .yd-profile-v21-shelf-title h3 i{margin-right:7px;color:#3b9255}
+#profileModal #favoriteListTitle i{color:#d33e60}
+#profileModal .yd-profile-v21-count{font-size:13px;color:#66836d}
+#profileModal .yd-my-fav{background:#fff!important;border:1px solid #dfebe0;border-radius:11px;padding:10px;display:flex;align-items:center;gap:13px;margin-bottom:9px}
+#profileModal .yd-my-fav-img{width:64px;height:64px;object-fit:cover;border-radius:9px;flex-shrink:0}
+#profileModal .yd-my-fav-info{flex:1;min-width:0}
+#profileModal .yd-my-fav-info small{display:block;color:#697d6f;line-height:1.5}
+#profileModal .yd-my-fav-info .btn-link{color:#17603a;font-weight:700;text-align:left}
+#profileModal .history-list{max-height:210px;padding-left:21px;overflow:auto;margin-bottom:0}
+#profileModal .history-list li{line-height:1.7;padding:3px 0}
+#profileModal #deleteHistory{border-radius:9px}
+@media(max-width:800px){#profileModal .yd-profile-v21-grid{grid-template-columns:1fr}#profileModal .yd-profile-v21-body{padding:14px}#profileModal .yd-profile-v21-card{padding:18px}#profileModal .yd-profile-v21-header{padding:16px 18px}#profileModal .yd-profile-v21-shelf{padding:15px}}
+@media(max-width:430px){#profileModal .yd-profile-v21-avatar-row{align-items:flex-start;gap:12px}#profileModal .yd-profile-v21-avatar{flex-basis:62px;width:62px;height:62px;font-size:23px}#profileModal #profileTitle{font-size:19px}}

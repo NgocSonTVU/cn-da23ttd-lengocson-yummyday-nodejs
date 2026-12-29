@@ -1,0 +1,30 @@
+/* Nút yêu thích độc lập, không can thiệp vào CSS trang chủ hoặc trang chay. */
+.yd-fav-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #bad3bc;background:#fff;color:#24623f;border-radius:12px;min-width:46px;height:46px;padding:0 12px;font-size:26px;line-height:1;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;flex-shrink:0;box-shadow:0 2px 7px #163f2110}
+.yd-fav-btn:hover{background:#eff8e9;border-color:#7bab82;transform:translateY(-1px)}
+.yd-fav-btn:focus-visible{outline:3px solid #7bae8c;outline-offset:2px}
+.yd-fav-btn:disabled{opacity:.55;cursor:wait;transform:none}
+.yd-fav-btn.is-saved{background:#fff0ed;border-color:#efa69f;color:#d23745}
+.yd-fav-label{font-size:14px;line-height:1.25;font-weight:750}
+.yd-fav-btn.yd-fav-on-photo{position:absolute;z-index:3;right:12px;top:12px;width:42px;min-width:42px;height:42px;padding:0;background:#fffef9f0;border-radius:50%;box-shadow:0 4px 15px #102b2130}
+.page-home .home-food-card{position:relative}
+.yd-fav-actions{display:flex;align-items:stretch;gap:9px;margin-top:12px}
+.yd-fav-actions .detail-btn,.yd-fav-actions .detail{flex:1;min-width:0;margin:0!important;display:flex;align-items:center;justify-content:center}
+.yd-fav-actions .yd-fav-btn{margin:0}
+.yd-fav-nav{font-weight:750;white-space:nowrap;color:#125633!important}
+.page-home.yummyday-forest .navbar .yd-fav-nav{border:1px solid #c9dec7;border-radius:24px;padding:7px 11px!important;background:#f5f9ed;color:#195534!important;font-size:13px}
+.page-home.yummyday-forest .navbar .yd-fav-nav:hover{background:#e3efd8!important}
+.yd-fav-toast{position:fixed;z-index:99999;right:18px;bottom:24px;max-width:min(400px,calc(100vw - 36px));padding:13px 18px;border-radius:13px;background:#164c32;color:white;box-shadow:0 10px 28px #163c2870;font-size:14px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .18s,transform .18s}
+.yd-fav-toast.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.yd-fav-toast a{color:#fff4b3!important;font-weight:800;text-decoration:underline}
+.yd-my-fav{display:flex;align-items:center;gap:12px;border:1px solid #e0eadf;border-radius:13px;padding:9px;margin:8px 0;background:#f9fcf7}
+.yd-my-fav img{width:66px;height:66px;object-fit:cover;border-radius:10px;background:#edf4e8}
+.yd-my-fav-info{flex:1;min-width:0}
+.yd-my-fav-info button{color:#145437;font-weight:750;text-align:left;overflow-wrap:anywhere}
+.yd-my-fav-info small{display:block;color:#68776c}
+.yd-my-fav .yd-fav-btn{width:42px;min-width:42px;height:42px}
+.yd-fav-modal-section{background:#f5f9f1;border:1px solid #deeadd;border-radius:14px;padding:14px}
+.yd-fav-modal-section h3{margin:0 0 8px}
+.yd-fav-detail-actions{margin:12px 0 0}
+.yd-fav-detail-actions .yd-fav-btn{font-size:22px}
+@media(max-width:1100px){.page-home.yummyday-forest .navbar .yd-fav-nav span{display:none}}
+@media(max-width:640px){.yd-fav-actions .detail-btn,.yd-fav-actions .detail{font-size:13px}.yd-fav-btn.yd-fav-detail-button{max-width:100%;height:auto;min-height:46px}.yd-fav-label{font-size:13px}}

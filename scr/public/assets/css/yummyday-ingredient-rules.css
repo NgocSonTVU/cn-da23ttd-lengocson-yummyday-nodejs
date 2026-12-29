@@ -1,0 +1,13 @@
+/* Controls for editing recipe-ingredient rules, scoped to the Admin editor. */
+#editor #ingredientChoices.ing-grid {grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px;max-height:440px;padding:12px;background:#f7faf5;border:1px solid #c8ddcd}
+#editor .ing-choice {background:#fff;border:1px solid #d4e5d7;border-radius:12px;text-align:left;cursor:default;padding:10px;min-width:0}
+#editor .ing-choice:has(.pickIngredient:checked) {background:#eff8f0;border:2px solid #267046;box-shadow:0 3px 12px rgba(18,76,39,.09);padding:9px}
+#editor .ing-choice strong {font-size:13px;line-height:1.3;text-align:center;color:#143f28}
+#editor .ing-choice .photo {height:70px;background:#e7f2e7;max-width:100%}
+#editor .ing-choice .checkrow {justify-content:flex-start;color:#175735;font-weight:650;font-size:13px}
+#editor .ing-choice .input {width:100%;min-width:0;margin-top:5px;padding:7px 8px;font-size:13px;border:1px solid #cbded0;border-radius:8px;background:#fff}
+#editor .ing-choice .input:disabled {opacity:.52;background:#f0f3ef;cursor:not-allowed}
+#editor .ing-choice .ing-rule-caption {display:block;color:#456b51;font-size:11px;font-weight:700;margin-top:9px}
+#editor .ing-choice[hidden] {display:none!important}
+@media(max-width:620px){#editor #ingredientChoices.ing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){#editor #ingredientChoices.ing-grid{grid-template-columns:1fr}}

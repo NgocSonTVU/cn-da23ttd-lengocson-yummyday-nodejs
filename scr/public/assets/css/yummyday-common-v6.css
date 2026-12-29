@@ -1,0 +1,5 @@
+/* Sửa nhỏ nút đăng xuất và nút mở công thức đồng bộ tông xanh */
+body.page-home #logoutUser,body.page-home #auth-section .btn-outline-danger{border:1px solid #efd1ca!important;background:#fffdfa!important;border-radius:25px!important;color:#b6423b!important;font-size:13px!important;font-weight:650!important}
+body.page-home #auth-section .btn-warning{background:#237b42!important;border:1px solid #237b42!important;color:#fff!important;border-radius:13px!important;font-weight:700!important}
+body.page-home .recipe-card .detail-btn{background:#18603a!important;color:white!important;border-radius:22px!important}
+body.page-home .recipe-card .detail-btn:hover{background:#0d4f30!important}

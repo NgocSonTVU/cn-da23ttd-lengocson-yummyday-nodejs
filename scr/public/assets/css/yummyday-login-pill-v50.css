@@ -1,0 +1,83 @@
+/* YummyDay V50: Guest login button fits its label (all public navigation bars).
+   Scoped to guest-only markup; signed-in account badges and other menu items are unchanged.
+   Must load after V29/V45/V46/V46.1 CSS. */
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth):has(:is(.yd-shared-login,.btn-register)) {
+  --yd-bar-account: max-content;
+  grid-template-columns: var(--yd-bar-search) max-content !important;
+}
+
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register) {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: 100% !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  border: 1px solid #a9d5a7 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #f5faf1 0%, #e7f2e3 100%) !important;
+  color: #174b30 !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease !important;
+}
+
+/* Icon is drawn with CSS so dynamically generated homepage login links work unmodified. */
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register)::before {
+  content: '';
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='4'/%3E%3Cpath d='M4 21v-2.5c0-4.2 3.5-6.5 8-6.5s8 2.3 8 6.5V21H4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.5' r='4'/%3E%3Cpath d='M4 21v-2.5c0-4.2 3.5-6.5 8-6.5s8 2.3 8 6.5V21H4Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register):hover {
+  background: #2b873f !important;
+  border-color: #287c3c !important;
+  color: #fff !important;
+  box-shadow: 0 5px 13px rgba(25, 91, 49, .16) !important;
+  transform: none !important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register):active {
+  background: #17632e !important;
+  border-color: #17632e !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* On smaller displays, keep the complete search input on its own row and fit the button to its text. */
+@media (max-width: 1250px) {
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth):has(:is(.yd-shared-login,.btn-register)) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register) {
+    transition: none !important;
+  }
+}

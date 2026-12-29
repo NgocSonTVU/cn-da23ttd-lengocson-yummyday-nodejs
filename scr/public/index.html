@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="vi" class="yd-nav-stable-page">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YummyDay | Gợi ý món ngon từ nguyên liệu sẵn có</title>
+    <!-- Nhúng thư viện Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Nhúng FontAwesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Nhúng CSS của Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <style>
+        /* Tùy chỉnh màu sắc theo YummyDay */
+        :root {
+            --primary-yellow: #FFC107;
+            --dark-brown: #3E1E1E;
+            --light-cream: #FDF9F1;
+            --text-dark: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-cream);
+            color: var(--text-dark);
+        }
+        /* Header / Navbar */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        .navbar-brand {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2rem;
+            color: var(--primary-yellow) !important;
+            font-weight: bold;
+        }
+        .nav-link {
+            color: var(--text-dark);
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        .nav-link:hover { color: var(--primary-yellow); }
+        .search-bar { border-radius: 20px; }
+        .btn-register {
+            background-color: var(--dark-brown);
+            color: white;
+            border-radius: 20px;
+            padding: 5px 20px;
+        }
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--primary-yellow);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .hero-section h1 { font-weight: 800; font-size: 3rem; }
+        /* Hiệu ứng Liveshow Swiper */
+        .heroSwiper {
+            width: 100%;
+            padding: 40px 0 60px 0;
+        }
+        .heroSwiper .swiper-slide {
+            width: 280px; 
+            height: 350px;
+            transition: all 0.3s ease;
+            filter: brightness(0.6); 
+        }
+        .heroSwiper .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .heroSwiper .swiper-slide-active {
+            filter: brightness(1);
+            transform: scale(1.15); 
+            z-index: 10;
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: white !important;
+            background-color: rgba(0,0,0,0.4);
+            width: 45px !important; 
+            height: 45px !important;
+            border-radius: 50%;
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.2rem !important;
+            font-weight: bold;
+        }
+        /* Tùy chỉnh bảng Menu Dropdown */
+        .dropdown-menu.custom-dropdown-menu {
+            border: 3px solid var(--dark-brown);
+            border-radius: 15px;
+            padding: 10px 0;
+            margin-top: 15px;
+        }
+        .custom-dropdown-menu .dropdown-item {
+            color: var(--dark-brown);
+            font-weight: 500;
+            padding: 10px 25px;
+            transition: background-color 0.2s;
+        }
+        .custom-dropdown-menu .dropdown-item:hover {
+            background-color: var(--light-cream);
+            color: var(--dark-brown);
+            font-weight: bold;
+        }
+        .nav-item.dropdown .nav-link.show {
+            background-color: #F0EAE1;
+            border-radius: 20px;
+            color: var(--dark-brown);
+        }
+        /* Phần Gợi ý (Chọn nguyên liệu) */
+        .section-title { font-weight: 700; margin-bottom: 30px; position: relative; display: inline-block;}
+        .section-title::before {
+            content: '';
+            position: absolute;
+            width: 50px; height: 50px;
+            background-color: var(--primary-yellow);
+            border-radius: 50% 50% 0 50%;
+            top: -15px; left: -25px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+        .ingredient-circle {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .ingredient-item { text-align: center; margin-bottom: 20px; }
+        .ingredient-item input[type="checkbox"] { display: none; }
+        .ingredient-item input[type="checkbox"]:checked + label img {
+            border-color: var(--primary-yellow);
+            transform: scale(1.1);
+            box-shadow: 0 8px 16px rgba(255,193,7,0.4);
+        }
+        .ingredient-name { margin-top: 10px; font-weight: 600; display: block;}
+        /* Card kết quả món ăn */
+        .recipe-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .recipe-card:hover { transform: translateY(-5px); }
+        .recipe-card img { height: 200px; object-fit: cover; }
+        .badge-category { position: absolute; top: 15px; left: 15px; background-color: var(--dark-brown); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem;}
+        .btn-suggest {
+            background-color: var(--dark-brown);
+            color: white;
+            font-weight: bold;
+            padding: 12px 40px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        .btn-suggest:hover { background-color: #5a2e2e; color: white; transform: scale(1.05);}
+        /* Khối liên kết vàng */
+        .link-block {
+            background-color: var(--primary-yellow);
+            padding: 50px 0;
+            border-radius: 20px;
+            margin: 50px 0;
+        }
+        .link-item { color: var(--text-dark); text-decoration: none; display: block; margin-bottom: 10px; font-weight: 500;}
+        .link-item:hover { text-decoration: underline; font-weight: bold; }
+        /* Footer */
+        footer {
+            background-color: var(--dark-brown);
+            color: #ccc;
+            padding: 50px 0 20px 0;
+        }
+        footer h3 { font-family: 'Brush Script MT', cursive; color: white; font-size: 2.5rem;}
+        .social-icons a {
+            display: inline-block;
+            width: 40px; height: 40px;
+            background-color: #111;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        /* Tùy chỉnh Slider nguyên liệu gọn gàng giống web thật */
+        .ingredientSwiper {
+            padding: 20px 40px;
+        }
+        .ingredientSwiper .swiper-slide {
+            width: 120px !important; /* Cố định chiều rộng mỗi ô nguyên liệu */
+            text-align: center;
+        }
+        /* Nút mũi tên trượt nguyên liệu */
+        .ingredientSwiper .swiper-button-next, 
+        .ingredientSwiper .swiper-button-prev {
+            color: var(--dark-brown) !important;
+            background-color: white;
+            width: 35px !important;
+            height: 35px !important;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            border: 1px solid #eee;
+        }
+        .ingredientSwiper .swiper-button-next:after, 
+        .ingredientSwiper .swiper-button-prev:after {
+            font-size: 0.9rem !important;
+            font-weight: bold;
+        }
+        /* Nâng cấp YummyDay: công thức, đánh giá và lịch sử */
+        .ingredient-item { position: relative; }
+        .ingredient-item input[type="checkbox"] {
+            position: absolute; width: 1px; height: 1px;
+            opacity: 0; overflow: hidden; padding: 0;
+        }
+        .ingredient-item input[type="checkbox"]:focus-visible + label .ingredient-circle {
+            outline: 3px solid #3E1E1E; outline-offset: 4px;
+        }
+        .ingredient-circle { display:block; margin: 0 auto; }
+        .ingredient-item input[type="checkbox"]:checked + label .ingredient-circle {
+            border-color: #FFC107; transform: scale(1.07);
+            box-shadow: 0 4px 18px rgba(255, 193, 7, .65);
+        }
+        .heroSwiper .swiper-slide { position:relative; }
+        .heroSwiper .swiper-slide .hero-caption {
+            position:absolute; left:8px; right:8px; bottom:8px;
+            padding:10px; color:white; border-radius:0 0 12px 12px;
+            font-weight:700; background:linear-gradient(transparent,rgba(0,0,0,.75));
+            text-shadow:0 1px 3px #111;
+        }
+        .heroSwiper .swiper-slide button { display:block; border:0; padding:0; background:none; height:100%; width:100%; }
+        .recipe-card .card-img-top { width:100%; height:220px; object-fit:cover; }
+        .recipe-card .card-body { display:flex; flex-direction:column; }
+        .recipe-card .detail-btn { background:#3E1E1E; color:white; border-radius:24px; font-weight:700; }
+        .recipe-card .detail-btn:hover { background:#5d3333; color:white; }
+        .recipe-card .detail-btn:focus-visible { outline:3px solid #ffc107; }
+        .match-progress { height:7px; background:#f3e9d0; border-radius:8px; overflow:hidden; }
+        .match-progress > div { height:100%; background:#ffbd0b; }
+        .latest-recipe { border:1px solid #eddfc0; background:white; border-radius:14px; overflow:hidden; height:100%; }
+        .latest-recipe img { height:165px; width:100%; object-fit:cover; }
+        .latest-recipe button { border:0; background:none; text-align:left; color:#3E1E1E; font-weight:750; padding:12px 15px; width:100%; }
+        .latest-recipe button:hover { text-decoration:underline; }
+        .detail-cover { width:100%; max-height:285px; object-fit:cover; border-radius:12px; }
+        .detail-instructions { white-space:pre-line; line-height:1.85; background:#fff9ed; border:1px solid #f2e6c8; padding:18px; border-radius:12px; }
+        .detail-ingredient { display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #eee6d7; padding:9px 0; gap:12px; }
+        .review-item { background:#faf8f3; border-radius:12px; padding:13px; margin-bottom:9px; }
+        .review-item p { white-space:pre-wrap; overflow-wrap:anywhere; }
+        .review-stars { color:#df9c00; letter-spacing:2px; font-size:18px; }
+        .recipe-modal .modal-header { background:#fff4d4; }
+        .history-list { max-height:180px; overflow:auto; padding-left:18px; }
+        #profileStatus, #reviewStatus { min-height:24px; }
+        .selected-counter { font-size:14px; color:#755021; }
+        @media (max-width: 576px) {
+            .hero-section h1 { font-size:2rem; }
+            .heroSwiper .swiper-slide { width:200px; height:270px; }
+            .ingredientSwiper { padding:15px 20px !important; }
+            .content-search { flex-wrap:wrap; }
+        }
+
+        /* Banner đếm món: cùng tông xanh rừng với YummyDay */
+        /* YUMMYDAY_PAGINATION_V62 */
+        .yd-method-pagination[hidden] { display: none !important; }
+        .yd-method-pagination { margin: 34px auto 0; text-align: center; }
+        .yd-method-page-status { color: #496657; margin-bottom: 12px; font-size: .94rem; }
+        .yd-method-page-buttons { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+        .yd-method-page-buttons button { min-width: 42px; min-height: 42px; padding: 7px 13px; border: 1px solid #cbded0; background: #fff; color: #18573b; border-radius: 12px; font-weight: 700; transition: background-color .15s, color .15s; }
+        .yd-method-page-buttons button:hover:not(:disabled) { background: #e8f4ec; }
+        .yd-method-page-buttons button[aria-current="page"] { background: #17643f; color: white; border-color: #17643f; }
+        .yd-method-page-buttons button:focus-visible { outline: 3px solid #e6ad38; outline-offset: 2px; }
+        .yd-method-page-buttons button:disabled { opacity: .4; cursor: not-allowed; }
+        .yd-method-page-ellipsis { color: #627568; padding: 0 3px; }
+        @media (max-width: 450px) { .yd-method-page-buttons { gap: 5px; } .yd-method-page-buttons button { min-width: 35px; min-height: 39px; padding: 6px 9px; } }
+        #methodCountBanner.method-count-banner {
+            position: relative;
+            isolation: isolate;
+            background: linear-gradient(112deg, #17482f 0%, #1d573b 58%, #266547 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: 25px 236px 26px 30px;
+            margin-bottom: 30px;
+            min-height: 132px;
+            overflow: visible;
+            box-shadow: 0 8px 22px rgba(22, 72, 47, 0.12);
+        }
+        #methodCountBanner[hidden] { display: none !important; }
+        #methodCountBanner .method-banner-copy { position: relative; z-index: 1; }
+        #methodCountTitle {
+            font-size: clamp(1.25rem, 2vw, 1.82rem);
+            line-height: 1.25;
+            color: #fff;
+        }
+        #methodCountDetail {
+            color: #ffdc82;
+            font-weight: 500;
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+        #methodCountBanner .method-banner-mascot {
+            position: absolute;
+            z-index: 2;
+            width: 208px;
+            height: auto;
+            right: 24px;
+            bottom: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 4px 0 rgba(8, 43, 23, .12));
+        }
+        @media (max-width: 575.98px) {
+            #methodCountBanner.method-count-banner {
+                border-radius: 14px;
+                padding: 19px 117px 19px 17px;
+                min-height: 137px;
+            }
+            #methodCountTitle { font-size: 1.18rem; }
+            #methodCountDetail { font-size: .84rem; line-height: 1.4; }
+            #methodCountBanner .method-banner-mascot { width: 120px; right: 0; }
+        }
+
+    </style>
+    <link rel="stylesheet" href="/assets/css/yummyday-forest-theme.css?v=4">
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-explorer.css?v=1">
+  <link rel="stylesheet" href="/assets/css/yummyday-home-modern.css?v=6">
+  <link rel="stylesheet" href="/assets/css/yummyday-favorites.css?v=1">
+  <link rel="stylesheet" href="/assets/css/yummyday-recipe-directory.css?v=5">
+
+    <!-- YummyDay: dong bo thanh menu trang chu voi Mon chay / Dung cu bep.
+         Chi can chinh CSS; giu nguyen menu, dang nhap, yeu thich va JavaScript. -->
+    <style id="yummyday-navbar-alignment-v1">
+    /* Mot hang tren desktop, mau kem/xanh, co du khong gian cho nut Yeu thich. */
+    @media (min-width:1171px) {
+      body.page-home .navbar > .container {
+        width:calc(100% - 44px) !important;
+        max-width:1560px !important;
+        padding-left:0 !important;
+        padding-right:0 !important;
+        display:flex !important;
+        flex-wrap:nowrap !important;
+        justify-content:space-between !important;
+        align-items:center !important;
+        gap:clamp(8px,1vw,18px) !important;
+      }
+      body.page-home .navbar .navbar-brand {
+        margin:0 !important;
+        padding:0 !important;
+        flex:0 0 auto !important;
+        white-space:nowrap !important;
+        font-size:30px !important;
+      }
+      body.page-home .navbar .navbar-collapse {
+        display:flex !important;
+        flex:0 0 auto !important;
+        width:auto !important;
+        min-width:0 !important;
+        margin:0 auto !important;
+        padding:0 !important;
+        justify-content:center !important;
+      }
+      body.page-home .navbar .navbar-nav {
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        flex-wrap:nowrap !important;
+        gap:clamp(0px,.35vw,6px) !important;
+        width:max-content !important;
+      }
+      body.page-home .navbar .navbar-nav > .nav-item {flex:0 0 auto !important;min-width:0 !important;}
+      body.page-home .navbar .navbar-nav .nav-link {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        gap:7px !important;
+        white-space:nowrap !important;
+        word-break:normal !important;
+        overflow-wrap:normal !important;
+        line-height:1.3 !important;
+        margin:0 !important;
+        padding:11px clamp(9px,.75vw,14px) !important;
+        min-width:max-content !important;
+      }
+      body.page-home .navbar #auth-section {
+        display:flex !important;
+        flex:0 1 auto !important;
+        flex-wrap:nowrap !important;
+        align-items:center !important;
+        justify-content:flex-end !important;
+        min-width:0 !important;
+        gap:clamp(5px,.5vw,9px) !important;
+        margin:0 !important;
+      }
+      body.page-home .navbar #auth-section > * {flex-shrink:0 !important;margin:0 !important;white-space:nowrap !important;}
+      body.page-home .navbar #auth-section #headerSearchForm {
+        width:clamp(175px,14vw,232px) !important;
+        flex:0 1 clamp(175px,14vw,232px) !important;
+        min-width:160px !important;
+      }
+      body.page-home .navbar #auth-section #headerSearchInput {min-width:0 !important;}
+      body.page-home .navbar #auth-section #openProfile {max-width:138px;overflow:hidden;text-overflow:ellipsis;}
+      body.page-home .navbar #auth-section .yd-fav-nav {white-space:nowrap !important;}
+    }
+    @media (min-width:1171px) and (max-width:1370px) {
+      body.page-home .navbar > .container {width:calc(100% - 28px) !important;gap:7px !important;}
+      body.page-home .navbar .navbar-brand {font-size:26px !important;}
+      body.page-home .navbar .navbar-nav .nav-link {font-size:13.5px !important;padding:9px 8px !important;}
+      body.page-home .navbar #auth-section {gap:5px !important;}
+      body.page-home .navbar #auth-section #headerSearchForm {width:165px !important;flex-basis:165px !important;min-width:150px !important;}
+      body.page-home .navbar #auth-section .btn {font-size:12.5px !important;padding:7px 9px !important;}
+      body.page-home .navbar #auth-section #openProfile {max-width:110px;}
+    }
+    /* Man hinh hep: menu thu gon thanh nut, khong ep chu xuong dong. */
+    @media (max-width:1170px) {
+      body.page-home .navbar > .container {
+        width:calc(100% - 28px) !important;
+        max-width:100% !important;
+        display:flex !important;
+        flex-wrap:wrap !important;
+        align-items:center !important;
+        gap:10px !important;
+      }
+      body.page-home .navbar .navbar-brand {margin-right:auto !important;white-space:nowrap !important;}
+      body.page-home .navbar.navbar-expand-lg .navbar-toggler {display:block !important;order:1;}
+      body.page-home .navbar.navbar-expand-lg .navbar-collapse {display:none !important;order:3;flex:0 0 100% !important;width:100% !important;}
+      body.page-home .navbar.navbar-expand-lg .navbar-collapse.show {display:block !important;}
+      body.page-home .navbar .navbar-nav {align-items:stretch !important;width:100% !important;}
+      body.page-home .navbar .navbar-nav .nav-link {white-space:nowrap !important;word-break:normal !important;}
+      body.page-home .navbar #auth-section {order:2;display:flex !important;flex-wrap:wrap !important;gap:5px;justify-content:flex-end !important;}
+      body.page-home .navbar #auth-section > * {white-space:nowrap !important;}
+    }
+    @media (max-width:690px) {
+      body.page-home .navbar #auth-section {flex:0 0 100% !important;justify-content:center !important;}
+      body.page-home .navbar .navbar-brand {font-size:26px !important;}
+    }
+    </style>
+<style id="ydf-footer-style-inline-20261127">
+/* YummyDay footer 2026 - xanh rung/kem dong bo trang chu, 3 cot. */
+body footer.ydf-footer {
+  margin: 0 !important;
+  padding: 48px 0 0 !important;
+  background: linear-gradient(115deg, #103e2b 0%, #195238 54%, #0e3827 100%) !important;
+  color: #fffdf2 !important;
+  border-top: 3px solid #367856;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body footer.ydf-footer .ydf-container { max-width: 1330px; margin:0 auto; padding:0 26px; }
+body footer.ydf-footer .ydf-grid {
+  display:grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0;
+  align-items:start;
+}
+body footer.ydf-footer .ydf-column { min-width:0; padding:4px 43px 19px; }
+body footer.ydf-footer .ydf-column:first-child { padding-left:0; }
+body footer.ydf-footer .ydf-column:last-child { padding-right:0; }
+body footer.ydf-footer .ydf-column + .ydf-column {
+  border-left:1px solid rgba(218,242,222,.23);
+}
+body footer.ydf-footer .ydf-brand {
+  display:inline-flex; align-items:center; margin:0 0 17px;
+  min-height:47px; min-width:176px; text-decoration:none;
+}
+body footer.ydf-footer .ydf-brand img {
+  display:none; max-height:49px; width:min(200px,100%); object-fit:contain;
+  object-position:left center;
+  filter:brightness(0) invert(1);
+}
+body footer.ydf-footer .ydf-logo-fallback {
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-style:italic;font-size:36px;font-weight:900;line-height:1.1;
+  letter-spacing:-1.5px;color:#fffaf1;
+}
+body footer.ydf-footer .ydf-logo-fallback span { color:#bfe4a1; }
+body footer.ydf-footer .ydf-slogan {
+  margin:0 0 16px !important;
+  font-size:18px !important;
+  color:#fff !important;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+body footer.ydf-footer .ydf-slogan span { color:#cce5b3; }
+body footer.ydf-footer .ydf-values { display:grid; gap:8px; }
+body footer.ydf-footer .ydf-values p {
+  color:#e4efe3 !important; font-size:15px !important; margin:0 !important;
+  line-height:1.68 !important;
+}
+body footer.ydf-footer .ydf-values strong { color:#fff; font-weight:750; }
+body footer.ydf-footer .ydf-heading {
+  margin:1px 0 24px !important; color:#fff !important;
+  font-size:19px !important; letter-spacing:0; line-height:1.4;
+  font-weight:800;
+}
+body footer.ydf-footer .ydf-contact-list { display:grid;gap:17px; }
+body footer.ydf-footer .ydf-contact-item {
+  display:flex; gap:13px; align-items:flex-start;
+  min-width:0; color:#e9f4e8 !important;
+  font-size:15px !important; text-decoration:none !important; line-height:1.63;
+}
+body footer.ydf-footer .ydf-contact-icon {
+  flex:0 0 19px; color:#eaf6e5; margin-top:1px; text-align:center;
+}
+body footer.ydf-footer a.ydf-contact-item:hover span:last-child,
+body footer.ydf-footer .ydf-policy a:hover {color:#d7f0a8 !important;}
+body footer.ydf-footer .ydf-social {
+  display:flex; gap:12px; flex-wrap:wrap; margin:0 0 22px;
+}
+body footer.ydf-footer .ydf-social a {
+  display:flex; width:44px;height:44px; align-items:center; justify-content:center;
+  border-radius:12px; border:1px solid rgba(255,255,255,.08);
+  background:#0c3526; color:white !important; font-size:19px !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition: transform .18s ease,background .18s ease,box-shadow .18s ease;
+  text-decoration:none !important;
+}
+body footer.ydf-footer .ydf-social a:hover,
+body footer.ydf-footer .ydf-social a:focus-visible {
+  transform:translateY(-3px); background:#267d4d;
+  box-shadow:0 9px 16px rgba(0,0,0,.2);
+}
+body footer.ydf-footer .ydf-policy { display:grid; gap:9px; }
+body footer.ydf-footer .ydf-policy a {
+  color:#eaf4e9 !important; font-size:15px !important;
+  line-height:1.5; text-decoration:none !important;
+  width:fit-content; max-width:100%;
+  transition:color .2s ease;
+}
+body footer.ydf-footer .ydf-bottom {
+  margin-top:25px; padding:19px 0 23px;
+  border-top:1px solid rgba(218,242,222,.27);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; color:#d7e9d8;
+}
+body footer.ydf-footer .ydf-bottom p,
+body footer.ydf-footer .ydf-bottom span {
+  margin:0 !important; font-size:13px !important;
+  color:#d7e9d8 !important; line-height:1.45;
+}
+body footer.ydf-footer a:focus-visible {outline:2px solid #d6eda6;outline-offset:3px;}
+@media(max-width:1020px){
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr 1fr;gap:28px 12px;}
+  body footer.ydf-footer .ydf-column {padding:0 26px 10px;}
+  body footer.ydf-footer .ydf-column:first-child {padding-left:0;}
+  body footer.ydf-footer .ydf-column:nth-child(3) {border-left:0;padding-left:0;}
+  body footer.ydf-footer .ydf-column:last-child {padding-right:0;}
+}
+@media(max-width:650px){
+  body footer.ydf-footer {padding-top:34px !important;}
+  body footer.ydf-footer .ydf-container {padding:0 22px;}
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr;gap:24px;}
+  body footer.ydf-footer .ydf-column,
+  body footer.ydf-footer .ydf-column:first-child,
+  body footer.ydf-footer .ydf-column:nth-child(3),
+  body footer.ydf-footer .ydf-column:last-child {
+    padding:0 0 21px;border-left:0;
+    border-bottom:1px solid rgba(218,242,222,.19);
+  }
+  body footer.ydf-footer .ydf-column + .ydf-column {border-left:0 !important;padding-left:0 !important;}
+  body footer.ydf-footer .ydf-heading {margin-bottom:14px !important;}
+  body footer.ydf-footer .ydf-values p,
+  body footer.ydf-footer .ydf-contact-item,
+  body footer.ydf-footer .ydf-policy a {font-size:14px !important;}
+  body footer.ydf-footer .ydf-bottom {flex-direction:column;text-align:center;margin-top:0;padding:17px 0 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  body footer.ydf-footer .ydf-social a {transition:none;}
+}
+
+body footer.ydf-footer .ydf-contact-icon svg {display:block;}
+body footer.ydf-footer .ydf-social svg {display:block;}
+
+/* Footer dùng chung mọi trang: index, Món chay, Dụng cụ bếp. */
+body footer.ydf-footer {display:block; width:100%; clear:both; position:relative; z-index:1; box-sizing:border-box;}
+body footer.ydf-footer *, body footer.ydf-footer *::before, body footer.ydf-footer *::after {box-sizing:border-box;}
+body footer.ydf-footer .ydf-column .ydf-contact-item {overflow-wrap:anywhere;}
+body footer.ydf-footer .ydf-brand {gap:0;}
+body footer.ydf-footer .ydf-brand img {max-width:202px; height:auto;}
+@media(max-width:650px){body footer.ydf-footer .ydf-social a{width:42px;height:42px;}}
+</style>
+  <link rel="stylesheet" href="/assets/css/yummyday-typography-unified.css?v=20261127b">
+  <link rel="stylesheet" href="/assets/css/yummyday-banner-600.css?v=6002">
+  <link rel="stylesheet" href="/assets/css/yummyday-smart-recommendations.css?v=10">
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-catalog.css?v=20261127">
+  <!-- YUMMYDAY_INGREDIENT_SIDEBAR_V2 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-sidebar-v2.css?v=2">
+  <!-- YUMMYDAY_INGREDIENT_WIDE_CATEGORIES_V3 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-wide-v3.css?v=3">
+  <!-- YUMMYDAY_INGREDIENT_CIRCLES_V4 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-circles-v4.css?v=4">
+  <!-- YUMMYDAY_INGREDIENT_SEVEN_V5 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-ingredient-seven-v5.css?v=5">
+<link rel="stylesheet" href="/assets/css/yummyday-font-consistency-v2.css?v=2">
+  <link rel="stylesheet" href="/assets/css/yummyday-recipe-green-v1.css?v=1" data-yd-recipe-green-v1>
+  <link rel="stylesheet" href="/assets/css/yummyday-common-v6.css?v=6">
+<!-- YUMMYDAY_RESPONSIVE_V12 -->
+<link rel="stylesheet" href="/assets/css/yummyday-responsive-v12.css?v=12">
+<link rel="stylesheet" href="/assets/css/yummyday-be-vietnam-pro-v17.css?v=17">
+<link rel="stylesheet" href="/assets/css/yummyday-public-cms-v17.css?v=17">
+<script defer src="/assets/js/yummyday-public-cms-v28.js?v=28"></script>
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v19.css?v=19">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v20.css?v=20">
+<link rel="stylesheet" href="/assets/css/yummyday-profile-v21.css?v=21">
+<link rel="stylesheet" href="/assets/css/yummyday-footer-v27.css?v=28">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-wave-v30.css?v=30">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-wave-v31.css?v=31">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v27.css?v=28">
+  <link rel="stylesheet" href="/assets/css/yummyday-pages-v28.css?v=28">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-stable-v29.css?v=29">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-global-v34.css?v=34">
+<link rel="stylesheet" href="/assets/css/yummyday-identity-v45.css?v=45">
+  <!-- YUMMYDAY_HERO_TEXT_V49 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-hero-text-v49.css?v=49">
+  <link rel="stylesheet" href="/assets/css/yummyday-login-pill-v50.css?v=50">
+<!-- YUMMYDAY_FONT_MENU_V52 -->
+<link rel="stylesheet" href="/assets/css/yummyday-menu-chu-lon-v52.css?v=52">
+  <!-- YUMMYDAY_V53_INSTALLED -->
+  <link rel="stylesheet" href="/assets/css/yummyday-cooking-v53.css?v=54">
+<link rel="stylesheet" href="/assets/css/yummyday-feedback-v57.css?v=57">
+  <!-- YUMMYDAY_V61_SEARCH_CSS -->
+  <link rel="stylesheet" href="/assets/css/yummyday-search-suggest-v61.css?v=61.0.0">
+</head>
+<body class="yummyday-forest page-home">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top yd-nav-stable" id="ydHomeHeader" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="YummyDay – Trang chủ"><img class="yd-nav-logo" src="/assets/images/yummyday-logo-v19.png" alt="YummyDay" width="180" height="48"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link border rounded-pill px-3" href="/index.html"><i class="fa fa-house" aria-hidden="true"></i> Trang chủ</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle px-3" href="#" id="monNgonDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Món ngon
+                        </a>
+                        <ul class="dropdown-menu custom-dropdown-menu shadow" aria-labelledby="monNgonDropdown">
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="all"><span class="yd-method-icon" aria-hidden="true">◈</span>Tất cả món ăn</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="kho"><span class="yd-method-icon" aria-hidden="true">♨</span>Kho</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="chien"><span class="yd-method-icon" aria-hidden="true">◉</span>Chiên</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="xao"><span class="yd-method-icon" aria-hidden="true">✦</span>Xào</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="nuong"><span class="yd-method-icon" aria-hidden="true">♨</span>Nướng</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="goi"><span class="yd-method-icon" aria-hidden="true">❀</span>Gỏi/nộm</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="canh"><span class="yd-method-icon" aria-hidden="true">♧</span>Canh/súp</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="hap"><span class="yd-method-icon" aria-hidden="true">♨</span>Hấp</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="lau"><span class="yd-method-icon" aria-hidden="true">♨</span>Lẩu</a></li>
+                            <li><a class="dropdown-item" href="#result-section" data-cooking-method="khac"><span class="yd-method-icon" aria-hidden="true">▦</span>Cách chế biến khác</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="mon-chay.html">Món chay</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dung-cu-bep.html">Dụng cụ bếp</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gioi-thieu.html">Giới thiệu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="lien-he.html"><i class="fa fa-phone" aria-hidden="true"></i> Liên hệ</a></li>
+                </ul>
+            </div>
+            <!-- Khu vực tài khoản -->
+            <div class="d-flex align-items-center" id="auth-section">
+                <!-- Nội dung được sinh tự động bằng JS -->
+            </div>
+        </div>
+    </nav>
+    <!-- Banner ảnh nguyên liệu toàn khung, đồng bộ menu YummyDay tông kem và xanh -->
+    <section class="hero-section modern-hero" aria-labelledby="homeHeroTitle">
+      <div class="modern-hero-photo" aria-hidden="true"><img src="images/yummyday-hero-tuoi-moi.jpg" alt=""></div>
+      <div class="modern-hero-fade" aria-hidden="true"></div>
+      <div class="container modern-hero-inner">
+        <div class="modern-hero-copy">
+          <span class="modern-hero-kicker"><span class="modern-hero-kicker-dot" aria-hidden="true"></span> YUMMYDAY · CẢM HỨNG VÀO BẾP</span>
+          <h1 id="homeHeroTitle"><span class="modern-headline-first">Từ nguyên liệu quen thuộc</span><span class="modern-headline-second">đến bữa ăn ngon</span></h1>
+          <p>Chọn nguyên liệu bạn đang có, YummyDay sẽ gợi ý những công thức phù hợp cho bữa cơm gia đình.</p>
+          <div class="hero-benefits" aria-label="Điểm nổi bật"><span><i class="fa-solid fa-check" aria-hidden="true"></i> Dễ tìm công thức</span><span><i class="fa-solid fa-check" aria-hidden="true"></i> Nguyên liệu gần gũi</span><span><i class="fa-solid fa-check" aria-hidden="true"></i> Gợi ý phù hợp</span></div>
+        </div>
+      </div>
+    </section>
+    <!-- Khám phá theo sở thích (Chọn nguyên liệu dạng Swiper Slider) -->
+    <section class="container modern-ingredients" id="ingredientSuggestions">
+      <div class="modern-ingredients-inner">
+        <div class="text-center mb-4">
+            <h2 class="section-title">Gợi ý món từ nguyên liệu bạn có</h2>
+            <p class="text-muted">Chọn nguyên liệu đang có trong bếp để tìm món ngon dễ làm hôm nay.</p>
+        </div>
+        <!-- YUMMYDAY_INGREDIENT_CATALOG_V1: duyệt nguyên liệu theo nhóm, vẫn đọc /api/ingredients từ MySQL -->
+        <div class="yd-ing-catalog" id="ydIngredientCatalog">
+          <div class="yd-ing-toolbar">
+            <label class="yd-ing-search-wrap" for="ydIngredientSearchInput">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" id="ydIngredientSearchInput" placeholder="Tìm nguyên liệu: thịt, cá, nấm, rau..." autocomplete="off" aria-label="Tìm nguyên liệu trong tất cả nhóm">
+            </label>
+            <span class="yd-ing-visible-count" id="ydIngredientVisibleCount" aria-live="polite">Đang tải nguyên liệu...</span>
+          </div>
+          <div class="yd-ing-categories" id="ydIngredientCategories" role="group" aria-label="Phân loại nguyên liệu"></div>
+          <div class="yd-ing-list" id="ingredients-list" aria-label="Danh sách nguyên liệu">
+            <p class="yd-ing-empty">Đang lấy danh sách nguyên liệu...</p>
+          </div>
+          <div class="yd-ing-more-row"><button id="ydIngredientMore" class="yd-ing-more" type="button" hidden>Xem tất cả nguyên liệu ↓</button></div>
+          <div id="ydIngredientPicked" class="yd-ing-picked" aria-live="polite"></div>
+        </div>
+        <div class="text-center mt-3 selected-counter" id="selectedCount" aria-live="polite">Bạn chưa chọn nguyên liệu nào.</div>
+        <div class="text-center mt-3">
+             <button class="btn btn-suggest shadow" id="suggestButton" onclick="suggestRecipes()"><i class="fa fa-magic me-2"></i> Gợi ý món ăn ngay!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kết quả gợi ý -->
+    <section class="container py-5" id="result-section" style="display: none;">
+      <!-- Banner danh mục: màu xanh YummyDay, số lượng lấy từ MySQL -->
+      <div id="methodCountBanner" class="method-count-banner" hidden>
+        <div class="method-banner-copy">
+          <h2 class="fw-bold mb-2" id="methodCountTitle"></h2>
+          <p id="methodCountDetail" class="mb-0"></p>
+        </div>
+        <img src="/images/yummyday-dau-bep-vui.png" class="method-banner-mascot"
+             alt="" aria-hidden="true" decoding="async" width="208" height="169">
+      </div>
+      <h3 class="section-title mb-2" id="resultHeading">Gợi ý thực đơn hôm nay</h3>
+      <p class="text-muted mb-2" id="resultSubheading">Khám phá những món ăn từ nguyên liệu bạn đang có.</p>
+      <p class="text-muted mb-4" id="resultNotice" role="status" aria-live="polite"></p>
+      <div id="ydSmartPanel" hidden aria-label="Bộ lọc gợi ý theo nguyên liệu">
+        <div class="yd-smart-overview" id="ydSmartOverview" aria-live="polite"></div>
+        <div class="yd-smart-filters" id="ydSmartFilters" role="group" aria-label="Lọc món theo mức độ phù hợp">
+          <button class="yd-smart-filter is-active" type="button" data-smart-filter="all" aria-pressed="true">Tất cả <span class="yd-smart-filter-count" data-smart-count="all"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="ready" aria-pressed="false">✓ Nấu ngay <span class="yd-smart-filter-count" data-smart-count="ready"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="near" aria-pressed="false">Thiếu 1–2 <span class="yd-smart-filter-count" data-smart-count="near"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="more" aria-pressed="false">Cần bổ sung thêm <span class="yd-smart-filter-count" data-smart-count="more"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="tools" aria-pressed="false" hidden>Thiếu dụng cụ <span class="yd-smart-filter-count" data-smart-count="tools"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="alternatives" aria-pressed="false">Có nguyên liệu thay thế <span class="yd-smart-filter-count" data-smart-count="alternatives"></span></button>
+          <button class="yd-smart-filter" type="button" data-smart-filter="unknown" aria-pressed="false" hidden>Chưa đủ dữ liệu <span class="yd-smart-filter-count" data-smart-count="unknown"></span></button>
+        </div>
+        <p class="yd-smart-help">Tỷ lệ phù hợp được tính theo nhóm nguyên liệu bắt buộc; nguyên liệu tùy chọn không làm giảm điểm. Hãy kiểm tra định lượng và cách nấu trong công thức chi tiết.</p>
+      </div>
+      <div class="row g-4" id="recipes-list" aria-live="polite"></div>
+      <!-- YUMMYDAY_PAGINATION_V62: displayed only for groups with over 12 dishes -->
+      <nav id="ydMethodPagination" class="yd-method-pagination" aria-label="Chuyển trang danh sách món ăn" hidden>
+        <div id="ydMethodPageStatus" class="yd-method-page-status" role="status" aria-live="polite"></div>
+        <div id="ydMethodPageButtons" class="yd-method-page-buttons"></div>
+      </nav>
+    </section>
+    <!-- Món mới lấy từ database, đúng như mẫu giao diện đã chọn -->
+    <section class="container modern-latest" id="newRecipesSection" aria-labelledby="latestTitle">
+      <div class="home-section-heading"><div><h2 id="latestTitle"><span class="section-dot" aria-hidden="true"></span>Món ngon hôm nay</h2>
+        <p>Những món mới cập nhật, để bạn đổi vị cho bữa cơm.</p></div>
+        <button type="button" class="home-text-link" id="viewAllRecipesBtn">Xem thêm công thức <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="home-latest-grid" id="latestRecipesList" aria-live="polite"><div class="home-loading">Đang tải món ngon từ MySQL...</div></div>
+    </section>
+    <!-- 40 món nổi bật: danh sách tên món dạng chữ, trước footer -->
+    <section class="yd-directory-section" id="kho-cong-thuc" aria-label="40 món ngon YummyDay">
+      <div class="yd-directory-shell">
+        <div class="yd-directory-content">
+          <img class="yd-directory-art yd-directory-art-left"
+               src="images/yummyday-kho-cong-thuc-trai.webp" alt="" aria-hidden="true" loading="lazy" width="300" height="300">
+          <div class="yd-directory-board">
+            <div class="yd-directory-grid" id="ydDirectoryGrid" aria-live="polite" aria-label="40 tên món ngon được chọn lọc">
+              <p class="yd-directory-notice">Đang tải món ăn...</p>
+            </div>
+            <p class="yd-directory-footnote">Chọn một món để xem công thức chi tiết.</p>
+          </div>
+          <img class="yd-directory-art yd-directory-art-right"
+               src="images/yummyday-kho-cong-thuc-phai.webp" alt="" aria-hidden="true" loading="lazy" width="300" height="300">
+        </div>
+      </div>
+    </section>
+    <!-- YUMMYDAY_V57_SITE_FEEDBACK: real approved feedback from Liên hệ, not recipe reviews -->
+    <section class="ydw-feedback" id="ydSiteFeedback" aria-labelledby="ydSiteFeedbackTitle">
+      <div class="ydw-feedback-inner">
+        <div class="ydw-head">
+          <div class="ydw-heading">
+            <span class="ydw-eyebrow">✧ CỘNG ĐỒNG YUMMYDAY</span>
+            <h2 id="ydSiteFeedbackTitle"><span aria-hidden="true" class="ydw-star-outline">☆</span> Đánh giá từ người dùng</h2>
+            <p>Những chia sẻ thật từ người dùng sau khi trải nghiệm YummyDay.</p>
+          </div>
+          <div class="ydw-rating-summary" id="ydSiteRatingSummary" hidden aria-live="polite">
+            <span class="ydw-rating-number" id="ydSiteRatingAverage"></span>
+            <span class="ydw-rating-stars" aria-label="Số sao trung bình">★★★★★</span>
+            <span class="ydw-rating-count" id="ydSiteRatingCount"></span>
+          </div>
+        </div>
+        <div class="ydw-cards" id="ydSiteFeedbackCards" aria-live="polite">
+          <p class="ydw-empty">Đang tải đánh giá từ người dùng...</p>
+        </div>
+        <div class="ydw-actions">
+          <button type="button" class="ydw-more" id="ydSiteFeedbackMore" hidden>Xem thêm đánh giá <span aria-hidden="true">→</span></button>
+          <a class="ydw-leave" href="/lien-he.html#ydcRateTitle">Gửi đánh giá về YummyDay</a>
+        </div>
+      </div>
+    </section>
+    <!-- Footer đồng bộ theo mẫu thiết kế đã chọn -->
+    <footer class="ydf-footer" id="yummydayFooter" aria-label="Thông tin và liên hệ YummyDay">
+  <div class="ydf-container">
+    <div class="ydf-grid">
+      <section class="ydf-column ydf-about" aria-label="Giới thiệu YummyDay">
+        <a class="ydf-brand" href="/index.html" aria-label="YummyDay - Trang chủ"><img class="ydf-brand-local-logo" src="/assets/images/yummyday-logo-v19.png" alt="YummyDay" width="174" height="50"></a>
+        <p class="ydf-slogan">Know <span>·</span> Love <span>·</span> Share</p>
+        <div class="ydf-values">
+          <p><strong>Know:</strong> Hiểu rõ điều đang làm và luôn học hỏi mỗi ngày</p>
+          <p><strong>Love:</strong> Đặt cái tâm, cái tình vào mỗi công thức</p>
+          <p><strong>Share:</strong> Chia sẻ niềm hạnh phúc qua những món ăn.</p>
+        </div>
+      </section>
+
+      <section class="ydf-column ydf-contact" aria-labelledby="ydf-contact-title">
+        <h2 id="ydf-contact-title" class="ydf-heading">Liên hệ</h2>
+        <div class="ydf-contact-list">
+          <div class="ydf-contact-item">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span>Khóm 4, Phường 5, Đường D5,<br>Thành phố Trà Vinh</span>
+          </div>
+          <a class="ydf-contact-item" href="tel:0368970319">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v2.8a2 2 0 0 1-2.2 2A19.6 19.6 0 0 1 2.3 4.2 2 2 0 0 1 4.3 2h2.8a2 2 0 0 1 2 1.7l.45 3a2 2 0 0 1-.57 1.76L7 10.5a16 16 0 0 0 6.5 6.5l2.03-1.98a2 2 0 0 1 1.76-.57l3 .45a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <span>0368 970 319</span>
+          </a>
+          <a class="ydf-contact-item" href="mailto:son93392@gmail.com">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span>son93392@gmail.com</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="ydf-column ydf-follow" aria-labelledby="ydf-follow-title">
+        <h2 id="ydf-follow-title" class="ydf-heading">Theo dõi chúng tôi</h2>
+        <nav class="ydf-social" aria-label="Mạng xã hội YummyDay">
+          <a href="https://facebook.com/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M13.55 21v-8.2h2.78l.42-3.2h-3.2V7.57c0-.91.27-1.54 1.6-1.54h1.72V3.17C16.03 3.06 15.1 3 14.16 3c-2.77 0-4.56 1.69-4.56 4.79V9.6H6.8v3.2h2.8V21z"/></svg></a>
+          <a href="https://linkedin.com/company/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M4.7 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.1 8.8h3.2V21H3.1V8.8ZM9 8.8h3.1v1.7h.05c.43-.82 1.5-1.98 3.44-1.98 3.68 0 4.35 2.29 4.35 5.27V21h-3.25v-6.47c0-1.54-.03-3.5-2.14-3.5-2.15 0-2.48 1.67-2.48 3.39V21H9z"/></svg></a>
+          <a href="https://tiktok.com/@Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M14.2 2h3.2c.15 2.44 1.53 3.89 4.05 4.06v3.16a8.5 8.5 0 0 1-4.05-1.3v7.1a6.04 6.04 0 1 1-6.72-6v3.24a2.87 2.87 0 1 0 3.52 2.78V2Z"/></svg></a>
+          <a href="https://x.com/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 3 20 21M20 3 4 21"/></svg></a>
+        </nav>
+        <nav class="ydf-policy" aria-label="Thông tin và chính sách">
+          <a href="/gioi-thieu.html">Giới thiệu</a>
+          <a href="https://yummyday.vn/chinh-sach-quang-cao" target="_blank" rel="noopener noreferrer">Chính sách quảng cáo</a>
+          <a href="https://yummyday.vn/chinh-sach-bao-mat" target="_blank" rel="noopener noreferrer">Chính sách bảo mật</a>
+          <a href="https://yummyday.vn/mien-tru-trach-nhiem" target="_blank" rel="noopener noreferrer">Miễn trừ trách nhiệm</a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</footer>
+    <!-- Chi tiết công thức: chỉ mở khi người dùng chọn món -->
+    <div class="modal fade recipe-modal" id="recipeModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-4 fw-bold" id="detailTitle">Chi tiết công thức</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+          </div>
+          <div class="modal-body" id="detailBody">Đang tải công thức...</div>
+        </div>
+      </div>
+    </div>
+    <!-- YUMMYDAY_PROFILE_V21_START: Hai khung ho so va doi mat khau; giu lai yeu thich, lich su, danh gia -->
+<div class="modal fade yd-profile-modal-v21" id="profileModal" tabindex="-1" aria-labelledby="profileTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header yd-profile-v21-header">
+        <div>
+          <p class="yd-profile-v21-eyebrow mb-1">YUMMYDAY · TÀI KHOẢN</p>
+          <h2 class="modal-title" id="profileTitle">Thông tin cá nhân</h2>
+          <p class="mb-0 small text-muted">Cập nhật hồ sơ, bảo vệ tài khoản và quản lý công thức của bạn.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+      </div>
+      <div class="modal-body yd-profile-v21-body">
+        <div id="profileStatus" role="status" aria-live="polite" class="small"></div>
+        <div class="yd-profile-v21-grid">
+          <section class="yd-profile-v21-card" aria-labelledby="ydProfileInfoTitle">
+            <div class="yd-profile-v21-card-heading">
+              <span class="yd-profile-v21-title-icon" aria-hidden="true"><i class="fa-regular fa-id-card"></i></span>
+              <h3 id="ydProfileInfoTitle">Thông tin tài khoản</h3>
+            </div>
+            <div class="yd-profile-v21-avatar-row">
+              <div class="yd-profile-v21-avatar" id="profileAvatarPreview" aria-label="Ảnh đại diện"><span id="profileAvatarInitial">Y</span></div>
+              <div class="yd-profile-v21-avatar-description">
+                <strong>Ảnh đại diện</strong>
+                <p>Ảnh JPG, PNG hoặc WebP, tối đa 2 MB.</p>
+                <label class="yd-profile-v21-upload" for="profileAvatarInput"><i class="fa-solid fa-camera" aria-hidden="true"></i> Chọn ảnh mới</label>
+                <input id="profileAvatarInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <div id="profileAvatarStatus" class="small" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+            <form id="profileForm">
+              <div class="yd-profile-v21-fields">
+                <div><label for="profileUsername" class="form-label">Tên đăng nhập</label><input id="profileUsername" class="form-control" disabled></div>
+                <div><label for="profileName" class="form-label">Họ và tên</label><input id="profileName" class="form-control" maxlength="150" autocomplete="name"></div>
+                <div><label for="profileEmail" class="form-label">Email</label><input id="profileEmail" class="form-control" disabled><small class="yd-profile-v21-field-note">Thông tin email sẽ được phát triển thêm tính năng xác minh sau.</small></div>
+                <div><label for="profilePhone" class="form-label">Số điện thoại</label><input id="profilePhone" class="form-control" maxlength="20" autocomplete="tel"><small class="yd-profile-v21-field-note">Dùng để liên hệ và phát triển tính năng xác minh sau.</small></div>
+                <label class="yd-profile-v21-history-option">
+                  <input type="checkbox" id="historyEnabled" class="form-check-input">
+                  <span><strong>Lưu lịch sử xem công thức</strong><small>Mặc định tắt. Chỉ lưu khi bạn bật tùy chọn này.</small></span>
+                </label>
+              </div>
+              <button class="yd-profile-v21-primary" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Lưu thông tin</button>
+            </form>
+          </section>
+          <section class="yd-profile-v21-card" aria-labelledby="ydProfilePasswordTitle">
+            <div class="yd-profile-v21-card-heading">
+              <span class="yd-profile-v21-title-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+              <h3 id="ydProfilePasswordTitle">Đổi mật khẩu</h3>
+            </div>
+            <p class="yd-profile-v21-intro">Mật khẩu mới sẽ được lưu an toàn. Lần đăng nhập sau, bạn sử dụng mật khẩu vừa đổi.</p>
+            <form id="profilePasswordForm" autocomplete="off">
+              <div class="yd-profile-v21-fields">
+                <div><label class="form-label" for="profileCurrentPassword">Mật khẩu hiện tại</label><input id="profileCurrentPassword" class="form-control" type="password" autocomplete="current-password" required></div>
+                <div><label class="form-label" for="profileNewPassword">Mật khẩu mới</label><input id="profileNewPassword" class="form-control" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+                <div><label class="form-label" for="profileConfirmPassword">Nhập lại mật khẩu mới</label><input id="profileConfirmPassword" class="form-control" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+              </div>
+              <p class="yd-profile-v21-password-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sử dụng ít nhất 8 ký tự. Không nhập mật khẩu cũ vào ô mật khẩu mới.</p>
+              <div id="profilePasswordStatus" role="status" aria-live="polite" class="small"></div>
+              <button class="yd-profile-v21-primary" type="submit"><i class="fa-solid fa-lock" aria-hidden="true"></i> Đổi mật khẩu</button>
+            </form>
+          </section>
+        </div>
+        <!-- Giu nguyen nhom thong tin ca nhan cu: mon yeu thich, lich su xem va danh gia -->
+        <section class="yd-profile-v21-shelf" id="myFavoritesSection" aria-labelledby="favoriteListTitle">
+          <div class="yd-profile-v21-shelf-title"><h3 id="favoriteListTitle"><i class="fa-solid fa-heart" aria-hidden="true"></i> Món yêu thích <span id="myFavoritesCount" class="yd-profile-v21-count"></span></h3></div>
+          <div id="myFavorites" aria-live="polite">Đang tải món yêu thích...</div>
+        </section>
+        <section class="yd-profile-v21-shelf" aria-labelledby="ydProfileHistoryTitle">
+          <div class="yd-profile-v21-shelf-title"><h3 id="ydProfileHistoryTitle"><i class="fa-regular fa-clock" aria-hidden="true"></i> Lịch sử xem công thức</h3>
+          <button class="btn btn-outline-danger btn-sm" type="button" id="deleteHistory">Xóa lịch sử xem</button></div>
+          <ul id="myHistory" class="history-list mt-2 text-muted"><li>Đang tải...</li></ul>
+        </section>
+        <section class="yd-profile-v21-shelf" aria-labelledby="ydProfileReviewsTitle">
+          <div class="yd-profile-v21-shelf-title"><h3 id="ydProfileReviewsTitle"><i class="fa-regular fa-star" aria-hidden="true"></i> Đánh giá của tôi</h3></div>
+          <ul id="myReviews" class="history-list text-muted"><li>Đang tải...</li></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- YUMMYDAY_PROFILE_V21_END -->
+
+    
+    <!-- 1. Nhúng các thư viện JS (Phải để TRƯỚC code custom) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="/assets/js/yummyday-favorites.js?v=19"></script>
+    <script src="/assets/js/yummyday-profile-v21.js?v=21"></script>
+    <!-- 2. Code JavaScript điều khiển của trang -->
+    <script>
+(() => {
+  'use strict';
+  const API = '/api';
+  const $ = id => document.getElementById(id);
+  const fallbackImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320"><rect width="500" height="320" fill="#fff0c4"/><circle cx="250" cy="130" r="72" fill="#ffcf62"/><text x="250" y="155" font-size="78" text-anchor="middle">🍲</text><text x="250" y="256" font-size="22" fill="#663a23" text-anchor="middle" font-family="sans-serif">YummyDay</text></svg>'
+  );
+  const all = { ingredients: [], latest: [], recommendations: [], detail: null };
+  let ingredientSwiper = null;
+  let heroSwiper = null;
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+  const safeImage = value => {
+    const url = String(value || '').trim();
+    if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(url)) return url;
+    try {
+      const parsed = new URL(url);
+      if (['http:', 'https:'].includes(parsed.protocol)) return parsed.href;
+    } catch (_) {}
+    return fallbackImage;
+  };
+  const image = (src, alt, extraClass = '') =>
+    `<img src="${escapeHtml(safeImage(src))}" alt="${escapeHtml(alt)}" class="${extraClass}" loading="lazy">`;
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement && !event.target.dataset.fallbackUsed) {
+      event.target.dataset.fallbackUsed = '1';
+      event.target.src = fallbackImage;
+    }
+  }, true);
+  const normalize = value => String(value || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  // Phân nhóm và số lượng lấy từ cột cooking_method trong MySQL.
+  const methodLabels = Object.freeze({
+    all: 'Tất cả món ăn', kho: 'Kho', chien: 'Chiên', xao: 'Xào',
+    nuong: 'Nướng', goi: 'Gỏi/nộm', canh: 'Canh/súp',
+    hap: 'Hấp', lau: 'Lẩu', khac: 'Cách chế biến khác'
+  });
+  let methodRequestId = 0;
+  // YUMMYDAY_PAGINATION_V62: keep the complete group in memory, display 12 at a time.
+  const METHOD_PAGE_SIZE = 12;
+  let methodPage = 1;
+  let methodRecipes = [];
+  let methodName = '';
+  function clearMethodPagination() {
+    $('ydMethodPagination').hidden = true;
+    $('ydMethodPageButtons').replaceChildren();
+  }
+  function methodPageNumbers(current, total) {
+    if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+    const keep = new Set([1, total, current - 1, current, current + 1]);
+    if (current <= 3) [2, 3, 4].forEach(n => keep.add(n));
+    if (current >= total - 2) [total - 3, total - 2, total - 1].forEach(n => keep.add(n));
+    const nums = [...keep].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+    const out = [];
+    nums.forEach((n, i) => {
+      if (i && n - nums[i - 1] > 1) out.push('…');
+      out.push(n);
+    });
+    return out;
+  }
+  function renderMethodPage(page, scroll = true) {
+    const totalPages = Math.max(1, Math.ceil(methodRecipes.length / METHOD_PAGE_SIZE));
+    methodPage = Math.max(1, Math.min(totalPages, Number(page) || 1));
+    const start = (methodPage - 1) * METHOD_PAGE_SIZE;
+    // renderResults keeps the existing dish cards and details unchanged.
+    renderResults(methodRecipes.slice(start, start + METHOD_PAGE_SIZE), 'method', methodName, methodRecipes.length, !scroll);
+    const nav = $('ydMethodPagination');
+    nav.hidden = totalPages <= 1;
+    if (nav.hidden) return;
+    $('ydMethodPageStatus').textContent = `Hiển thị ${start + 1}–${Math.min(start + METHOD_PAGE_SIZE, methodRecipes.length)} / ${methodRecipes.length} món · Trang ${methodPage}/${totalPages}`;
+    const controls = $('ydMethodPageButtons');
+    controls.replaceChildren();
+    const addButton = (label, target, disabled, current = false) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.disabled = disabled;
+      button.setAttribute('aria-label', current ? `Trang ${target}, đang xem` : label === 'Trước' || label === 'Tiếp' ? `${label} trang` : `Đến trang ${target}`);
+      if (current) button.setAttribute('aria-current', 'page');
+      button.addEventListener('click', () => renderMethodPage(target));
+      controls.appendChild(button);
+    };
+    addButton('Trước', methodPage - 1, methodPage === 1);
+    for (const value of methodPageNumbers(methodPage, totalPages)) {
+      if (typeof value === 'number') addButton(String(value), value, false, value === methodPage);
+      else {
+        const span = document.createElement('span');
+        span.className = 'yd-method-page-ellipsis';
+        span.textContent = '…';
+        span.setAttribute('aria-hidden', 'true');
+        controls.appendChild(span);
+      }
+    }
+    addButton('Tiếp', methodPage + 1, methodPage === totalPages);
+  }
+
+  async function refreshMethodCounts() {
+    try {
+      const payload = await request('/cooking-methods');
+      const totals = Object.fromEntries((payload.data || []).map(x => [x.key, Number(x.count) || 0]));
+      totals.all = Number(payload.total) || 0;
+      for (const link of document.querySelectorAll('#monNgonDropdown + .dropdown-menu [data-cooking-method]')) {
+        const key = link.dataset.cookingMethod;
+        link.textContent = methodLabels[key];
+      }
+      for (const label of document.querySelectorAll('[data-method-count]')) {
+        const key = label.dataset.methodCount;
+        label.textContent = `${totals[key] || 0} công thức`;
+      }
+    } catch(err) {
+      console.warn('Chưa lấy được số món theo danh mục:', err.message);
+    }
+  }
+  async function showCookingMethod(method) {
+    if (!Object.prototype.hasOwnProperty.call(methodLabels,method)) return;
+    const thisRequest = ++methodRequestId;
+    methodPage = 1;
+    methodRecipes = [];
+    clearMethodPagination();
+    const section = $('result-section');
+    section.style.display = 'block';
+    $('resultNotice').textContent = 'Đang lấy danh mục từ MySQL...';
+    $('recipes-list').innerHTML = '<div class="col-12 text-center py-4">Đang tải các món...</div>';
+    section.scrollIntoView({behavior:'smooth',block:'start'});
+    try {
+      const payload = await request(`/recipes/by-method/${encodeURIComponent(method)}`);
+      if (thisRequest !== methodRequestId) return;
+      const recipes = Array.isArray(payload.data) ? payload.data : [];
+      methodRecipes = recipes;
+      methodName = methodLabels[method];
+      renderMethodPage(1, false);
+      const banner = $('methodCountBanner');
+      banner.hidden = false;
+      $('methodCountTitle').textContent = `${recipes.length} công thức · ${methodLabels[method]}`;
+      $('methodCountDetail').textContent = method === 'all'
+        ? 'Toàn bộ món ăn đang có trong YummyDay.'
+        : 'Danh sách cập nhật theo các món Admin đã gán vào danh mục này.';
+      await refreshMethodCounts();
+    } catch(err) {
+      if (thisRequest !== methodRequestId) return;
+      clearMethodPagination();
+      $('resultNotice').textContent = 'Không tải được món ăn theo danh mục.';
+      $('recipes-list').innerHTML = `<div class="col-12 text-danger">${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function savedUser() {
+    try { return JSON.parse(localStorage.getItem('user') || 'null'); }
+    catch { return null; }
+  }
+  function token() { return localStorage.getItem('token'); }
+  async function request(endpoint, options = {}, signedIn = false) {
+    const headers = { ...(options.headers || {}) };
+    if (signedIn) {
+      if (!token()) throw new Error('Bạn cần đăng nhập để sử dụng chức năng này.');
+      headers.Authorization = `Bearer ${token()}`;
+    }
+    let res;
+    try {
+      res = await fetch(API + endpoint, { ...options, headers });
+    } catch {
+      throw new Error('Không kết nối được Backend. Kiểm tra Terminal Node.js.');
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { const err = new Error(data.message || `API ${endpoint} trả lỗi ${res.status}.`); err.status = res.status; throw err; }
+    return data;
+  }
+  function renderAccount() {
+    const u = savedUser();
+    const el = $('auth-section');
+    const search = `<form class="d-none d-xl-flex input-group me-3" style="width:230px" id="headerSearchForm" role="search">
+      <input id="headerSearchInput" class="form-control search-bar" placeholder="Tìm tên món..." aria-label="Tên món ăn">
+      <button class="btn btn-outline-secondary" aria-label="Tìm món" type="submit"><i class="fa fa-search"></i></button>
+    </form>`;
+    if (u && token()) {
+      const displayName = escapeHtml(String(u.full_name || u.username || 'Tài khoản').slice(0, 28));
+      const initials = escapeHtml(String(u.full_name || u.username || 'Y').trim().slice(0, 1).toUpperCase());
+      el.innerHTML = search +
+        `<button class="btn yd-fav-nav yd-header-favorite" type="button" id="openFavorites" title="Xem món ăn đã lưu"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Yêu thích</span><span class="yd-fav-count" data-yd-favorites-count hidden>0</span></button>` +
+        `<details class="yd-account-menu" id="ydAccountMenu"><summary class="yd-account-trigger"><span class="yd-account-avatar" aria-hidden="true">${initials}</span><span class="yd-account-name">${displayName}</span><i class="fa fa-chevron-down" aria-hidden="true"></i></summary><div class="yd-account-panel" role="group" aria-label="Tài khoản"><button type="button" id="openProfile"><i class="fa-regular fa-user" aria-hidden="true"></i>Thông tin cá nhân</button>${u.role === 'admin' ? '<a href="admin.html"><i class="fa-solid fa-gear" aria-hidden="true"></i>Trang quản trị</a>' : ''}<button type="button" id="logoutUser" class="yd-menu-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Đăng xuất</button></div></details>`;
+      $('openProfile').addEventListener('click', () => { $('ydAccountMenu').open=false; openProfile(); });
+      $('openFavorites').addEventListener('click', () => openProfile({focusFavorites:true}));
+      $('logoutUser').addEventListener('click', () => {
+        localStorage.removeItem('token'); localStorage.removeItem('user');
+        location.href = 'auth.html';
+      });
+      window.YummyFavorites?.load();
+    } else {
+      el.innerHTML = search +
+        '<a href="auth.html" class="btn btn-register">Đăng nhập / Đăng ký</a>';
+    }
+    $('headerSearchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      searchRecipes($('headerSearchInput').value);
+    });
+  }
+  // YUMMYDAY_V60_PHAN_NHOM_BO_KHAC
+  // YUMMYDAY_INGREDIENT_CATALOG_V1_START
+  // Nhóm nguyên liệu theo tên; dữ liệu gốc vẫn lấy từ MySQL /api/ingredients.
+  // Chọn nguyên liệu được giữ trong Set kể cả khi đang xem nhóm khác.
+  const ingredientSelection = new Set();
+  const ingredientGroups = [
+    {id: 'all', label: 'Tất cả', icon: '🍽️'},
+    {id: 'meat', label: 'Thịt & đồ sống', icon: '🥩'},
+    {id: 'seafood', label: 'Cá & hải sản', icon: '🐟'},
+    {id: 'vegetables', label: 'Rau củ', icon: '🥬'},
+    {id: 'beans', label: 'Nấm & các loại đậu', icon: '🍄'},
+    {id: 'spices', label: 'Gia vị & nước sốt', icon: '🧂'},
+    {id: 'staples', label: 'Bún, mì & đồ khô', icon: '🍚'},
+    {id: 'dairy', label: 'Trứng & sữa', icon: '🥚'},
+    {id: 'fruit', label: 'Trái cây', icon: '🍋'},
+    {id: 'liquids', label: 'Đồ uống & nước dùng', icon: '🥤'},
+    // Khong hien thi nhom Khac: V60
+  ];
+  let ingredientGroupActive = 'meat';
+  let ingredientSearchQuery = '';
+  let ingredientAllExpanded = false;
+  const ingredientCardLimit = 24;
+
+  function ingredientGroupFor(item) {
+    const raw = String(item.name || '').toLowerCase();
+    const n = normalize(raw).replace(/\s+/g, ' ').trim();
+    // Dữ liệu có thể có nhãn nhóm từ nguồn khác ở tương lai.
+    const explicit = normalize(String(item.category || item.group || '')).trim();
+    const aliases = {
+      meat:'meat', 'thit':'meat', 'do song':'meat', seafood:'seafood', 'hai san':'seafood',
+      vegetables:'vegetables', 'rau cu':'vegetables', beans:'beans', 'nam dau':'beans',
+      spices:'spices', 'gia vi':'spices', staples:'staples', 'do kho':'staples',
+      dairy:'dairy', 'trung sua':'dairy', fruit:'fruit', 'trai cay':'fruit',
+      liquids:'liquids', 'do uong':'liquids', other:'other', 'khac':'other'
+    };
+    if (aliases[explicit]) return aliases[explicit];
+    if (/^(ca($| (?!chua|rot|tim|phe))|tom($| )|muc($| )|cua($| )|ghe($| )|ngheu($| )|hen($| )|oc($| )|cac loai oc|bach tuoc|so |hau($| )|phi le ca|cha ca|thit cua)/.test(n)) return 'seafood';
+    if (/^(thit($| )|nac |heo($| )|bo($| )|ga($| )|vit($| )|de($| )|suon($| )|gio heo|gio song|uc ga|xuong($| )|mo heo|bap bo|chan gio)/.test(n) && !/^bơ/i.test(raw)) return 'meat';
+    if (/^(trung($| )|sua($| )|pho mai|parmesan|kem pho mai|bo lat|bo toi)/.test(n) || /^bơ/i.test(raw)) return 'dairy';
+    if (/^(nam($| )|chan nam|moc nhi|hat oc cho|dau hu|dau phu|dau lang|dau trang|dau xanh|tau hu ky|lat heo chay)/.test(n)) return 'beans';
+    if (/^(bot (?:canh|ca ri|nem|ngot|nghe|ot|sup|ngu vi)|dau (?:an|hao|hau|me|olive|o liu|oliu|toi|dieu|gac)|nuoc (?:mam|tuong|mau|cot chanh)|xi dau|muoi|duong|hat (?:nem|tieu|mac khen|me)|tieu|ot($| )|giam|nghe|giam|mat ong|sa te|tuong|xot|sot|mam tom|ng[uũ] vi|mirin|ruou nau an|nuoc soi|hoa hoi|que|thanh que|thao qua|trai thao|sa($| )|la sa|nho la sa|gung|rieng|cu nghe|cu rieng|toi|hanh phi|hanh tim|la chanh|huong thao|hung tay|mayonnaise|me rang|me den|vung rang|th[iì] la|h[aá]c xi dau|gia vi)/.test(n)) return 'spices';
+    if (/^(banh|bun($| )|gao($| )|mien($| )|nui($| )|soi($| )|bot($| )|nep|thinh gao|com me|hat sen kho)/.test(n)) return 'staples';
+    if (/^(ca chua|ca rot|bap cai|bong cai|hat bap|bap |cai |cai$|rau($| )|bi($| )|bi ngo|bi xanh|khoai|muop|muong|dua chua|dua leo|dua chuot|dua gang|hanh tay|hanh la|hanh hoa|dau hanh la|hanh baro|hanh boa ro|dau que|dau ha lan|xa lach|xu hao|su su|cu cai|cu den|can tay|bong he|la e|la kinh gioi|ngo($| )|mui tau|mui tay|hung que|rau ram|rong bien|kho qua)/.test(n)) return 'vegetables';
+    if (/^(dua($| )|dua tuoi|chanh($| )|khe($| )|thom($| )|trai cay|tao($| )|xoai($| )|cam($| )|chuoi($| )|buoi($| )|ot chuong|du du)/.test(n)) return 'fruit';
+    if (/^(bia($| )|ruou($| )|nuoc($| )|nuoc loc|nuoc dung|nuoc mia|nuoc dua|nuoc cot dua|nuoc uong)/.test(n)) return 'liquids';
+    return 'other';
+  }
+
+  function selectedIds() { return Array.from(ingredientSelection); }
+  function updateSelectionCount() {
+    const count = ingredientSelection.size;
+    $('selectedCount').textContent = count
+      ? `Đã chọn ${count} nguyên liệu. Bấm “Gợi ý món ăn ngay!” để xem món phù hợp.`
+      : 'Bạn chưa chọn nguyên liệu nào.';
+    const picked = $('ydIngredientPicked');
+    if (!picked) return;
+    const lookup = new Map(all.ingredients.map(i => [Number(i.id), i]));
+    picked.innerHTML = count ? `<span class="yd-ing-picked-label">Đã chọn:</span>` +
+      Array.from(ingredientSelection).map(id => {
+        const item = lookup.get(id);
+        return item ? `<button class="yd-ing-picked-chip" type="button" data-ing-remove="${id}" aria-label="Bỏ chọn ${escapeHtml(item.name)}">${escapeHtml(item.name)} <span aria-hidden="true">×</span></button>` : '';
+      }).join('') + `<button class="yd-ing-clear" type="button" id="ydIngClearAll">Bỏ chọn tất cả</button>` : '';
+  }
+  function renderIngredientCatalog() {
+    const container = $('ingredients-list');
+    const query = normalize(ingredientSearchQuery.trim());
+    const groupCounts = Object.create(null);
+    for (const item of all.ingredients) groupCounts[item.ydGroup] = (groupCounts[item.ydGroup] || 0) + 1;
+    $('ydIngredientCategories').innerHTML = ingredientGroups
+      .filter(g => g.id === 'all' || groupCounts[g.id] > 0)
+      .map(g => `<button type="button" class="yd-ing-tab ${ingredientGroupActive === g.id ? 'is-active' : ''}" data-ing-group="${g.id}" aria-pressed="${ingredientGroupActive === g.id}"><span aria-hidden="true">${g.icon}</span>${escapeHtml(g.label)} <small>${g.id === 'all' ? all.ingredients.length : groupCounts[g.id] || 0}</small></button>`).join('');
+    const matching = all.ingredients.filter(item => {
+      if (query && !normalize(item.name).includes(query)) return false;
+      return !!query || ingredientGroupActive === 'all' || item.ydGroup === ingredientGroupActive;
+    });
+    const capped = !query && ingredientGroupActive === 'all' && !ingredientAllExpanded;
+    const shown = capped ? matching.slice(0, ingredientCardLimit) : matching;
+    container.innerHTML = shown.map(item => {
+      const id = Number(item.id);
+      return `<div class="yd-ing-item"><input type="checkbox" value="${id}" id="ing_${id}" class="ingredient-checkbox" ${ingredientSelection.has(id) ? 'checked' : ''}>
+        <label for="ing_${id}" title="${escapeHtml(item.name)}" class="yd-ing-card">
+          ${image(item.image_url, item.name, 'yd-ing-photo')}
+          <span class="yd-ing-name">${escapeHtml(item.name)}</span>
+          <span class="yd-ing-check" aria-hidden="true">✓</span>
+        </label></div>`;
+    }).join('') || '<p class="yd-ing-empty">Không tìm thấy nguyên liệu thuộc nhóm này. Hãy thử nhóm khác hoặc đổi từ khóa.</p>';
+    $('ydIngredientVisibleCount').textContent = `Hiển thị ${shown.length}/${matching.length} nguyên liệu`;
+    const more = $('ydIngredientMore');
+    more.hidden = !!query || ingredientGroupActive !== 'all' || matching.length <= ingredientCardLimit;
+    more.textContent = ingredientAllExpanded ? 'Thu gọn danh sách ↑' : `Xem tất cả ${matching.length} nguyên liệu ↓`;
+    updateSelectionCount();
+  }
+  async function loadIngredients() {
+    const container = $('ingredients-list');
+    try {
+      const data = await request('/ingredients');
+      if (!Array.isArray(data.data)) throw new Error('Danh sách nguyên liệu không đúng định dạng.');
+      all.ingredients = data.data
+        .filter(item => Number.isSafeInteger(Number(item.id)) && Number(item.id) > 0)
+        .map(item => ({...item, ydGroup: ingredientGroupFor(item)}));
+      if (ingredientSwiper) { ingredientSwiper.destroy(true,true); ingredientSwiper = null; }
+      renderIngredientCatalog();
+    } catch (err) {
+      container.innerHTML = `<p class="yd-ing-empty text-danger">${escapeHtml(err.message)}</p>`;
+    }
+  }
+  $('ydIngredientCategories').addEventListener('click', event => {
+    const btn = event.target.closest('[data-ing-group]');
+    if (!btn) return;
+    ingredientGroupActive = btn.dataset.ingGroup;
+    ingredientSearchQuery = '';
+    $('ydIngredientSearchInput').value = '';
+    renderIngredientCatalog();
+  });
+  $('ydIngredientSearchInput').addEventListener('input', event => {
+    ingredientSearchQuery = event.target.value;
+    renderIngredientCatalog();
+  });
+  $('ydIngredientMore').addEventListener('click', () => {
+    ingredientAllExpanded = !ingredientAllExpanded;
+    renderIngredientCatalog();
+  });
+  $('ingredients-list').addEventListener('change', event => {
+    if (!event.target.matches('.ingredient-checkbox')) return;
+    const id = Number(event.target.value);
+    if (event.target.checked) {
+      if (ingredientSelection.size >= 100) {
+        event.target.checked = false;
+        alert('Bạn chỉ có thể chọn tối đa 100 nguyên liệu cho một lần gợi ý.');
+        return;
+      }
+      ingredientSelection.add(id);
+    } else ingredientSelection.delete(id);
+    updateSelectionCount();
+  });
+  $('ydIngredientPicked').addEventListener('click', event => {
+    const clear = event.target.closest('#ydIngClearAll');
+    if (clear) ingredientSelection.clear();
+    else {
+      const chip = event.target.closest('[data-ing-remove]');
+      if (!chip) return;
+      ingredientSelection.delete(Number(chip.dataset.ingRemove));
+    }
+    renderIngredientCatalog();
+  });
+  // YUMMYDAY_INGREDIENT_CATALOG_V1_END
+
+  async function loadLatest() {
+    const list = $('latestRecipesList');
+    try {
+      const payload = await request('/recipes/latest');
+      all.latest = Array.isArray(payload.data) ? payload.data : [];
+      if (!all.latest.length) {
+        list.innerHTML = '<div class="home-loading">Chưa có món ăn được xuất bản trong MySQL.</div>';
+        return;
+      }
+      // Chỉ dùng dữ liệu công thức đã xuất bản; không chèn món/thời gian minh họa.
+      const displayRows = all.latest.slice(0,4);
+      const enriched = await Promise.all(displayRows.map(async row => {
+        try {
+          const detail = await request(`/recipes/${Number(row.id)}`);
+          return {...row, guide: detail.data?.guide || null};
+        } catch (_) { return {...row, guide: null}; }
+      }));
+      list.innerHTML = enriched.map(r => {
+        const guide = r.guide || {};
+        const prep = Number(guide.prep_minutes) || 0;
+        const cook = Number(guide.cook_minutes) || 0;
+        const mins = prep + cook;
+        const difficulty = String(guide.difficulty || '').trim();
+        const meta = [mins > 0 ? `<span><i class="fa-regular fa-clock" aria-hidden="true"></i> ${mins} phút</span>` : '',
+          difficulty ? `<span><i class="fa-solid fa-utensils" aria-hidden="true"></i> ${escapeHtml(difficulty)}</span>` : ''].filter(Boolean).join('');
+        return `<article class="home-food-card">
+          <button type="button" data-recipe-id="${Number(r.id)}" class="home-food-open" aria-label="Xem công thức ${escapeHtml(r.title)}">
+            ${image(r.image_url, r.title, 'home-food-photo')}
+            <span class="home-new-label">Món ngon hôm nay</span>
+          </button>
+          ${window.YummyFavorites.button(r.id,'yd-fav-on-photo')}
+          <div class="home-food-info"><h3>${escapeHtml(r.title)}</h3>
+            <div class="home-food-meta">${meta || '<span><i class="fa-solid fa-book-open" aria-hidden="true"></i> Xem hướng dẫn nấu</span>'}</div>
+          </div>
+        </article>`;
+      }).join('');
+    } catch (err) {
+      list.innerHTML = `<div class="home-loading text-danger">${escapeHtml(err.message)}</div>`;
+    }
+  }
+  // Trang chủ chỉ gợi ý theo nguyên liệu; quản lý dụng cụ ở trang Dụng cụ bếp.
+    // YUMMYDAY_GD4_SMART_RESULTS_START
+  let smartFilter = 'all';
+  let smartEngine = '';
+  const smartFilterNames = {
+    all: 'Tất cả món được gợi ý', ready: 'Món có thể nấu ngay',
+    near: 'Món thiếu 1–2 nhóm nguyên liệu', more: 'Món cần bổ sung thêm nguyên liệu',
+    tools: 'Món đủ nguyên liệu nhưng thiếu dụng cụ',
+    alternatives: 'Món có lựa chọn nguyên liệu thay thế',
+    unknown: 'Món cần Admin kiểm tra thông tin nguyên liệu'
+  };
+  const smartMissing = r => Array.isArray(r.missing_ingredients) ? r.missing_ingredients : [];
+  const smartRequired = r => Math.max(0,Number(r.total_ingredients) || 0);
+  const smartMissingCount = r => Number.isInteger(Number(r.missing_count)) && r.missing_count != null
+    ? Math.max(0,Number(r.missing_count)) : smartMissing(r).length;
+  const smartClass = r => {
+    if (smartRequired(r) === 0) return 'unknown';
+    if (r.can_cook_now === true && r.tool_check_enabled) {
+      if (!r.tool_data_complete) return 'unknown';
+      return r.can_cook_with_tools === true ? 'ready' : 'tools';
+    }
+    if (r.can_cook_now === true) return 'ready';
+    const count = smartMissingCount(r);
+    if (!count) return 'unknown';
+    return count <= 2 ? 'near' : 'more';
+  };
+  const smartHasAlternatives = r =>
+    (Array.isArray(r.alternative_matches) && r.alternative_matches.length > 0) ||
+    smartMissing(r).some(i => Array.isArray(i.alternatives) && i.alternatives.length > 1);
+  const smartFiltered = (recipes, filter) => recipes.filter(r =>
+    filter === 'all' || (filter === 'alternatives' ? smartHasAlternatives(r) : smartClass(r) === filter));
+  // YUMMYDAY_GD4_HIEN_DU_NGUYEN_LIEU_V1: không cắt bớt danh sách nguyên liệu.
+  const smartTagList = (items, tagClass = '') => {
+    if (!Array.isArray(items) || items.length === 0) return '';
+    const tags = items.map(item => {
+      const name = typeof item === 'string' ? item : item?.name;
+      if (!name) return '';
+      return `<span class="yd-smart-ingredient-tag ${tagClass}">${escapeHtml(name)}</span>`;
+    }).filter(Boolean).join('');
+    return tags ? `<div class="yd-smart-ingredient-tags">${tags}</div>` : '';
+  };
+  function renderSmartPanel(recipes) {
+    const panel = $('ydSmartPanel');
+    panel.hidden = false;
+    const total = recipes.length;
+    const ready = smartFiltered(recipes,'ready').length;
+    const near = smartFiltered(recipes,'near').length;
+    const more = smartFiltered(recipes,'more').length;
+    const tools = smartFiltered(recipes,'tools').length;
+    const unknown = smartFiltered(recipes,'unknown').length;
+    const alternatives = smartFiltered(recipes,'alternatives').length;
+    const counts = {all:total,ready,near,more,tools,unknown,alternatives};
+    for (const el of panel.querySelectorAll('[data-smart-count]')) {
+      el.textContent = `(${counts[el.dataset.smartCount] || 0})`;
+    }
+    const unknownButton = panel.querySelector('[data-smart-filter="unknown"]');
+    unknownButton.hidden = unknown === 0;
+    panel.querySelector('[data-smart-filter="tools"]').hidden = tools === 0;
+    const mode = smartEngine === 'fastapi' ? 'FastAPI 2.0' : smartEngine === 'nodejs-fallback'
+      ? 'Node.js (dự phòng)' : 'Dữ liệu YummyDay';
+    $('ydSmartOverview').innerHTML = `<span class="yd-smart-overview-title">Kết quả gợi ý từ nguyên liệu đã chọn</span>
+      <span class="yd-smart-metric"><i class="fa-solid fa-utensils" aria-hidden="true"></i> ${total} món gợi ý</span>
+      <span class="yd-smart-metric"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <strong>${ready}</strong> món nấu được ngay</span>
+      <span class="yd-smart-metric"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> <strong>${near}</strong> món thiếu 1–2 nhóm</span>
+      ${recipes.some(r=>r.tool_check_enabled) ? `<span class="yd-smart-metric"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> ${tools} món thiếu dụng cụ</span>` : ''}
+      <span class="yd-smart-engine" title="Dịch vụ xử lý gợi ý">${escapeHtml(mode)}</span>`;
+    for (const btn of panel.querySelectorAll('[data-smart-filter]')) {
+      const active = btn.dataset.smartFilter === smartFilter;
+      btn.classList.toggle('is-active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    }
+  }
+  function renderResults(recipes, kind = 'suggest', keyword = '', fullCount = recipes.length, skipScroll = false) {
+    const result = $('result-section');
+    const cards = $('recipes-list');
+    const isSuggest = kind === 'suggest';
+    result.style.display = 'block';
+    if (kind !== 'method') { $('methodCountBanner').hidden = true; clearMethodPagination(); }
+    $('ydSmartPanel').hidden = !isSuggest;
+    $('resultHeading').textContent = isSuggest ? 'Gợi ý món ăn phù hợp' :
+      kind === 'method' ? 'Khám phá món ngon theo cách chế biến' : 'Kết quả tìm kiếm món ăn';
+    $('resultSubheading').textContent = isSuggest
+      ? 'Khám phá món có thể nấu ngay và những món chỉ cần bổ sung vài nguyên liệu.'
+      : kind === 'method' ? 'Những món ăn được Admin phân loại trong kho công thức YummyDay.'
+      : 'Tìm công thức chi tiết theo tên món trong kho YummyDay.';
+    if (kind === 'search') {
+      $('resultNotice').textContent = `Kết quả tìm kiếm “${keyword}”: ${recipes.length} món.`;
+    } else if (kind === 'method') {
+      $('resultNotice').textContent = `Cách chế biến: ${keyword} — ${fullCount} công thức trong YummyDay.`;
+    } else {
+      renderSmartPanel(recipes);
+      const shown = smartFiltered(recipes,smartFilter);
+      $('resultNotice').textContent = `Tìm thấy ${shown.length} món ăn từ nguyên liệu bạn đã chọn.`;
+    }
+    const shownRecipes = isSuggest ? smartFiltered(recipes,smartFilter) : recipes;
+    if (!shownRecipes.length) {
+      const emptyText = kind === 'method' ? 'Chưa có món thuộc nhóm này trong dữ liệu YummyDay.' :
+        isSuggest && recipes.length ? 'Chưa có công thức thuộc nhóm này. Hãy chọn bộ lọc khác.' :
+        'Chưa tìm thấy món phù hợp. Hãy thử chọn nguyên liệu khác hoặc đổi từ khóa.';
+      cards.innerHTML = `<div class="col-12"><div class="yd-smart-empty">${escapeHtml(emptyText)}</div></div>`;
+      result.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    cards.innerHTML = shownRecipes.map(r => {
+      const total = smartRequired(r);
+      const matched = Math.max(0,Number(r.match_count) || 0);
+      const pct = Math.max(0,Math.min(100,Number(r.match_percent ?? (total ? Math.round(matched * 100 / total) : 0)) || 0));
+      const missing = smartMissing(r);
+      const missingCount = smartMissingCount(r);
+      const state = smartClass(r);
+      const statusName = {ready:'✓ Nấu được ngay',near:`Thiếu ${missingCount} nhóm`,
+        more:`Thiếu ${missingCount} nhóm`, tools:'Thiếu dụng cụ', unknown:'Cần kiểm tra dữ liệu'}[state];
+      const explanation = r.recommendation_explanation || (state === 'ready'
+        ? 'Bạn đã chọn đủ các nhóm nguyên liệu bắt buộc.'
+        : state === 'unknown' ? 'Công thức chưa khai báo đủ nguyên liệu bắt buộc; cần Admin kiểm tra.'
+        : `Bạn có ${matched}/${total} nhóm nguyên liệu bắt buộc.`);
+      const altGroups = Array.isArray(r.alternative_matches) ? r.alternative_matches : [];
+      const missingAlt = missing.filter(i => Array.isArray(i.alternatives) && i.alternatives.length > 1);
+      const optional = Array.isArray(r.missing_optional_ingredients) ? r.missing_optional_ingredients : [];
+      const neededTools = Array.isArray(r.kitchen_tools) ? r.kitchen_tools : [];
+      const missingTools = Array.isArray(r.missing_tools) ? r.missing_tools : [];
+      const alternativeText = [
+        ...altGroups.map(g => `Đã chọn ${g.chosen?.name || 'một nguyên liệu'} thay cho nhóm: ${
+          Array.isArray(g.alternatives) ? g.alternatives.map(x => x.name).join(' hoặc ') : ''}`),
+        ...missingAlt.map(g => `Có thể dùng một trong: ${g.alternatives.map(x => x.name).join(' hoặc ')}`)
+      ];
+      const displayId = Number(r.id);
+      return `<div class="col-md-6 col-xl-4">
+        <article class="card recipe-card yd-smart-card h-100">
+          <div class="position-relative">
+            ${image(r.image_url,r.title,'card-img-top')}
+            <span class="yd-smart-badge yd-smart-badge--${isSuggest ? state : 'other'}">${isSuggest ? escapeHtml(statusName) : 'Công thức YummyDay'}</span>
+          </div>
+          <div class="card-body">
+            <h3 class="yd-smart-title">${escapeHtml(r.title)}</h3>
+            <p class="yd-smart-description">${escapeHtml(r.description || 'Xem hướng dẫn để biết cách chế biến món ăn.')}</p>
+            ${isSuggest ? `<div class="yd-smart-score">
+                <span class="yd-smart-score-label">${total ? `Khớp ${matched}/${total} nhóm nguyên liệu bắt buộc` : 'Chưa đủ thông tin nguyên liệu'}</span>
+                <strong class="yd-smart-score-percent">${total ? `${pct}%` : '—'}</strong>
+              </div>
+              ${total ? `<div class="yd-smart-track" role="progressbar" aria-label="Tỷ lệ phù hợp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>` : ''}
+              <p class="yd-smart-explanation">${escapeHtml(explanation)}</p>
+              <div class="yd-smart-details">
+                ${missing.length ? `<div class="yd-smart-details-line"><strong>🛒 Cần bổ sung:</strong>${smartTagList(missing,'yd-smart-ingredient-tag--missing')}</div>` : ''}
+                ${alternativeText.length ? `<div class="yd-smart-details-line"><strong>↔ Nguyên liệu thay thế:</strong><div>${alternativeText.map(t=>escapeHtml(t)).join('<br>')}</div></div>` : ''}
+                ${optional.length ? `<div class="yd-smart-details-line"><strong>🌿 Tùy chọn:</strong>${smartTagList(optional)}</div>` : ''}
+                ${neededTools.length ? `<div class="yd-smart-details-line"><strong>🍳 Dụng cụ cần:</strong>${smartTagList(neededTools)}</div>`
+                  : `<div class="yd-smart-details-line"><strong>🍳 Dụng cụ:</strong> Chưa được khai báo</div>`}
+                ${r.tool_check_enabled && missingTools.length ? `<div class="yd-smart-details-line"><strong>⚠️ Dụng cụ chưa có:</strong>${smartTagList(missingTools,'yd-smart-ingredient-tag--missing')}</div>` : ''}
+                ${r.tool_check_enabled && neededTools.length && !missingTools.length ? '<div class="yd-smart-tool-ready">✓ Bạn đã có đủ dụng cụ được liên kết</div>' : ''}
+              </div>` : '<div class="mt-auto"></div>'}
+            <div class="yd-fav-actions">
+              <button class="btn detail-btn" data-recipe-id="${displayId}" type="button">Xem công thức chi tiết <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></button>
+              ${window.YummyFavorites.button(displayId)}
+            </div>
+          </div>
+        </article>
+      </div>`;
+    }).join('');
+    if (!skipScroll) $('resultHeading').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  async function suggestRecipes() {
+    const ingredient_ids = selectedIds();
+    if (!ingredient_ids.length) { alert('Bạn hãy chọn ít nhất một nguyên liệu nhé!'); return; }
+    const button = $('suggestButton');
+    button.disabled = true;
+    try {
+      const data = await request('/recipes/suggest', {
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ingredient_ids, tool_ids:[]})
+      });
+      all.recommendations = Array.isArray(data.data) ? data.data : [];
+      smartFilter = 'all';
+      smartEngine = String(data.engine || '');
+      renderResults(all.recommendations);
+    } catch(err) {
+      $('result-section').style.display = 'block';
+      $('ydSmartPanel').hidden = true;
+      $('resultNotice').textContent = '';
+      $('recipes-list').innerHTML = `<div class="col-12 text-danger">${escapeHtml(err.message)}</div>`;
+    } finally { button.disabled = false; }
+  }
+  $('ydSmartFilters').addEventListener('click', event => {
+    const filterButton = event.target.closest('[data-smart-filter]');
+    if (!filterButton || filterButton.hidden || !Object.prototype.hasOwnProperty.call(smartFilterNames,filterButton.dataset.smartFilter)) return;
+    smartFilter = filterButton.dataset.smartFilter;
+    renderResults(all.recommendations,'suggest');
+  });
+  // YUMMYDAY_GD4_SMART_RESULTS_END
+  window.suggestRecipes = suggestRecipes;
+  // Tim mon theo ten tu kho cong thuc MySQL, khong goi /rank nhieu dot.
+  async function searchRecipes(keyword) {
+    const text = String(keyword || '').trim();
+    if (!text) { alert('Hãy nhập tên món ăn cần tìm.'); return; }
+    try {
+      const response = await request('/recipes/by-method/all');
+      const recipes = Array.isArray(response.data) ? response.data : [];
+      const matches = recipes.filter(r => normalize(r.title).includes(normalize(text)));
+      renderResults(matches,'search',text);
+    } catch (err) { alert(err.message); }
+  }
+  function renderRecipeDetails(r) {
+    document.getElementById('detailBody').dataset.recipeId = String(Number(r.id) || '');
+    const ing = Array.isArray(r.ingredients) ? r.ingredients : [];
+    const cookingTools = Array.isArray(r.kitchen_tools) ? r.kitchen_tools : [];
+    $('detailTitle').textContent = r.title || 'Chi tiết công thức';
+    $('detailBody').innerHTML = `
+      <div class="row g-4">
+        <div class="col-lg-5">
+          ${image(r.image_url, r.title, 'detail-cover')}
+          <p class="text-muted mt-3">${escapeHtml(r.description || '')}</p>
+          <div class="yd-fav-detail-actions">${window.YummyFavorites.button(r.id,'yd-fav-detail-button',true)}</div>
+          <div class="alert alert-light border small mb-0 mt-3"><b>⭐ Điểm trung bình:</b>
+            <span id="averageRating">${r.average_rating == null ? 'Chưa có đánh giá' : `${Number(r.average_rating).toFixed(1)}/5`}</span>
+            · <span id="reviewCount">${Number(r.review_count) || 0}</span> đánh giá
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <h3 class="h5 fw-bold">🥕 Nguyên liệu cần chuẩn bị</h3>
+          ${ing.length ? `<div>${ing.map(i => `
+            <div class="detail-ingredient"><span>${escapeHtml(i.name)}${Number(i.is_optional) === 1 ? ' <small class="yd-detail-ing-note">(tùy chọn)</small>' : ''}${i.alternative_group ? ' <small class="yd-detail-ing-note">(có thể thay thế)</small>' : ''}</span><b>${escapeHtml(i.quantity || 'Tùy khẩu vị')}</b></div>`).join('')}</div>`
+            : '<p class="text-muted">Chưa có thông tin nguyên liệu.</p>'}
+          <h3 class="h5 fw-bold mt-4">🍳 Dụng cụ cần chuẩn bị</h3>
+          ${cookingTools.length ? `<div class="yd-home-detail-tools">${cookingTools.map(t => `<span class="yd-home-detail-tool">${escapeHtml(t.name)}</span>`).join('')}</div>` : '<p class="text-muted">Chưa được khai báo dụng cụ.</p>'}
+          <h3 class="h5 fw-bold mt-4">👨‍🍳 Hướng dẫn thực hiện</h3>
+          <div class="detail-instructions">${escapeHtml(r.instructions || 'Chưa có hướng dẫn chi tiết.')}</div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <h3 class="h5 fw-bold">⭐ Đánh giá từ cộng đồng</h3>
+          <div id="reviewList" aria-live="polite">Đang tải đánh giá...</div>
+        </div>
+        <div class="col-lg-5">
+          <h3 class="h5 fw-bold">Viết đánh giá của bạn</h3>
+          ${token() && savedUser() ? `
+            <form id="reviewForm">
+              <label class="form-label" for="rating">Chấm điểm từ 1 đến 5 sao</label>
+              <select class="form-select mb-3" id="rating" required>
+                <option value="5">★★★★★ – 5 sao</option>
+                <option value="4">★★★★☆ – 4 sao</option>
+                <option value="3">★★★☆☆ – 3 sao</option>
+                <option value="2">★★☆☆☆ – 2 sao</option>
+                <option value="1">★☆☆☆☆ – 1 sao</option>
+              </select>
+              <label for="reviewComment" class="form-label">Bình luận (không bắt buộc)</label>
+              <textarea id="reviewComment" maxlength="2000" rows="4" class="form-control mb-3" placeholder="Bạn cảm thấy món này thế nào?"></textarea>
+              <button type="submit" class="btn btn-warning fw-bold">Gửi đánh giá</button>
+              <p id="reviewStatus" class="small mt-2" role="status"></p>
+            </form>` : `<p class="text-muted">Hãy <a href="auth.html">đăng nhập</a> để đánh giá công thức.</p>`}
+        </div>
+      </div>`;
+    // V55: Ngăn điều hướng mặc định kể cả khi biểu mẫu thay đổi động.
+    if ($('reviewForm')) $('reviewForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (window.YummyV53?.submitReview) return window.YummyV53.submitReview(event);
+      return sendReview(event);
+    });
+  }
+  async function loadReviews(id) {
+    if (window.YummyV53?.renderReviews) return window.YummyV53.renderReviews(id);
+    const area = $('reviewList');
+    if (!area) return;
+    try {
+      const data = await request(`/recipes/${id}/reviews`);
+      const reviews = Array.isArray(data.data) ? data.data : [];
+      if (!reviews.length) {
+        area.innerHTML = '<p class="text-muted">Chưa có đánh giá. Bạn có thể là người đầu tiên!</p>';
+      } else {
+        area.innerHTML = reviews.map(v => {
+          const stars = '★'.repeat(Math.max(0, Math.min(5, Number(v.rating) || 0)));
+          const when = v.created_at ? new Date(v.created_at).toLocaleDateString('vi-VN') : '';
+          return `<div class="review-item"><div class="d-flex justify-content-between gap-2 flex-wrap">
+              <strong>${escapeHtml(v.display_name || 'Người dùng')}</strong><small class="text-muted">${escapeHtml(when)}</small>
+            </div><div class="review-stars">${stars}</div><p class="mb-0 small">${escapeHtml(v.comment || 'Không có bình luận.')}</p></div>`;
+        }).join('');
+      }
+    } catch (err) {
+      area.innerHTML = `<p class="text-danger">${escapeHtml(err.message)}</p>`;
+    }
+  }
+  async function openRecipe(id) {
+    if (!Number.isSafeInteger(Number(id)) || Number(id) < 1) return;
+    // YUMMYDAY_LOGIN_GATE_V6: khách phải đăng nhập để xem chi tiết.
+    const afterLogin = '/index.html?recipe=' + encodeURIComponent(String(id));
+    if (!token() || !savedUser()) {
+      location.assign('/auth.html?next=' + encodeURIComponent(afterLogin));
+      return;
+    }
+    const modal = bootstrap.Modal.getOrCreateInstance($('recipeModal'));
+    $('detailTitle').textContent = 'Đang tải công thức...';
+    $('detailBody').textContent = 'Đang lấy thông tin từ MySQL...';
+    modal.show();
+    try {
+      const result = await request(`/recipes/${id}`, {}, true);
+      const r = result.data;
+      if (!r) throw new Error('Không tìm thấy dữ liệu công thức.');
+      all.detail = r;
+      renderRecipeDetails(r);
+      loadReviews(id);
+      if (token() && savedUser()) {
+        // Backend chỉ lưu nếu tài khoản đã bật history_enabled.
+        request(`/recipes/${id}/view`, { method: 'POST' }, true)
+          .catch(err => console.warn('Không thể lưu lượt xem:', err.message));
+      }
+     } catch (err) {
+      // Token hết hạn hoặc sai: trở lại đăng nhập và giữ đúng món đã chọn.
+      if (err.status === 401 || /không hợp lệ|hết hạn|đăng nhập/i.test(err.message||'')) {
+        localStorage.removeItem('token'); localStorage.removeItem('user');
+        location.assign('/auth.html?next=' + encodeURIComponent(afterLogin));
+        return;
+      }
+      $('detailTitle').textContent = 'Không mở được công thức';
+      $('detailBody').innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
+    }
+  }
+  async function sendReview(event) {
+    event.preventDefault();
+    if (!all.detail) return;
+    const form = $('reviewForm');
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    const id = Number(all.detail.id);
+    $('reviewStatus').textContent = 'Đang lưu đánh giá...';
+    try {
+      const payload = await request(`/recipes/${id}/reviews`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          rating: Number($('rating').value),
+          comment: $('reviewComment').value.trim()
+        })
+      }, true);
+      $('reviewStatus').textContent = payload.message || 'Đã lưu đánh giá!';
+      $('reviewStatus').className = 'small mt-2 text-success';
+      await loadReviews(id);
+      const refreshed = await request(`/recipes/${id}`, {}, true);
+      if (refreshed.data) {
+        $('averageRating').textContent = refreshed.data.average_rating == null
+          ? 'Chưa có đánh giá' : `${Number(refreshed.data.average_rating).toFixed(1)}/5`;
+        $('reviewCount').textContent = Number(refreshed.data.review_count) || 0;
+      }
+    } catch (err) {
+      $('reviewStatus').textContent = err.message;
+      $('reviewStatus').className = 'small mt-2 text-danger';
+    } finally { button.disabled = false; }
+  }
+  async function loadMyHistory() {
+    const viewsArea = $('myHistory');
+    const reviewsArea = $('myReviews');
+    try {
+      const result = await request('/me/history', {}, true);
+      const views = Array.isArray(result.views) ? result.views : [];
+      const reviews = Array.isArray(result.reviews) ? result.reviews : [];
+      viewsArea.innerHTML = views.length ? views.map(v =>
+        `<li><button type="button" class="btn btn-link btn-sm p-0" data-recipe-id="${Number(v.recipe_id)}">${escapeHtml(v.title)}</button> · ${escapeHtml(v.viewed_at ? new Date(v.viewed_at).toLocaleString('vi-VN') : '')}</li>`
+      ).join('') : '<li>Chưa có lịch sử xem.</li>';
+      reviewsArea.innerHTML = reviews.length ? reviews.map(v =>
+        `<li>${escapeHtml(v.title)} — ${Number(v.rating) || 0}/5 sao</li>`
+      ).join('') : '<li>Bạn chưa đánh giá món nào.</li>';
+    } catch (err) {
+      viewsArea.innerHTML = `<li class="text-danger">${escapeHtml(err.message)}</li>`;
+      reviewsArea.innerHTML = '<li>Không tải được dữ liệu.</li>';
+    }
+  }
+  async function loadMyFavorites() {
+    const area = $('myFavorites');
+    const count = $('myFavoritesCount');
+    area.textContent = 'Đang tải danh sách...';
+    try {
+      const rows = await window.YummyFavorites.list();
+      count.textContent = `(${rows.length})`;
+      area.innerHTML = rows.length ? rows.map(r => {
+        const id = Number(r.recipe_id);
+        return `<div class="yd-my-fav">
+          ${image(r.image_url, r.title, 'yd-my-fav-img')}
+          <div class="yd-my-fav-info"><button type="button" class="btn btn-link btn-sm p-0" data-recipe-id="${id}">${escapeHtml(r.title)}</button>
+          <small>${escapeHtml(String(r.description || 'Mở để xem công thức nấu ăn.').slice(0,95))}</small></div>
+          ${window.YummyFavorites.button(id)}
+        </div>`;
+      }).join('') : '<p class="text-muted small mb-0">Bạn chưa lưu món nào. Bấm trái tim ♡ trên món ăn để lưu vào đây.</p>';
+    } catch (err) {
+      area.innerHTML = `<p class="text-danger small">${escapeHtml(err.message)}</p>`;
+    }
+  }
+  async function openProfile({focusFavorites = false} = {}) {
+    const modal = bootstrap.Modal.getOrCreateInstance($('profileModal'));
+    $('profileStatus').textContent = 'Đang tải hồ sơ...';
+    modal.show();
+    try {
+      const result = await request('/me/profile', {}, true);
+      const u = result.data;
+      $('profileUsername').value = u.username || '';
+      $('profileEmail').value = u.email || '';
+      $('profileName').value = u.full_name || '';
+      $('profilePhone').value = u.phone || '';
+      window.YummyProfileV21?.renderProfile(u);
+      $('historyEnabled').checked = Number(u.history_enabled) === 1;
+      $('profileStatus').textContent = '';
+      loadMyHistory();
+      await loadMyFavorites();
+      if (focusFavorites) $('myFavoritesSection').scrollIntoView({behavior:'smooth',block:'center'});
+    } catch (err) {
+      $('profileStatus').textContent = err.message;
+      $('profileStatus').className = 'text-danger small';
+    }
+  }
+  $('profileForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const data = await request('/me/profile', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: $('profileName').value.trim(),
+          phone: $('profilePhone').value.trim(),
+          history_enabled: $('historyEnabled').checked
+        })
+      }, true);
+      $('profileStatus').textContent = data.message || 'Đã lưu hồ sơ.';
+      // YUMMYDAY_V45_PROFILE_SYNC: update the name in the navbar without logging out.
+      try {
+        const cachedUser = savedUser();
+        if (cachedUser && token()) {
+          cachedUser.full_name = $('profileName').value.trim();
+          localStorage.setItem('user', JSON.stringify(cachedUser));
+          window.YummyIdentityV45?.syncFromCache();
+          window.dispatchEvent(new Event('yummyday:profile-updated'));
+        }
+      } catch (_) { /* Profile was saved by the server; UI can refresh on navigation. */ }
+      $('profileStatus').className = 'text-success small';
+    } catch (err) {
+      $('profileStatus').textContent = err.message;
+      $('profileStatus').className = 'text-danger small';
+    }
+  });
+  $('deleteHistory').addEventListener('click', async () => {
+    if (!confirm('Xóa toàn bộ lịch sử xem công thức của bạn? Các đánh giá vẫn được giữ lại.')) return;
+    try {
+      await request('/me/history', { method: 'DELETE' }, true);
+      await loadMyHistory();
+      $('profileStatus').textContent = 'Đã xóa lịch sử xem.';
+      $('profileStatus').className = 'text-success small';
+    } catch (err) { $('profileStatus').textContent = err.message; }
+  });
+  document.addEventListener('yummyday:favorites-changed', () => {
+    if ($('profileModal').classList.contains('show')) loadMyFavorites();
+  });
+  document.addEventListener('click', event => {
+    /* YUMMYDAY_REVIEW_MODAL_V56 */
+    // Chỉ mở công thức từ nút/link thực sự, không bắt click từ #detailBody.
+    const btn = event.target.closest('button[data-recipe-id], a[data-recipe-id]');
+    if (!btn) return;
+    const id = Number(btn.dataset.recipeId);
+    if (id > 0) {
+      // Nếu đang ở hồ sơ, đóng modal trước khi mở công thức để không chồng backdrop.
+      const profileEl = $('profileModal');
+      if (profileEl.classList.contains('show')) {
+        const profile = bootstrap.Modal.getInstance(profileEl);
+        profileEl.addEventListener('hidden.bs.modal', () => openRecipe(id), { once: true });
+        profile.hide();
+      } else openRecipe(id);
+    }
+  });
+  // Menu Món ngon: thay danh sách kết quả ngay trên trang chủ, không mở cửa sổ riêng.
+  document.querySelectorAll('#monNgonDropdown + .dropdown-menu [data-cooking-method]')
+    .forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      showCookingMethod(link.dataset.cookingMethod);
+    }));
+
+  $('viewAllRecipesBtn').addEventListener('click', () => showCookingMethod('all'));
+
+  // Mở công thức được liên kết từ trang Dụng cụ bếp.
+  const linkedRecipe = Number(new URLSearchParams(location.search).get('recipe'));
+  if(Number.isSafeInteger(linkedRecipe) && linkedRecipe > 0) {
+    openRecipe(linkedRecipe);
+  }
+  renderAccount();
+  document.addEventListener('click', e => {
+    const drop = $('ydAccountMenu');
+    if (drop?.open && !drop.contains(e.target)) drop.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('ydAccountMenu')) $('ydAccountMenu').open = false;
+  });
+  const requestedView = new URLSearchParams(location.search);
+  if (token() && savedUser() && requestedView.get('favorites') === '1') openProfile({focusFavorites:true});
+  else if (token() && savedUser() && requestedView.get('profile') === '1') openProfile();
+  refreshMethodCounts();
+  const navParams = new URLSearchParams(location.search);
+  const navMethod = navParams.get('method');
+  const navSearch = (navParams.get('search') || '').trim();
+  const ingredientsReady = loadIngredients();
+  loadLatest();
+  if (navMethod && Object.prototype.hasOwnProperty.call(methodLabels, navMethod)) {
+    showCookingMethod(navMethod);
+  } else if (navSearch) {
+    ingredientsReady.then(() => searchRecipes(navSearch));
+  }
+})();
+</script>
+  <script defer src="/assets/js/yummyday-ingredient-explorer.js?v=60"></script>
+  <script defer src="/assets/js/yummyday-recipe-directory.js?v=4"></script>
+  <script defer src="/assets/js/yummyday-banner-600.js?v=6002"></script>
+<script defer src="/assets/js/yummyday-shared-nav.js?v=29"></script>
+<script defer src="/assets/js/yummyday-public-pages-v35.js?v=35"></script>
+<script defer src="/assets/js/yummyday-identity-v45.js?v=45"></script>
+  <script defer src="/assets/js/yummyday-hero-text-v49.js?v=49"></script>
+  <script defer src="/assets/js/yummyday-cooking-v53.js?v=54-fix55-v56"></script>
+  <script defer src="/assets/js/yummyday-feedback-home-v57.js?v=57"></script>
+  <!-- YUMMYDAY_V61_SEARCH_JS -->
+  <script defer src="/assets/js/yummyday-search-suggest-v61.js?v=61.0.0"></script>
+</body>
+</html>

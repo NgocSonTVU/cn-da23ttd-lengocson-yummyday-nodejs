@@ -1,0 +1,800 @@
+/* YummyDay - giao dien trang chu tham khao mau 2. Chi tac dong trang .page-home */
+.page-home{--forest:#174d2c;--forest-deep:#103d25;--forest-ink:#123d25;--cream:#fff9eb;--tint:#f4f5e9;--gold:#f7be2d;background:#fffaf0;color:#193b27;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.page-home [hidden]{display:none!important}
+.page-home .container{max-width:1312px}
+.page-home .navbar{background:linear-gradient(96deg,#195533,#094022)!important;box-shadow:none!important;padding:8px 0!important;border:0!important;min-height:72px}
+.page-home .navbar .container{gap:12px}
+.page-home .navbar-brand{font-size:30px;font-family:'Brush Script MT','Segoe Script',cursive;font-weight:800;color:#fff!important;white-space:nowrap;margin-right:26px;line-height:1}
+.page-home .navbar .nav-link{color:#f5fff7!important;font-size:15px;font-weight:750;margin:0 8px;border:0!important;padding:9px 13px!important;border-radius:30px!important}
+.page-home .navbar .nav-link:hover,.page-home .navbar .nav-link:focus-visible{background:#ffffff25!important;color:#fff!important}
+.page-home .navbar .nav-link[href="#"]:not(.dropdown-toggle){background:#f7fff2!important;color:#12432b!important}
+.page-home .navbar-toggler{border:1px solid #ffffff66;background:#ffffffed}
+.page-home .dropdown-menu.custom-dropdown-menu{border:1px solid #dfe9d5;border-radius:17px;margin-top:4px;padding:8px;box-shadow:0 16px 30px #183e2d1a!important}
+.page-home .dropdown-menu .dropdown-item{padding:8px 12px;color:#17452b;font-size:14px;border-radius:9px}
+.page-home #auth-section{gap:4px;flex-wrap:nowrap}
+.page-home #auth-section #headerSearchForm{width:230px!important;margin-right:8px!important}
+.page-home #auth-section .search-bar{background:#fff;border:0;border-radius:24px 0 0 24px!important;font-size:14px;min-width:0}
+.page-home #auth-section #headerSearchForm .btn{border:0!important;background:#fff;border-radius:0 24px 24px 0;color:#254830}
+.page-home #auth-section a[href="admin.html"]{background:#2b7d3c!important;border:1px solid #ffffff4a;color:#fff!important;border-radius:14px;padding:9px 11px;font-size:14px}
+.page-home #auth-section #openProfile{border:1px solid #ffffff66;color:#fff;background:#154d2e;border-radius:30px!important;font-weight:700;font-size:13px;white-space:nowrap;padding:8px 11px}
+.page-home #auth-section #logoutUser{background:#fff!important;color:#ca3434!important;border:1px solid #f4b6b1!important;font-size:13px;white-space:nowrap;padding:8px 11px}
+.page-home #auth-section .btn-register{background:#fff;color:#195533!important;font-size:14px;font-weight:700}
+/* Hero ngang: anh tu mau tham khao chi dung phan khong co chu. */
+.page-home .modern-hero{position:relative;overflow:hidden;isolation:isolate;min-height:340px;background:linear-gradient(95deg,#f9f7df 0%,#fff3d8 62%,#fff8e8 100%)!important;text-align:left!important;padding:0!important}
+.page-home .modern-hero-photo{position:absolute;right:0;top:0;bottom:0;width:57%;z-index:-2;pointer-events:none}
+.page-home .modern-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block}
+.page-home .modern-hero-fade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg, #fff9ea 0%, #fff6e6 36%, #fff6e5ed 42%, #fff6e59a 52%, transparent 68%)}
+.page-home .modern-hero-inner{min-height:340px;display:flex;align-items:center;position:relative}
+.page-home .modern-hero-copy{width:min(52%,630px);padding:30px 0 25px 22px}
+.page-home .modern-hero-copy h1{color:#17462b!important;font-size:clamp(37px,3.45vw,55px)!important;line-height:1.09;letter-spacing:-.045em;font-weight:880;margin:0 0 14px;position:relative;text-align:left!important;text-shadow:none!important}
+.page-home .sparkle-accent{font-size:35px;vertical-align:top;color:#eab61b;margin-left:10px;font-weight:400}
+.page-home .modern-hero-copy p{color:#284934!important;font-size:17px!important;line-height:1.54;margin:0 0 18px!important;max-width:510px;text-align:left!important}
+.page-home .modern-hero-cta{background:linear-gradient(110deg,#227239,#0b502a);display:inline-flex;align-items:center;gap:12px;color:white!important;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:750;font-size:15px;box-shadow:0 5px 12px #194c3033;white-space:nowrap}
+.page-home .modern-hero-cta:hover{transform:translateY(-2px);background:#175d30}
+.page-home .hero-benefits{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:19px;color:#244c34;font-size:12.5px;font-weight:600}
+.page-home .hero-benefits i{font-size:16px;color:#176636;margin-right:5px}
+.page-home .home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}
+.page-home .home-section-heading h2{display:flex;align-items:center;font-size:clamp(23px,2vw,30px);font-weight:850;color:#164129;margin:0;letter-spacing:-.025em;line-height:1.2}
+.page-home .home-section-heading p{margin:8px 0 0 28px;color:#617362;font-size:14px}
+.page-home .section-dot{display:inline-block;width:17px;height:30px;margin:0 12px 0 0;border-radius:60% 40% 60% 45%;background:#e3eecf;transform:rotate(-25deg);flex:0 0 auto}
+.page-home .home-text-link{background:transparent;border:0;color:#125d31;font-size:13px;font-weight:750;padding:8px 4px;white-space:nowrap}
+.page-home .home-text-link:hover{text-decoration:underline}
+/* The card gallery */
+.page-home .modern-latest{padding:14px 12px 23px}
+.page-home .home-latest-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.page-home .home-food-card{border:1px solid #e6eadc;border-radius:18px;overflow:hidden;box-shadow:0 5px 16px #315f2420;background:#fff;min-width:0;transition:transform .17s}
+.page-home .home-food-card:hover{transform:translateY(-3px)}
+.page-home .home-food-open{position:relative;border:0;background:#edf4e8;width:100%;height:190px;display:block;padding:0;overflow:hidden}
+.page-home .home-food-photo{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.page-home .home-food-open:hover img{transform:scale(1.055)}
+.page-home .home-new-label{position:absolute;left:12px;top:12px;background:#177535;color:white;border-radius:16px;font-size:12px;font-weight:750;padding:5px 10px}
+.page-home .home-food-info{padding:13px 15px 14px}
+.page-home .home-food-info h3{font-size:17px;font-weight:850;line-height:1.3;color:#1b4129;margin:0 0 8px;overflow-wrap:anywhere}
+.page-home .home-food-meta{display:flex;flex-wrap:wrap;gap:16px;color:#45674d;font-size:12px}
+.page-home .home-food-meta i{color:#257a45;margin-right:5px}
+.page-home .home-loading{padding:30px;color:#496f50;background:#f0f6e9;border-radius:14px;grid-column:1/-1;text-align:center}
+/* Ingredient suggestion stays operational below latest recipes. */
+.page-home .modern-ingredients{padding:16px 12px 38px}
+.page-home .modern-ingredients-inner{background:#edf4e6;border-radius:24px;padding:35px 32px;border:1px solid #e2ecdb}
+.page-home .modern-ingredients .section-title{font-size:27px;color:#1a4a2e;font-weight:850;margin-bottom:10px}
+.page-home .modern-ingredients .section-title::before{background:#bfd9aa;z-index:-1}
+.page-home .modern-ingredients .text-muted{color:#627563!important}
+.page-home .modern-ingredients .btn-suggest{background:linear-gradient(110deg,#1d703e,#10552a);border-radius:25px;padding:11px 26px;font-size:15px}
+.page-home .modern-ingredients .btn-suggest:hover{background:#0b5328}
+.page-home .modern-ingredients .ingredient-circle{border-color:#fdfef9}
+.page-home .modern-ingredients .ingredientSwiper .swiper-button-next,.page-home .modern-ingredients .ingredientSwiper .swiper-button-prev{color:#1c5933!important;background:#fff!important}
+.page-home .modern-ingredients .form-control{background:#fff}
+.page-home .modern-ingredients #mainSearchForm button{border-color:#1c6236;color:#1b5f31;font-weight:700}
+.page-home .modern-ingredients #mainSearchForm button:hover{background:#1b6539;color:#fff}
+/* Filter results and public recipe detail modal keep their original functions. */
+.page-home #result-section{scroll-margin-top:92px;padding-top:24px!important}
+.page-home #result-section .section-title{font-weight:850;color:#1a452a}
+.page-home .recipe-card{border:1px solid #e7eadf!important;border-radius:17px;box-shadow:0 5px 16px #2a5a2718}
+.page-home .recipe-card .card-img-top{height:208px}
+.page-home .recipe-card .card-body{padding:18px}
+.page-home .recipe-card .detail-btn{background:#175a31;color:#fff}
+.page-home .recipe-card .detail-btn:hover{background:#0b4324}
+.page-home .recipe-card .badge-category{background:#175b31}
+.page-home #methodCountBanner.method-count-banner{background:linear-gradient(105deg,#145a37,#246c45);margin-bottom:24px}
+/* Footer: same deep green design as mockup */
+.page-home footer{background:linear-gradient(113deg,#123e28,#0e3422)!important;color:#e5f1e7!important;padding:34px 0 17px!important;margin-top:7px}
+.page-home footer .container{max-width:1312px}
+.page-home footer h3{font-family:'Brush Script MT','Segoe Script',cursive;color:white;font-size:31px;margin:0 0 8px}
+.page-home footer h5{font-size:15px;font-weight:850;color:#fff;margin:0 0 14px!important}
+.page-home footer p{font-size:13px;line-height:1.63;color:#e9f1e8;margin-bottom:5px}
+.page-home footer a{color:#ecf7ee!important;text-decoration:none;font-size:13px}
+.page-home footer a:hover{text-decoration:underline}
+.page-home footer .social-icons a{width:32px;height:32px;line-height:32px;border-radius:7px;background:#082e1a;margin-right:7px}
+.page-home footer .footer-grid{display:grid;grid-template-columns:1.1fr 1.1fr 1fr .8fr;gap:28px}
+.page-home footer .footer-column + .footer-column{border-left:1px solid #f4fff32e;padding-left:23px}
+.page-home footer .footer-brand-tag{font-size:13px;font-weight:700;color:#fff}
+.page-home footer .footer-legal{border-top:1px solid #f2ffe347;text-align:center;padding-top:15px;margin-top:19px;font-size:13px}
+.page-home footer .footer-policy{display:flex;flex-direction:column;gap:9px}
+@media(max-width:1170px){
+ .page-home .modern-hero-photo{width:55%}
+ .page-home .modern-hero-copy{width:58%}
+ .page-home .home-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-home #auth-section #headerSearchForm{width:180px!important}
+ .page-home .navbar .nav-link{margin:0 3px;font-size:14px;padding:7px 8px!important}
+}
+@media(max-width:991.98px){
+ .page-home .navbar .navbar-collapse{padding:8px 0}
+ .page-home #auth-section{margin-left:auto}
+ .page-home .modern-hero{min-height:320px}
+ .page-home .modern-hero-inner{min-height:320px}
+ .page-home .modern-hero-photo{width:56%}
+ .page-home .modern-hero-copy{width:58%;padding-left:5px}
+ .page-home .modern-hero-copy h1{font-size:37px!important}
+ .page-home .modern-hero-copy p{font-size:15px!important}
+ .page-home .hero-benefits{font-size:11px;gap:13px}
+ .page-home footer .footer-grid{grid-template-columns:repeat(2,1fr)}
+ .page-home footer .footer-column:nth-child(3){border-left:0;padding-left:0}
+}
+@media(max-width:660px){
+ .page-home .navbar{min-height:66px}
+ .page-home .navbar-brand{font-size:25px;margin-right:0}
+ .page-home .modern-hero{padding-bottom:0!important;min-height:0}
+ .page-home .modern-hero-inner{min-height:0;padding-top:24px;padding-bottom:172px}
+ .page-home .modern-hero-copy{width:100%;padding:0 4px}
+ .page-home .modern-hero-copy h1{font-size:36px!important}
+ .page-home .modern-hero-copy p{font-size:14px!important;max-width:95%}
+ .page-home .modern-hero-cta{font-size:13px;padding:10px 16px}
+ .page-home .hero-benefits{gap:9px;font-size:10px;margin-top:12px}
+ .page-home .modern-hero-photo{top:auto;width:100%;height:172px}
+ .page-home .modern-hero-photo img{object-position:50% 60%}
+ .page-home .modern-hero-fade{background:linear-gradient(180deg,#fff9e9 0%,#fff5e7 54%,transparent 70%)}
+ .page-home .home-section-heading{align-items:flex-start;gap:6px;flex-direction:column}
+ .page-home .home-section-heading h2{font-size:21px}
+ .page-home .home-text-link{padding-left:27px;font-size:12px}
+ .page-home .home-latest-grid{gap:10px}
+ .page-home .home-food-open{height:135px}
+ .page-home .home-food-info{padding:10px}
+ .page-home .home-food-info h3{font-size:14px}
+ .page-home .home-food-meta{font-size:11px;gap:6px}
+ .page-home .modern-ingredients-inner{padding:24px 10px}
+ .page-home .modern-ingredients .section-title{font-size:22px}
+ .page-home footer .footer-grid{grid-template-columns:1fr;gap:16px}
+ .page-home footer .footer-column + .footer-column{border-left:0;padding-left:0}
+}
+
+.page-home footer .social-icons{display:flex;gap:7px}
+.page-home footer .social-icons span{display:grid;place-items:center;background:#092b1b;color:#fff;width:33px;height:33px;border-radius:7px;font-size:15px}
+.page-home footer .footer-policy span{font-size:13px;color:#eef7ee}
+
+
+/* Update: bring ingredient recommendations up right after hero, hide category tiles. */
+.page-home .modern-ingredients{
+  padding: 26px 12px 30px;
+  scroll-margin-top: 92px;
+}
+.page-home .modern-ingredients-inner{
+  background: linear-gradient(125deg,#edf5e8,#f4f8ec);
+  border:1px solid #e0ebd8;
+  padding:27px 30px 24px;
+  border-radius:23px;
+}
+.page-home .modern-ingredients .ingredientSwiper {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 12px !important;
+}
+.page-home .modern-latest{padding-top:10px;padding-bottom:28px}
+
+/* Fix faint logotype on green navbar: forest theme paints gradient/transparent text. */
+.page-home.yummyday-forest .navbar a.navbar-brand,
+.page-home.yummyday-forest .navbar a.navbar-brand:link,
+.page-home.yummyday-forest .navbar a.navbar-brand:visited{
+  display:inline-block;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  background:transparent !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  opacity:1 !important;
+  filter:none !important;
+  text-shadow:0 2px 8px rgba(0,0,0,.22);
+  font-weight:900;
+  text-decoration:none;
+}
+.page-home.yummyday-forest .navbar a.navbar-brand .home-brand-accent{
+  color:#d9f4ae !important;
+  -webkit-text-fill-color:#d9f4ae !important;
+  opacity:1 !important;
+}
+@media(max-width:660px){
+  .page-home .modern-ingredients{padding:20px 9px 22px}
+  .page-home .modern-ingredients-inner{padding:22px 12px 19px}
+}
+
+
+/* ==============================================================
+   YummyDay hero v3 — full-viewport food photo, readable copy.
+   Contains no backend/data changes. The ingredients start below
+   the first viewport; sticky navbar remains available.
+   ============================================================== */
+.page-home .modern-hero {
+  position: relative;
+  min-height: max(580px, calc(100svh - 76px));
+  padding: 0 !important;
+  background: #fff7e6 !important;
+}
+.page-home .modern-hero-inner {
+  min-height: max(580px, calc(100svh - 76px));
+  padding-top: 45px;
+  padding-bottom: 85px;
+  display: flex;
+  align-items: center;
+}
+.page-home .modern-hero-photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.page-home .modern-hero-photo img {
+  object-fit: cover;
+  object-position: 73% 50%;
+}
+.page-home .modern-hero-fade {
+  z-index: -1;
+  background: linear-gradient(90deg,
+    #fff9ed 0%,
+    rgba(255,249,237,.99) 24%,
+    rgba(255,249,237,.95) 32%,
+    rgba(255,249,237,.82) 39%,
+    rgba(255,249,237,.44) 50%,
+    rgba(255,249,237,.08) 67%,
+    rgba(255,249,237,0) 85%);
+}
+.page-home .modern-hero-copy {
+  width: min(55%, 680px);
+  padding: 0 0 0 12px;
+}
+.page-home .modern-hero-copy h1 {
+  font-size: clamp(42px, 4.15vw, 68px) !important;
+  letter-spacing: -.045em;
+  line-height: 1.105;
+  font-weight: 900;
+  max-width: 685px;
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.page-home .modern-hero-copy p {
+  font-size: clamp(16px, 1.25vw, 20px) !important;
+  line-height: 1.65;
+  max-width: 525px;
+  margin-bottom: 26px !important;
+}
+.page-home .modern-hero-cta {
+  padding: 14px 25px;
+  font-size: 16px;
+  min-height: 50px;
+}
+.page-home .hero-benefits {
+  margin-top: 25px;
+  gap: 22px;
+  font-size: 13px;
+}
+.page-home .modern-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 23px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 18px;
+  color: #fff;
+  background: rgba(12,53,31,.76);
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(10,55,26,.2);
+  text-decoration: none;
+}
+.page-home .modern-scroll-cue:hover,
+.page-home .modern-scroll-cue:focus-visible {
+  background: #165b34;
+  color: #fff;
+}
+.page-home #ingredientSuggestions {scroll-margin-top: 82px}
+@media (min-width: 661px) and (max-width: 991.98px) {
+  .page-home .modern-hero,
+  .page-home .modern-hero-inner {min-height: max(560px, calc(100svh - 76px))}
+  .page-home .modern-hero-copy {width: 60%;padding-left: 8px}
+  .page-home .modern-hero-copy h1 {font-size: clamp(40px, 5vw, 55px) !important}
+  .page-home .modern-hero-photo {inset: 0;width: 100%;height: 100%}
+  .page-home .modern-hero-fade {background: linear-gradient(90deg,#fff9ed 0%,rgba(255,249,237,.97) 28%,rgba(255,249,237,.83) 43%,rgba(255,249,237,.14) 80%)}
+}
+@media (max-width: 660px) {
+  .page-home .modern-hero {min-height: max(670px, calc(100svh - 66px));}
+  .page-home .modern-hero-inner {
+    min-height: max(670px, calc(100svh - 66px));
+    align-items: flex-start;
+    padding: clamp(36px, 7svh, 70px) 12px 275px;
+  }
+  .page-home .modern-hero-copy {width:100%;padding:0 5px}
+  .page-home .modern-hero-copy h1 {
+    font-size: clamp(34px,8.7vw,43px) !important;
+    line-height:1.12;
+    margin-bottom:17px;
+  }
+  .page-home .modern-hero-copy p {font-size:15px !important;line-height:1.55;margin-bottom:18px!important;max-width:96%}
+  .page-home .modern-hero-cta {min-height:44px;font-size:13px;padding:10px 16px;white-space:normal}
+  .page-home .hero-benefits {margin-top:18px;gap:10px 14px;font-size:11px}
+  .page-home .modern-hero-photo {inset:auto 0 0;width:100%;height:48%;}
+  .page-home .modern-hero-photo img {object-position: 49% 50%}
+  .page-home .modern-hero-fade {
+    background: linear-gradient(180deg,
+       #fff9ed 0%,rgba(255,249,237,.99) 35%,
+       rgba(255,249,237,.94) 48%,rgba(255,249,237,.25) 65%,
+       rgba(255,249,237,0) 84%);
+  }
+  .page-home .modern-scroll-cue {bottom:17px;font-size:11px;padding:7px 13px;white-space:nowrap}
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .modern-scroll-cue {scroll-behavior:auto}
+}
+
+
+/* YummyDay hero v4 — user-selected dark kitchen image + new Vietnamese heading.
+   Photo stays full bleed; ingredients remain below the first viewport. */
+.page-home .modern-hero {
+  background:#1b1b1a !important;
+}
+.page-home .modern-hero-photo {
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+}
+.page-home .modern-hero-photo img {
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center center;
+}
+.page-home .modern-hero-fade {
+  background:linear-gradient(90deg,
+    rgba(10,15,12,.75) 0%,
+    rgba(10,15,12,.64) 28%,
+    rgba(12,16,12,.47) 46%,
+    rgba(12,16,12,.16) 67%,
+    rgba(12,16,12,.04) 100%) !important;
+}
+.page-home .modern-hero-copy {width:min(60%,720px)}
+.page-home .modern-hero-copy h1 {
+  color:#fffaf0 !important;
+  max-width:750px;
+  font-size:clamp(39px,4vw,66px) !important;
+  line-height:1.12;
+  letter-spacing:-.035em;
+  text-shadow:0 3px 18px rgba(0,0,0,.32) !important;
+}
+.page-home .modern-hero-copy h1 .sparkle-accent {color:#f7c95b!important}
+.page-home .modern-hero-copy p {
+  color:#f1f7ed !important;
+  text-shadow:0 2px 10px rgba(0,0,0,.38) !important;
+  max-width:565px;
+}
+.page-home .modern-hero-cta {
+  background:#f6edcb !important;
+  color:#154528 !important;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+.page-home .modern-hero-cta:hover,
+.page-home .modern-hero-cta:focus-visible {
+  background:#fff9e6 !important;
+  color:#103b24 !important;
+}
+.page-home .hero-benefits {color:#f9fcf6 !important;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.page-home .hero-benefits i {color:#f4d36f !important}
+.page-home .modern-scroll-cue {background:rgba(12,53,31,.75)}
+@media(min-width:661px) and (max-width:991.98px){
+ .page-home .modern-hero-copy {width:62%}
+ .page-home .modern-hero-fade {background:linear-gradient(90deg,rgba(10,15,12,.85),rgba(10,15,12,.62) 52%,rgba(10,15,12,.12)) !important}
+}
+@media(max-width:660px){
+ .page-home .modern-hero {background:#1b1b1a!important}
+ .page-home .modern-hero-photo {inset:0!important;width:100%!important;height:100%!important}
+ .page-home .modern-hero-photo img {object-position:64% 50%}
+ .page-home .modern-hero-fade {
+   background:linear-gradient(180deg,rgba(10,16,12,.82) 0%,rgba(10,16,12,.78) 39%,rgba(10,16,12,.55) 67%,rgba(10,16,12,.18) 100%) !important;
+ }
+ .page-home .modern-hero-inner {align-items:flex-start;padding-top:clamp(65px,12svh,100px);padding-bottom:110px}
+ .page-home .modern-hero-copy {width:100%;padding:0 3px}
+ .page-home .modern-hero-copy h1 {font-size:clamp(33px,8.2vw,43px) !important}
+ .page-home .hero-benefits {gap:9px 12px;color:#f9fcf6!important}
+ .page-home .modern-scroll-cue {bottom:18px}
+}
+
+
+/* ==========================================================
+   YUMMYDAY HERO v5 — thanh lich / editorial split composition
+   Redesign ONLY hero. Preserves all MySQL, navigation, search,
+   ingredient suggestion, recipe detail and review functionality.
+   ========================================================== */
+.page-home .modern-hero {
+  position:relative;
+  background:linear-gradient(110deg,#fcf8ee 0%,#f7f2e7 51%,#e8efe6 100%) !important;
+  min-height:max(640px,calc(100svh - 76px));
+  overflow:hidden;
+  isolation:isolate;
+}
+.page-home .modern-hero-inner {
+  min-height:max(640px,calc(100svh - 76px));
+  display:flex;
+  align-items:center;
+  padding-top:54px;
+  padding-bottom:90px;
+}
+.page-home .modern-hero-photo {
+  position:absolute;
+  top:25px !important;
+  bottom:25px !important;
+  right:0 !important;
+  left:auto !important;
+  inset:auto 0 25px auto !important;
+  width:51.6% !important;
+  height:calc(100% - 50px) !important;
+  z-index:-2;
+  overflow:hidden;
+  border-radius:66px 0 0 66px;
+  box-shadow:-17px 14px 50px rgba(18,61,36,.09);
+}
+.page-home .modern-hero-photo img {
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:82% 50%;
+  filter:saturate(1.06) contrast(.98) brightness(1.06);
+}
+.page-home .modern-hero-fade {
+  background:linear-gradient(90deg,rgba(252,248,238,.98),rgba(252,248,238,.62) 45%,transparent 57%) !important;
+  pointer-events:none;
+  z-index:-1;
+}
+.page-home .modern-hero-copy {
+  width:min(57%,685px) !important;
+  padding:0 22px 0 8px !important;
+  position:relative;
+  z-index:1;
+}
+.page-home .modern-hero-kicker {
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:#267346;
+  font-weight:850;
+  font-size:12px;
+  letter-spacing:.16em;
+  margin-bottom:25px;
+}
+.page-home .modern-hero-kicker-dot {
+  width:7px; height:7px; border-radius:50%;
+  display:inline-block;
+  background:#e7a932;
+  box-shadow:0 0 0 5px #f7e8c6;
+}
+.page-home .modern-hero-copy h1 {
+  font-size:clamp(38px,3.25vw,53px) !important;
+  line-height:1.2 !important;
+  letter-spacing:-.042em !important;
+  font-weight:820 !important;
+  color:#163e29 !important;
+  max-width:660px !important;
+  text-shadow:none !important;
+  margin:0 0 21px !important;
+  text-align:left !important;
+  text-wrap:normal;
+}
+.page-home .modern-headline-first,.page-home .modern-headline-second{display:block;}
+.page-home .modern-headline-second {
+  color:#42865c;
+  font-weight:820;
+  margin-top:3px;
+}
+.page-home .modern-hero-copy p {
+  color:#516555 !important;
+  text-shadow:none !important;
+  font-size:17px !important;
+  line-height:1.77 !important;
+  max-width:505px;
+  margin:0 0 30px !important;
+}
+.page-home .modern-hero-actions {
+  display:flex; align-items:center; flex-wrap:wrap; gap:13px 22px;
+}
+.page-home .modern-hero-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  background:#165c34 !important;
+  color:#fff !important;
+  border:1px solid #165c34;
+  border-radius:14px;
+  box-shadow:0 9px 24px rgba(17,77,39,.17);
+  font-weight:780;
+  padding:15px 22px;
+  min-height:52px;
+  font-size:15px;
+  text-decoration:none;
+  white-space:normal;
+}
+.page-home .modern-hero-cta:hover,.page-home .modern-hero-cta:focus-visible {
+  background:#0f4e29 !important;
+  color:#fff !important;
+  box-shadow:0 12px 25px rgba(17,77,39,.24);
+}
+.page-home .modern-hero-secondary {
+  color:#165c34;
+  font-size:14px;
+  font-weight:770;
+  text-decoration:none;
+  padding:11px 0;
+  border-bottom:1px solid #b2c7b4;
+}
+.page-home .modern-hero-secondary:hover {color:#0f4929;border-color:currentColor;}
+.page-home .modern-hero-secondary i {font-size:11px;margin-left:5px;}
+.page-home .hero-benefits {
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px 18px;
+  margin-top:35px;
+  font-size:12px;
+  font-weight:650;
+  color:#687d69 !important;
+  text-shadow:none !important;
+}
+.page-home .hero-benefits i {
+  font-size:11px;
+  color:#25824a !important;
+  margin-right:5px;
+}
+.page-home .modern-scroll-cue {
+  left:50%; bottom:20px;
+  border:1px solid #d6e2d4;
+  background:rgba(250,252,245,.96) !important;
+  color:#245c38 !important;
+  box-shadow:0 6px 20px rgba(37,70,42,.08);
+}
+.page-home .modern-scroll-cue:hover,.page-home .modern-scroll-cue:focus-visible{
+  background:#fff !important;color:#145c32 !important;
+}
+@media(min-width:1100px){
+  .page-home .modern-headline-first {white-space:nowrap;}
+}
+@media(min-width:661px) and (max-width:1099.98px){
+  .page-home .modern-hero-copy{width:58% !important;}
+  .page-home .modern-hero-copy h1{font-size:clamp(35px,3.8vw,45px) !important;}
+  .page-home .modern-hero-photo{width:49% !important;}
+  .page-home .hero-benefits{gap:10px 12px;font-size:11px;}
+}
+@media(max-width:660px){
+  .page-home .modern-hero {
+    min-height:max(750px,calc(100svh - 66px));
+    background:#fcf8ee !important;
+  }
+  .page-home .modern-hero-inner {
+    min-height:max(750px,calc(100svh - 66px));
+    padding:42px 14px 330px !important;
+    align-items:flex-start;
+  }
+  .page-home .modern-hero-copy {
+    width:100% !important;
+    padding:0 6px !important;
+  }
+  .page-home .modern-hero-kicker {font-size:10px;margin-bottom:20px;letter-spacing:.1em;}
+  .page-home .modern-hero-copy h1 {
+    font-size:clamp(34px,8.6vw,42px) !important;
+    line-height:1.19 !important;
+    margin-bottom:15px !important;
+  }
+  .page-home .modern-headline-first{white-space:normal;}
+  .page-home .modern-hero-copy p{font-size:14.5px !important;line-height:1.6 !important;margin-bottom:20px !important;}
+  .page-home .modern-hero-actions{gap:10px;}
+  .page-home .modern-hero-cta {min-height:46px;padding:12px 14px;font-size:13px;}
+  .page-home .modern-hero-secondary{font-size:12px;}
+  .page-home .hero-benefits{font-size:10.5px;gap:7px 12px;margin-top:19px;}
+  .page-home .modern-hero-photo {
+    inset:auto 0 12px 0 !important;
+    top:auto !important;bottom:12px !important;left:0 !important;
+    width:100% !important;height:290px !important;
+    border-radius:36px 36px 0 0;
+    box-shadow:none;
+  }
+  .page-home .modern-hero-photo img{object-position:83% 53%;}
+  .page-home .modern-hero-fade{background:none !important;}
+  .page-home .modern-scroll-cue{bottom:21px !important;background:#f8fbf4 !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-home .modern-hero-cta{transition:none;}
+}
+
+
+/* ===========================================================
+   YummyDay hero v6 – ảnh nguyên liệu mới đã được duyệt.
+   Nền kem đồng bộ thanh điều hướng; ảnh phủ toàn bộ khung.
+   Chỉ thay đổi giao diện, không ảnh hưởng API hoặc MySQL.
+   =========================================================== */
+.page-home.yummyday-forest .navbar {
+  min-height:78px;
+  background:#fbf7ec !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  padding:10px 0 !important;
+}
+.page-home.yummyday-forest .navbar .nav-link {
+  color:#184c30 !important;
+  -webkit-text-fill-color:#184c30 !important;
+  border:0 !important;
+  font-size:15px;
+  font-weight:750;
+}
+.page-home.yummyday-forest .navbar .nav-link:hover,
+.page-home.yummyday-forest .navbar .nav-link:focus-visible,
+.page-home.yummyday-forest .navbar .nav-link.show {
+  background:#eaf1df !important;
+  color:#13532d !important;
+}
+.page-home.yummyday-forest .navbar .nav-link[href="#"]:not(.dropdown-toggle) {
+  background:#e6f0dc !important;
+  color:#184c30 !important;
+  -webkit-text-fill-color:#184c30 !important;
+}
+.page-home.yummyday-forest .navbar a.navbar-brand,
+.page-home.yummyday-forest .navbar a.navbar-brand:link,
+.page-home.yummyday-forest .navbar a.navbar-brand:visited {
+  color:#175432 !important;
+  -webkit-text-fill-color:#175432 !important;
+  background:transparent !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+.page-home.yummyday-forest .navbar a.navbar-brand .home-brand-accent {
+  color:#86a93d !important;
+  -webkit-text-fill-color:#86a93d !important;
+}
+.page-home.yummyday-forest #auth-section #headerSearchForm {
+  width:230px !important;
+}
+.page-home.yummyday-forest #auth-section #headerSearchForm .search-bar,
+.page-home.yummyday-forest #auth-section #headerSearchForm .btn {
+  border:1px solid #d5dfcb !important;
+  background:#fffefa !important;
+  color:#19482e !important;
+}
+.page-home.yummyday-forest #auth-section #headerSearchForm .btn {border-left:0 !important;}
+.page-home.yummyday-forest #auth-section a[href="admin.html"] {
+  background:#257d3a !important;
+  border:1px solid #257d3a !important;
+  color:#fff !important;
+  border-radius:14px;
+}
+.page-home.yummyday-forest #auth-section #openProfile {
+  color:#194a2e !important;
+  background:transparent !important;
+  border:1px solid #c8d4c4 !important;
+}
+.page-home.yummyday-forest #auth-section #logoutUser {
+  background:#fff !important;
+  color:#cc3d3d !important;
+  border:1px solid #eacac6 !important;
+}
+.page-home.yummyday-forest .navbar-toggler {
+  background:#ecf3e6 !important;
+  border:1px solid #bfd1b9 !important;
+}
+.page-home .modern-hero {
+  min-height:max(630px,calc(100svh - 78px));
+  background:#faf1df !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden;
+  isolation:isolate;
+}
+.page-home .modern-hero-photo {
+  position:absolute !important;
+  inset:0 !important;
+  top:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  left:0 !important;
+  width:100% !important;
+  height:100% !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  overflow:hidden;
+  z-index:-2;
+}
+.page-home .modern-hero-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  filter:none;
+}
+.page-home .modern-hero-fade {
+  inset:0 !important;
+  background:linear-gradient(90deg,rgba(251,246,234,.28) 0%,rgba(251,246,234,.18) 31%,transparent 60%) !important;
+  z-index:-1;
+}
+.page-home .modern-hero-inner {
+  min-height:max(630px,calc(100svh - 78px));
+  display:flex;
+  align-items:center;
+  padding:48px 12px 82px !important;
+}
+.page-home .modern-hero-copy {
+  width:min(62%,800px) !important;
+  max-width:800px;
+  padding:0 18px 0 0 !important;
+  z-index:1;
+}
+.page-home .modern-hero-kicker {
+  color:#1e7944;
+  margin-bottom:25px;
+}
+.page-home .modern-hero-copy h1 {
+  color:#15462c !important;
+  font-size:clamp(41px,3.65vw,59px) !important;
+  line-height:1.15 !important;
+  letter-spacing:-.044em !important;
+  max-width:785px !important;
+  margin:0 0 22px !important;
+}
+.page-home .modern-headline-first {white-space:normal !important;}
+.page-home .modern-headline-second {color:#43895d !important;}
+.page-home .modern-hero-copy p {
+  color:#315940 !important;
+  font-size:18px !important;
+  line-height:1.75 !important;
+  max-width:565px;
+  margin:0 0 28px !important;
+}
+.page-home .modern-hero-cta {
+  background:#145f35 !important;
+  border-color:#145f35 !important;
+  border-radius:16px;
+  box-shadow:0 7px 22px rgba(24,68,35,.14);
+}
+.page-home .modern-hero-secondary {color:#135c35 !important;border-color:#adc4ae;}
+.page-home .hero-benefits {color:#376548 !important;margin-top:29px;}
+.page-home .hero-benefits i {color:#176d3a !important;}
+.page-home .modern-scroll-cue {
+  bottom:22px !important;
+  background:rgba(253,252,246,.94) !important;
+  color:#135834 !important;
+  border:1px solid #dbe5d4;
+  backdrop-filter:blur(4px);
+}
+@media(max-width:1199.98px) {
+  .page-home .modern-hero-copy {width:65% !important;}
+  .page-home .modern-hero-copy h1 {font-size:clamp(36px,4.1vw,52px) !important;}
+}
+@media(min-width:661px) and (max-width:991.98px) {
+  .page-home .modern-hero-inner {padding:32px 8px 82px !important;}
+  .page-home .modern-hero-photo img {object-position:59% center;}
+  .page-home .modern-hero-fade {background:linear-gradient(90deg,rgba(251,246,234,.62),rgba(251,246,234,.38) 40%,transparent 90%) !important;}
+  .page-home .modern-hero-copy {width:66% !important;}
+}
+@media(max-width:660px) {
+  .page-home.yummyday-forest .navbar {min-height:66px;padding:8px 0 !important;}
+  .page-home.yummyday-forest .navbar .navbar-collapse {
+    background:#fbf7ec !important;
+    padding:9px 4px 12px !important;
+  }
+  .page-home .modern-hero {min-height:max(720px,calc(100svh - 66px));}
+  .page-home .modern-hero-inner {
+    min-height:max(720px,calc(100svh - 66px));
+    padding:36px 14px 315px !important;
+    align-items:flex-start;
+  }
+  .page-home .modern-hero-copy {width:100% !important;padding:0 5px !important;}
+  .page-home .modern-hero-kicker {font-size:10px;letter-spacing:.1em;margin-bottom:18px;}
+  .page-home .modern-hero-copy h1 {font-size:clamp(32px,8.5vw,42px) !important;line-height:1.15 !important;margin-bottom:16px !important;}
+  .page-home .modern-hero-copy p {font-size:14px !important;max-width:95%;line-height:1.58 !important;margin-bottom:19px !important;}
+  .page-home .modern-hero-cta {padding:12px 15px;font-size:13px;min-height:45px;}
+  .page-home .modern-hero-secondary {font-size:12px;}
+  .page-home .hero-benefits {margin-top:18px;font-size:10px;gap:6px 12px;}
+  .page-home .modern-hero-photo {
+    inset:auto 0 0 !important;
+    top:auto !important;
+    left:0 !important;
+    right:0 !important;
+    bottom:0 !important;
+    width:100% !important;
+    height:46% !important;
+  }
+  .page-home .modern-hero-photo img {object-position:80% center;}
+  .page-home .modern-hero-fade {
+    background:linear-gradient(180deg,#fbf5e8 0%,#fbf5e8 43%,rgba(251,245,232,.1) 77%,transparent 100%) !important;
+  }
+  .page-home .modern-scroll-cue {bottom:14px !important;}
+}

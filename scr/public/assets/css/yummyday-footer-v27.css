@@ -1,0 +1,148 @@
+
+/* YummyDay footer 2026 - xanh rung/kem dong bo trang chu, 3 cot. */
+body footer.ydf-footer {
+  margin: 0 !important;
+  padding: 48px 0 0 !important;
+  background: linear-gradient(115deg, #103e2b 0%, #195238 54%, #0e3827 100%) !important;
+  color: #fffdf2 !important;
+  border-top: 3px solid #367856;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body footer.ydf-footer .ydf-container { max-width: 1330px; margin:0 auto; padding:0 26px; }
+body footer.ydf-footer .ydf-grid {
+  display:grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0;
+  align-items:start;
+}
+body footer.ydf-footer .ydf-column { min-width:0; padding:4px 43px 19px; }
+body footer.ydf-footer .ydf-column:first-child { padding-left:0; }
+body footer.ydf-footer .ydf-column:last-child { padding-right:0; }
+body footer.ydf-footer .ydf-column + .ydf-column {
+  border-left:1px solid rgba(218,242,222,.23);
+}
+body footer.ydf-footer .ydf-brand {
+  display:inline-flex; align-items:center; margin:0 0 17px;
+  min-height:47px; min-width:176px; text-decoration:none;
+}
+body footer.ydf-footer .ydf-brand img {
+  display:none; max-height:49px; width:min(200px,100%); object-fit:contain;
+  object-position:left center;
+  filter:brightness(0) invert(1);
+}
+body footer.ydf-footer .ydf-logo-fallback {
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-style:italic;font-size:36px;font-weight:900;line-height:1.1;
+  letter-spacing:-1.5px;color:#fffaf1;
+}
+body footer.ydf-footer .ydf-logo-fallback span { color:#bfe4a1; }
+body footer.ydf-footer .ydf-slogan {
+  margin:0 0 16px !important;
+  font-size:18px !important;
+  color:#fff !important;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+body footer.ydf-footer .ydf-slogan span { color:#cce5b3; }
+body footer.ydf-footer .ydf-values { display:grid; gap:8px; }
+body footer.ydf-footer .ydf-values p {
+  color:#e4efe3 !important; font-size:15px !important; margin:0 !important;
+  line-height:1.68 !important;
+}
+body footer.ydf-footer .ydf-values strong { color:#fff; font-weight:750; }
+body footer.ydf-footer .ydf-heading {
+  margin:1px 0 24px !important; color:#fff !important;
+  font-size:19px !important; letter-spacing:0; line-height:1.4;
+  font-weight:800;
+}
+body footer.ydf-footer .ydf-contact-list { display:grid;gap:17px; }
+body footer.ydf-footer .ydf-contact-item {
+  display:flex; gap:13px; align-items:flex-start;
+  min-width:0; color:#e9f4e8 !important;
+  font-size:15px !important; text-decoration:none !important; line-height:1.63;
+}
+body footer.ydf-footer .ydf-contact-icon {
+  flex:0 0 19px; color:#eaf6e5; margin-top:1px; text-align:center;
+}
+body footer.ydf-footer a.ydf-contact-item:hover span:last-child,
+body footer.ydf-footer .ydf-policy a:hover {color:#d7f0a8 !important;}
+body footer.ydf-footer .ydf-social {
+  display:flex; gap:12px; flex-wrap:wrap; margin:0 0 22px;
+}
+body footer.ydf-footer .ydf-social a {
+  display:flex; width:44px;height:44px; align-items:center; justify-content:center;
+  border-radius:12px; border:1px solid rgba(255,255,255,.08);
+  background:#0c3526; color:white !important; font-size:19px !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition: transform .18s ease,background .18s ease,box-shadow .18s ease;
+  text-decoration:none !important;
+}
+body footer.ydf-footer .ydf-social a:hover,
+body footer.ydf-footer .ydf-social a:focus-visible {
+  transform:translateY(-3px); background:#267d4d;
+  box-shadow:0 9px 16px rgba(0,0,0,.2);
+}
+body footer.ydf-footer .ydf-policy { display:grid; gap:9px; }
+body footer.ydf-footer .ydf-policy a {
+  color:#eaf4e9 !important; font-size:15px !important;
+  line-height:1.5; text-decoration:none !important;
+  width:fit-content; max-width:100%;
+  transition:color .2s ease;
+}
+body footer.ydf-footer .ydf-bottom {
+  margin-top:25px; padding:19px 0 23px;
+  border-top:1px solid rgba(218,242,222,.27);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; color:#d7e9d8;
+}
+body footer.ydf-footer .ydf-bottom p,
+body footer.ydf-footer .ydf-bottom span {
+  margin:0 !important; font-size:13px !important;
+  color:#d7e9d8 !important; line-height:1.45;
+}
+body footer.ydf-footer a:focus-visible {outline:2px solid #d6eda6;outline-offset:3px;}
+@media(max-width:1020px){
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr 1fr;gap:28px 12px;}
+  body footer.ydf-footer .ydf-column {padding:0 26px 10px;}
+  body footer.ydf-footer .ydf-column:first-child {padding-left:0;}
+  body footer.ydf-footer .ydf-column:nth-child(3) {border-left:0;padding-left:0;}
+  body footer.ydf-footer .ydf-column:last-child {padding-right:0;}
+}
+@media(max-width:650px){
+  body footer.ydf-footer {padding-top:34px !important;}
+  body footer.ydf-footer .ydf-container {padding:0 22px;}
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr;gap:24px;}
+  body footer.ydf-footer .ydf-column,
+  body footer.ydf-footer .ydf-column:first-child,
+  body footer.ydf-footer .ydf-column:nth-child(3),
+  body footer.ydf-footer .ydf-column:last-child {
+    padding:0 0 21px;border-left:0;
+    border-bottom:1px solid rgba(218,242,222,.19);
+  }
+  body footer.ydf-footer .ydf-column + .ydf-column {border-left:0 !important;padding-left:0 !important;}
+  body footer.ydf-footer .ydf-heading {margin-bottom:14px !important;}
+  body footer.ydf-footer .ydf-values p,
+  body footer.ydf-footer .ydf-contact-item,
+  body footer.ydf-footer .ydf-policy a {font-size:14px !important;}
+  body footer.ydf-footer .ydf-bottom {flex-direction:column;text-align:center;margin-top:0;padding:17px 0 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  body footer.ydf-footer .ydf-social a {transition:none;}
+}
+
+body footer.ydf-footer .ydf-contact-icon svg {display:block;}
+body footer.ydf-footer .ydf-social svg {display:block;}
+
+/* Footer dùng chung mọi trang: index, Món chay, Dụng cụ bếp. */
+body footer.ydf-footer {display:block; width:100%; clear:both; position:relative; z-index:1; box-sizing:border-box;}
+body footer.ydf-footer *, body footer.ydf-footer *::before, body footer.ydf-footer *::after {box-sizing:border-box;}
+body footer.ydf-footer .ydf-column .ydf-contact-item {overflow-wrap:anywhere;}
+body footer.ydf-footer .ydf-brand {gap:0;}
+body footer.ydf-footer .ydf-brand img {max-width:202px; height:auto;}
+@media(max-width:650px){body footer.ydf-footer .ydf-social a{width:42px;height:42px;}}
+
+/* V27: logo local and Be Vietnam Pro on all footer columns */
+body footer.ydf-footer{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important}
+body footer.ydf-footer .ydf-brand{min-width:0!important}
+body footer.ydf-footer .ydf-brand img.ydf-brand-local-logo{display:block!important;width:174px!important;height:auto!important;max-height:52px!important;object-fit:contain!important}
+body footer.ydf-footer .ydf-brand .ydf-logo-fallback{display:none!important}

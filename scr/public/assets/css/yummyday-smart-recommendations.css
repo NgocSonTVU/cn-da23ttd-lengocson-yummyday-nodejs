@@ -1,0 +1,118 @@
+/* YummyDay Giai doan 4 - giao dien goi y thong minh.
+   Chi tac dong #result-section, khong anh huong banner, navbar hay footer. */
+#result-section { scroll-margin-top: 110px; }
+#result-section #resultHeading {
+  color:#15442e; font-family:inherit; font-weight:800;
+  font-size:clamp(1.55rem,2.3vw,2.1rem); line-height:1.3;
+}
+#result-section #resultSubheading {color:#637868!important;line-height:1.6;}
+#result-section #resultNotice {color:#365d48!important;font-size:.92rem;}
+#ydSmartPanel[hidden] { display:none!important; }
+#ydSmartPanel {
+  margin:10px 0 26px; padding:20px;
+  border:1px solid #dce9d7; border-radius:20px;
+  background:linear-gradient(120deg,#eff6e9 0%,#f8faf4 100%);
+  box-shadow:0 10px 30px rgba(16,65,40,.055);
+}
+.yd-smart-overview {display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:18px;}
+.yd-smart-overview-title {font-weight:800;color:#16492f;font-size:1.03rem;margin-right:8px;}
+.yd-smart-metric {display:inline-flex;align-items:center;gap:7px;font-size:.89rem;color:#375b44;}
+.yd-smart-metric strong {font-size:1.07rem;color:#174c34;font-weight:850;}
+.yd-smart-metric i {color:#2c8653;}
+.yd-smart-engine {margin-left:auto;color:#577b62;font-size:.77rem;}
+.yd-smart-filters {display:flex;flex-wrap:wrap;gap:8px;}
+.yd-smart-filter {
+  appearance:none;border:1px solid #cbdcca;border-radius:999px;
+  background:#fff;color:#1e5037;font-size:.9rem;font-weight:700;
+  padding:9px 15px;min-height:40px;cursor:pointer;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.yd-smart-filter:hover {border-color:#328258;background:#f0f8ee;transform:translateY(-1px);}
+.yd-smart-filter.is-active,.yd-smart-filter[aria-pressed="true"] {
+  background:#19583a;border-color:#19583a;color:#fff;box-shadow:0 4px 12px rgba(25,88,58,.15);
+}
+.yd-smart-filter:focus-visible {outline:3px solid #b1d99d;outline-offset:2px;}
+.yd-smart-filter-count {font-variant-numeric:tabular-nums;opacity:.85;margin-left:4px;}
+.yd-smart-help {font-size:.8rem;color:#65816c;margin:12px 0 0;line-height:1.55;}
+#result-section .yd-smart-card {
+  border:1px solid #dfe9dd;border-radius:20px;
+  box-shadow:0 10px 28px rgba(24,63,43,.085);overflow:hidden;
+  background:#fff;transition:transform .22s ease,box-shadow .22s ease;
+}
+#result-section .yd-smart-card:hover {transform:translateY(-4px);box-shadow:0 16px 32px rgba(24,63,43,.13);}
+#result-section .yd-smart-card .card-img-top {width:100%;height:210px;object-fit:cover;}
+.yd-smart-badge {
+  position:absolute;top:12px;left:12px;z-index:1;
+  border-radius:999px;padding:7px 12px;font-size:.77rem;font-weight:800;
+  box-shadow:0 2px 8px rgba(0,0,0,.11);max-width:calc(100% - 24px);
+}
+.yd-smart-badge--ready {background:#e1f6e6;color:#155b36;}
+.yd-smart-badge--near {background:#fff3d6;color:#74500d;}
+.yd-smart-badge--more {background:#f2f3ed;color:#586450;}
+.yd-smart-badge--unknown {background:#fff0e9;color:#884329;}
+.yd-smart-badge--other {background:#174b33;color:#fff;}
+.yd-smart-card .card-body {padding:19px;gap:8px;}
+.yd-smart-card .yd-smart-title {font-size:1.18rem;line-height:1.4;margin:0;color:#133f2a;font-weight:800;}
+.yd-smart-card .yd-smart-description {margin:0;color:#66766c!important;font-size:.89rem;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.yd-smart-card .yd-smart-score {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:7px;}
+.yd-smart-score-label {color:#54715c;font-weight:700;font-size:.83rem;}
+.yd-smart-score-percent {font-size:1.3rem;font-weight:850;color:#20744c;white-space:nowrap;}
+.yd-smart-track {height:8px;background:#e2ecdf;border-radius:999px;overflow:hidden;margin:2px 0 8px;}
+.yd-smart-track > span {display:block;height:100%;background:linear-gradient(90deg,#339c60,#1c6643);border-radius:999px;}
+.yd-smart-card .yd-smart-explanation {font-size:.88rem;line-height:1.55;margin:0;padding:10px 12px;
+  background:#f4f8f1;border-left:3px solid #6aa47a;border-radius:8px;color:#27543a;}
+.yd-smart-details {display:grid;gap:8px;margin-top:8px;}
+.yd-smart-details-line {font-size:.86rem;color:#466253;line-height:1.55;overflow-wrap:anywhere;}
+.yd-smart-details-line strong {color:#234c34;}
+.yd-smart-ingredient-tags {display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+.yd-smart-ingredient-tag {display:inline-block;padding:4px 9px;border-radius:999px;font-size:.78rem;line-height:1.3;
+  background:#edf4e9;color:#28573d;border:1px solid #d7e7d0;overflow-wrap:anywhere;}
+.yd-smart-ingredient-tag--missing {background:#fff7e9;color:#815a24;border-color:#f0e2c5;}
+.yd-smart-card .yd-fav-actions {margin-top:auto;padding-top:12px;}
+.yd-smart-card .detail-btn {background:#1b633e!important;color:#fff!important;border-radius:12px!important;min-height:45px;}
+.yd-smart-card .detail-btn:hover {background:#124d31!important;}
+.yd-smart-card .detail-btn:focus-visible {outline:3px solid #a7d3af!important;outline-offset:2px;}
+.yd-smart-empty {padding:28px 18px;text-align:center;background:#f3f8f1;border:1px dashed #c4dbc4;
+ border-radius:16px;color:#4c6b55;line-height:1.55;}
+@media (max-width:768px) {
+  #ydSmartPanel {padding:16px;border-radius:16px;}
+  .yd-smart-overview {gap:8px 14px;}
+  .yd-smart-overview-title {width:100%;}
+  .yd-smart-engine {margin-left:0;width:100%;}
+  .yd-smart-filter {font-size:.82rem;padding:8px 12px;}
+  #result-section .yd-smart-card .card-img-top {height:190px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .yd-smart-filter,#result-section .yd-smart-card {transition:none;}
+}
+
+/* YUMMYDAY_GD4_HIEN_DU_NGUYEN_LIEU_V1: bỏ khung thống kê/bộ lọc ở ảnh mẫu, giữ dữ liệu nội bộ cho JS. */
+#result-section #ydSmartPanel { display:none !important; }
+/* Tất cả nguyên liệu đều hiện, tự xuống dòng, không tạo nút '+N khác'. */
+#result-section .yd-smart-ingredient-tags { display:flex; flex-wrap:wrap; gap:7px; max-height:none; overflow:visible; }
+#result-section .yd-smart-ingredient-tag { white-space:normal; overflow-wrap:anywhere; max-width:100%; }
+
+/* V10 - Bo loc dung cu tuy chon tren trang chu. Khong doi giao dien Admin. */
+#ydHomeToolChooser {
+  max-width:920px; margin:14px auto 4px; padding:11px 15px;
+  border:1px solid #dee9d9; border-radius:14px;
+  background:#fffdf8; color:#28513a; text-align:left;
+}
+#ydHomeToolChooser summary { cursor:pointer; font-size:.93rem; font-weight:700; }
+#ydHomeToolChooser summary i { margin-right:5px; }
+#ydHomeToolCount { font-weight:500; color:#657965; font-size:.83rem; }
+.yd-home-tool-note { font-size:.84rem; color:#687a6e; margin:12px 0; }
+.yd-home-tool-options { display:flex; flex-wrap:wrap; gap:8px; max-height:210px; overflow-y:auto; }
+.yd-home-tool-choice { display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+  padding:7px 11px; border:1px solid #dce6d8; border-radius:999px; background:#fff;
+  font-size:.87rem; color:#315441; }
+.yd-home-tool-choice:has(input:checked) {background:#e6f5e8;border-color:#4e9d6e;color:#1b5d38;}
+.yd-home-tool-choice input { accent-color:#21794b; }
+.yd-smart-badge--tools { background:#fff1dc; color:#80520d; }
+.yd-smart-tool-ready { color:#237147; font-size:.86rem; font-weight:700; }
+.yd-home-detail-tools { display:flex; flex-wrap:wrap; gap:8px; }
+.yd-home-detail-tool { background:#eff7ed; color:#285f3d; border:1px solid #d9e8d9;
+  border-radius:999px; padding:5px 11px; font-size:.9rem; }
+.yd-detail-ing-note { color:#618064; font-size:.75em; font-weight:500; }
+@media(max-width:600px) { #ydHomeToolChooser{margin:14px 3px 4px;} .yd-home-tool-options{max-height:260px;} }

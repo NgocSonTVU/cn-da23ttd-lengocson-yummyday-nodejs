@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="vi" class="yd-nav-stable-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Món chay | YummyDay</title>
+<meta name="description" content="Khám phá các công thức món chay do quản trị viên YummyDay phân loại và cập nhật trực tiếp từ MySQL.">
+<style>
+:root{--green:#134d2f;--green2:#2d804b;--lightgreen:#eaf4e2;--cream:#fffaf0;--line:#dce8d7;--text:#213c2c;--muted:#607366}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#f7f9f3}a{text-decoration:none;color:inherit}button,input,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #90be95;outline-offset:3px}
+.nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:1px solid #e7eadc;box-shadow:0 4px 16px #243e2410}.nav-in{max-width:1330px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{font-family:"Brush Script MT","Segoe Script",cursive;font-size:30px;font-weight:900;color:var(--green);white-space:nowrap}.brand span{color:#7bb949}.nav-links,.auth{display:flex;align-items:center;gap:10px}.nav-links a{padding:9px 14px;border-radius:30px;font-size:15px;font-weight:750;color:var(--green);white-space:nowrap}.nav-links a:hover,.nav-links .active{background:#e8f2dc}.admin{background:#2d843e;color:white!important;border-radius:12px;padding:8px 15px;font-weight:750}.pill{border:1px solid #b8cfc0;border-radius:30px;padding:8px 12px;color:var(--green);font-size:14px;font-weight:750;white-space:nowrap}.logout{border:1px solid #f3bfc0;background:#fff;color:#c03535;border-radius:26px;padding:8px 12px;font-size:13px}.login{font-size:14px;color:var(--green);border:1px solid #bfd3bf;padding:9px 13px;border-radius:24px}.menu-toggle{display:none;border:1px solid #c9dccd;background:#fff;color:var(--green);padding:8px 12px;border-radius:9px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}.hero{background:linear-gradient(110deg,#f7fbef,#fffaf0);border-bottom:1px solid #e2e9d9;overflow:hidden}.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:35px;align-items:center;min-height:310px}.kicker{color:#36794d;letter-spacing:.16em;font-weight:800;font-size:12px;text-transform:uppercase}.hero h1{font-size:clamp(34px,4.1vw,60px);line-height:1.15;letter-spacing:-.04em;color:#154a2c;margin:18px 0 14px}.hero h1 span{color:#489361}.hero p{font-size:17px;color:#526b58;margin:0 0 22px;max-width:600px}.hero-photo{height:310px;overflow:hidden;position:relative;align-self:stretch}.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block;mix-blend-mode:multiply}.hero-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f8faef 0%,transparent 45%);z-index:1}.cta{display:inline-flex;padding:10px 18px;border-radius:12px;background:var(--green);color:white;font-weight:800;gap:10px}.cta:hover{background:#0e3e25}
+.contents{padding:42px 0 65px}.headline{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap;margin-bottom:22px}.headline h2{margin:0;font-size:clamp(24px,2.5vw,33px);color:var(--green)}.headline p{color:var(--muted);margin:5px 0}.count{display:inline-block;font-size:13px;background:#e4f1df;color:#285c34;font-weight:800;border-radius:22px;padding:8px 14px}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0}.filters input{flex:1;min-width:230px;border:1px solid #cadbcd;background:white;border-radius:12px;padding:12px 14px;outline-color:#87b693}.filters select{padding:12px;border:1px solid #cadbcd;background:white;border-radius:12px;min-width:190px;color:#21472e}.recipes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}.recipe{border:1px solid var(--line);background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 5px 15px #3c6e3520;transition:transform .2s;display:flex;flex-direction:column;min-width:0}.recipe:hover{transform:translateY(-3px)}.recipe-img{display:block;height:185px;background:#e8f2e5;position:relative;overflow:hidden}.recipe-img img{width:100%;height:100%;object-fit:cover;transition:transform .2s}.recipe:hover .recipe-img img{transform:scale(1.04)}.tag{position:absolute;left:12px;top:12px;background:#227542;color:white;border-radius:25px;padding:5px 11px;font-size:12px;font-weight:750}.recipe-body{padding:16px;display:flex;flex-direction:column;flex:1;gap:9px}.recipe h3{font-size:18px;color:#1a442a;line-height:1.3;margin:0}.recipe p{font-size:13px;color:#667568;line-height:1.55;margin:0;flex:1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.meta{color:#4d7658;font-size:12px}.detail{padding:9px 12px;border-radius:10px;background:var(--lightgreen);color:#13522e;text-align:center;font-size:14px;font-weight:800;display:block}.detail:hover{background:#d6eacc}.empty{grid-column:1/-1;border:1px dashed #b6d2b8;background:white;border-radius:16px;color:#5d745e;text-align:center;padding:42px 20px}footer{background:#133f29;color:#f0f6ef;padding:33px 0 18px}footer .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}footer h3,footer h4{margin:0 0 10px;color:#fff}footer p{margin:4px 0;font-size:13px;color:#d6e8d7}footer a{color:#f2faef}footer .copyright{border-top:1px solid #ffffff3a;margin-top:26px;padding-top:16px;text-align:center;font-size:13px}
+@media(max-width:1070px){.recipes{grid-template-columns:repeat(3,minmax(0,1fr))}.nav-in{gap:8px}.nav-links a{padding:9px 8px}}
+@media(max-width:790px){.nav-in{flex-wrap:wrap}.menu-toggle{display:block}.nav-links{display:none;order:9;width:100%;flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:11px}.hero-in{grid-template-columns:1fr}.hero{padding-top:26px}.hero-photo{height:205px}.hero-photo:before{background:linear-gradient(180deg,#f8faef 0%,transparent 40%)}.recipes{grid-template-columns:repeat(2,minmax(0,1fr))}footer .foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 16px}.nav-in{padding:10px 14px;gap:6px}.brand{font-size:24px}.auth{gap:4px}.pill{max-width:85px;overflow:hidden;text-overflow:ellipsis}.hero h1{font-size:36px}.hero-photo{height:160px}.recipes{grid-template-columns:1fr}.recipe-img{height:205px}.filters select{width:100%}footer .foot-grid{grid-template-columns:1fr}}
+
+/* Banner Món chay: ảnh nổi qua mép trên giống trang Dụng cụ bếp */
+.vegetarian-banner{
+  max-width:1240px;width:calc(100% - 44px);min-height:220px;
+  margin:76px auto 14px;padding:32px 490px 31px 42px;
+  position:relative;isolation:isolate;overflow:visible;
+  border-radius:24px;
+  background:linear-gradient(112deg,#164b32 0%,#226a48 100%);
+  color:#fff;box-shadow:0 14px 28px rgba(16,66,36,.09);
+}
+.vegetarian-banner-copy{position:relative;z-index:2}
+.vegetarian-banner h1{font:800 clamp(29px,3.2vw,42px)/1.14 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.03em;margin:0 0 13px;color:#fff;max-width:650px}
+.vegetarian-banner p{color:#eff7ef;font-size:15px;line-height:1.6;max-width:650px;margin:0}
+.vegetarian-banner-art{
+  position:absolute;z-index:3;right:16px;bottom:-14px;
+  width:min(43%,470px);height:auto;max-height:none;object-fit:contain;
+  pointer-events:none;filter:drop-shadow(0 12px 12px rgba(4,41,20,.21));
+}
+/* Chỉ giữ số món thực tế; bỏ tiêu đề và lời giới thiệu lặp lại */
+.contents{padding:26px 0 65px}
+.headline-count-only{justify-content:flex-end;margin:0 0 8px}
+.headline-count-only .count{margin-left:auto}
+@media(max-width:850px){
+  .vegetarian-banner{min-height:225px;margin-top:62px;padding:27px 300px 28px 30px}
+  .vegetarian-banner-art{width:340px;right:-3px;bottom:-11px}
+  .vegetarian-banner h1{font-size:32px}
+  .vegetarian-banner p{font-size:14px}
+}
+@media(max-width:600px){
+  .vegetarian-banner{width:calc(100% - 28px);margin:45px auto 8px;min-height:185px;padding:23px 18px 23px;border-radius:19px}
+  .vegetarian-banner h1{font-size:clamp(23px,5.7vw,29px);max-width:60%;line-height:1.13;margin-bottom:25px}
+  .vegetarian-banner p{font-size:12.5px;line-height:1.5;max-width:100%;margin:0}
+  .vegetarian-banner-art{width:178px;max-width:50%;right:-10px;top:-32px;bottom:auto}
+  .contents{padding-top:19px}
+}
+@media(max-width:395px){
+  .vegetarian-banner{padding:22px 16px 23px}
+  .vegetarian-banner h1{font-size:23px;max-width:61%;margin-bottom:26px}
+  .vegetarian-banner-art{width:165px;right:-12px;top:-26px}
+}
+</style>
+<link rel="stylesheet" href="/assets/css/yummyday-shared-nav.css?v=19">
+<link rel="stylesheet" href="/assets/css/yummyday-favorites.css?v=1">
+<style id="ydf-footer-style-inline-20261127">
+/* YummyDay footer 2026 - xanh rung/kem dong bo trang chu, 3 cot. */
+body footer.ydf-footer {
+  margin: 0 !important;
+  padding: 48px 0 0 !important;
+  background: linear-gradient(115deg, #103e2b 0%, #195238 54%, #0e3827 100%) !important;
+  color: #fffdf2 !important;
+  border-top: 3px solid #367856;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body footer.ydf-footer .ydf-container { max-width: 1330px; margin:0 auto; padding:0 26px; }
+body footer.ydf-footer .ydf-grid {
+  display:grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 0;
+  align-items:start;
+}
+body footer.ydf-footer .ydf-column { min-width:0; padding:4px 43px 19px; }
+body footer.ydf-footer .ydf-column:first-child { padding-left:0; }
+body footer.ydf-footer .ydf-column:last-child { padding-right:0; }
+body footer.ydf-footer .ydf-column + .ydf-column {
+  border-left:1px solid rgba(218,242,222,.23);
+}
+body footer.ydf-footer .ydf-brand {
+  display:inline-flex; align-items:center; margin:0 0 17px;
+  min-height:47px; min-width:176px; text-decoration:none;
+}
+body footer.ydf-footer .ydf-brand img {
+  display:none; max-height:49px; width:min(200px,100%); object-fit:contain;
+  object-position:left center;
+  filter:brightness(0) invert(1);
+}
+body footer.ydf-footer .ydf-logo-fallback {
+  font-family:"Brush Script MT","Segoe Script",cursive;
+  font-style:italic;font-size:36px;font-weight:900;line-height:1.1;
+  letter-spacing:-1.5px;color:#fffaf1;
+}
+body footer.ydf-footer .ydf-logo-fallback span { color:#bfe4a1; }
+body footer.ydf-footer .ydf-slogan {
+  margin:0 0 16px !important;
+  font-size:18px !important;
+  color:#fff !important;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+body footer.ydf-footer .ydf-slogan span { color:#cce5b3; }
+body footer.ydf-footer .ydf-values { display:grid; gap:8px; }
+body footer.ydf-footer .ydf-values p {
+  color:#e4efe3 !important; font-size:15px !important; margin:0 !important;
+  line-height:1.68 !important;
+}
+body footer.ydf-footer .ydf-values strong { color:#fff; font-weight:750; }
+body footer.ydf-footer .ydf-heading {
+  margin:1px 0 24px !important; color:#fff !important;
+  font-size:19px !important; letter-spacing:0; line-height:1.4;
+  font-weight:800;
+}
+body footer.ydf-footer .ydf-contact-list { display:grid;gap:17px; }
+body footer.ydf-footer .ydf-contact-item {
+  display:flex; gap:13px; align-items:flex-start;
+  min-width:0; color:#e9f4e8 !important;
+  font-size:15px !important; text-decoration:none !important; line-height:1.63;
+}
+body footer.ydf-footer .ydf-contact-icon {
+  flex:0 0 19px; color:#eaf6e5; margin-top:1px; text-align:center;
+}
+body footer.ydf-footer a.ydf-contact-item:hover span:last-child,
+body footer.ydf-footer .ydf-policy a:hover {color:#d7f0a8 !important;}
+body footer.ydf-footer .ydf-social {
+  display:flex; gap:12px; flex-wrap:wrap; margin:0 0 22px;
+}
+body footer.ydf-footer .ydf-social a {
+  display:flex; width:44px;height:44px; align-items:center; justify-content:center;
+  border-radius:12px; border:1px solid rgba(255,255,255,.08);
+  background:#0c3526; color:white !important; font-size:19px !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition: transform .18s ease,background .18s ease,box-shadow .18s ease;
+  text-decoration:none !important;
+}
+body footer.ydf-footer .ydf-social a:hover,
+body footer.ydf-footer .ydf-social a:focus-visible {
+  transform:translateY(-3px); background:#267d4d;
+  box-shadow:0 9px 16px rgba(0,0,0,.2);
+}
+body footer.ydf-footer .ydf-policy { display:grid; gap:9px; }
+body footer.ydf-footer .ydf-policy a {
+  color:#eaf4e9 !important; font-size:15px !important;
+  line-height:1.5; text-decoration:none !important;
+  width:fit-content; max-width:100%;
+  transition:color .2s ease;
+}
+body footer.ydf-footer .ydf-bottom {
+  margin-top:25px; padding:19px 0 23px;
+  border-top:1px solid rgba(218,242,222,.27);
+  display:flex; justify-content:space-between; align-items:center;
+  gap:12px; color:#d7e9d8;
+}
+body footer.ydf-footer .ydf-bottom p,
+body footer.ydf-footer .ydf-bottom span {
+  margin:0 !important; font-size:13px !important;
+  color:#d7e9d8 !important; line-height:1.45;
+}
+body footer.ydf-footer a:focus-visible {outline:2px solid #d6eda6;outline-offset:3px;}
+@media(max-width:1020px){
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr 1fr;gap:28px 12px;}
+  body footer.ydf-footer .ydf-column {padding:0 26px 10px;}
+  body footer.ydf-footer .ydf-column:first-child {padding-left:0;}
+  body footer.ydf-footer .ydf-column:nth-child(3) {border-left:0;padding-left:0;}
+  body footer.ydf-footer .ydf-column:last-child {padding-right:0;}
+}
+@media(max-width:650px){
+  body footer.ydf-footer {padding-top:34px !important;}
+  body footer.ydf-footer .ydf-container {padding:0 22px;}
+  body footer.ydf-footer .ydf-grid {grid-template-columns:1fr;gap:24px;}
+  body footer.ydf-footer .ydf-column,
+  body footer.ydf-footer .ydf-column:first-child,
+  body footer.ydf-footer .ydf-column:nth-child(3),
+  body footer.ydf-footer .ydf-column:last-child {
+    padding:0 0 21px;border-left:0;
+    border-bottom:1px solid rgba(218,242,222,.19);
+  }
+  body footer.ydf-footer .ydf-column + .ydf-column {border-left:0 !important;padding-left:0 !important;}
+  body footer.ydf-footer .ydf-heading {margin-bottom:14px !important;}
+  body footer.ydf-footer .ydf-values p,
+  body footer.ydf-footer .ydf-contact-item,
+  body footer.ydf-footer .ydf-policy a {font-size:14px !important;}
+  body footer.ydf-footer .ydf-bottom {flex-direction:column;text-align:center;margin-top:0;padding:17px 0 20px;}
+}
+@media(prefers-reduced-motion:reduce){
+  body footer.ydf-footer .ydf-social a {transition:none;}
+}
+
+body footer.ydf-footer .ydf-contact-icon svg {display:block;}
+body footer.ydf-footer .ydf-social svg {display:block;}
+
+/* Footer dùng chung mọi trang: index, Món chay, Dụng cụ bếp. */
+body footer.ydf-footer {display:block; width:100%; clear:both; position:relative; z-index:1; box-sizing:border-box;}
+body footer.ydf-footer *, body footer.ydf-footer *::before, body footer.ydf-footer *::after {box-sizing:border-box;}
+body footer.ydf-footer .ydf-column .ydf-contact-item {overflow-wrap:anywhere;}
+body footer.ydf-footer .ydf-brand {gap:0;}
+body footer.ydf-footer .ydf-brand img {max-width:202px; height:auto;}
+@media(max-width:650px){body footer.ydf-footer .ydf-social a{width:42px;height:42px;}}
+</style>
+  <link rel="stylesheet" href="/assets/css/yummyday-typography-unified.css?v=20261127b">
+<link rel="stylesheet" href="/assets/css/yummyday-font-consistency-v2.css?v=2">
+<!-- YUMMYDAY_RESPONSIVE_V12 -->
+<link rel="stylesheet" href="/assets/css/yummyday-responsive-v12.css?v=12">
+<link rel="stylesheet" href="/assets/css/yummyday-be-vietnam-pro-v17.css?v=17">
+<link rel="stylesheet" href="/assets/css/yummyday-public-cms-v17.css?v=17">
+<script defer src="/assets/js/yummyday-public-cms-v28.js?v=28"></script>
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v19.css?v=19">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v20.css?v=20">
+<link rel="stylesheet" href="/assets/css/yummyday-footer-v27.css?v=28">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-wave-v30.css?v=30">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-wave-v31.css?v=31">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-v27.css?v=28">
+  <link rel="stylesheet" href="/assets/css/yummyday-pages-v28.css?v=28">
+<link rel="stylesheet" href="/assets/css/yummyday-nav-stable-v29.css?v=29">
+    <link rel="stylesheet" href="/assets/css/yummyday-footer-global-v34.css?v=34">
+<link rel="stylesheet" href="/assets/css/yummyday-identity-v45.css?v=45">
+<link rel="stylesheet" href="/assets/css/yummyday-mon-chay-v47.css?v=47">
+<!-- YUMMYDAY_MON_CHAY_V48 -->
+<link rel="stylesheet" href="/assets/css/yummyday-mon-chay-v48.css?v=48">
+  <link rel="stylesheet" href="/assets/css/yummyday-login-pill-v50.css?v=50">
+<!-- YUMMYDAY_FONT_MENU_V52 -->
+<link rel="stylesheet" href="/assets/css/yummyday-menu-chu-lon-v52.css?v=52">
+  <!-- YUMMYDAY_V61_SEARCH_CSS -->
+  <link rel="stylesheet" href="/assets/css/yummyday-search-suggest-v61.css?v=61.0.0">
+</head>
+<body>
+<header class="yd-shared-header yd-nav-stable" id="ydSharedHeader">
+ <div class="yd-shared-inner">
+ <a class="yd-shared-brand" href="index.html" aria-label="YummyDay – Trang chủ"><img class="yd-nav-logo" src="/assets/images/yummyday-logo-v19.png" alt="YummyDay" width="180" height="48"></a>
+ <button class="yd-shared-menu-button" type="button" id="ydSharedMenuButton" aria-controls="ydSharedLinks" aria-expanded="false" aria-label="Mở menu điều hướng">☰</button>
+ <nav class="yd-shared-links" id="ydSharedLinks" aria-label="Menu chính"><a class="yd-shared-link yd-shared-home" href="index.html" data-page="home"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M10 21v-8h4v8"/></svg><span>Trang chủ</span></a>
+<details class="yd-shared-methods" id="ydSharedMethods"><summary class="yd-shared-link yd-shared-methods-trigger"><span>Món ngon</span><span class="yd-shared-caret" aria-hidden="true">▾</span></summary><div class="yd-shared-methods-panel" aria-label="Cách chế biến"><a href="index.html?method=all" data-method="all">Tất cả món ăn</a><a href="index.html?method=kho" data-method="kho">Kho</a><a href="index.html?method=chien" data-method="chien">Chiên</a><a href="index.html?method=xao" data-method="xao">Xào</a><a href="index.html?method=nuong" data-method="nuong">Nướng</a><a href="index.html?method=goi" data-method="goi">Gỏi/nộm</a><a href="index.html?method=canh" data-method="canh">Canh/súp</a><a href="index.html?method=hap" data-method="hap">Hấp</a><a href="index.html?method=lau" data-method="lau">Lẩu</a><a href="index.html?method=khac" data-method="khac">Cách chế biến khác</a></div></details>
+<a class="yd-shared-link " href="mon-chay.html" data-page="vegetarian"><span>Món chay</span></a>
+<a class="yd-shared-link " href="dung-cu-bep.html" data-page="tools"><span>Dụng cụ bếp</span></a>
+<a class="yd-shared-link " href="gioi-thieu.html" data-page="about"><span>Giới thiệu</span></a>
+<a class="yd-shared-link " href="lien-he.html" data-page="contact"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v2.5a2 2 0 0 1-2.5 2A19.5 19.5 0 0 1 2.6 4.5 2 2 0 0 1 4.6 2h2.6a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7 10.6a15 15 0 0 0 6.5 6.5l2.1-2.1a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.6 2Z"/></svg><span>Liên hệ</span></a></nav>
+ <div class="yd-shared-auth" aria-label="Tìm kiếm và tài khoản">
+  <form id="ydSharedSearchForm" class="yd-shared-search" role="search"><input id="ydSharedSearch" type="search" placeholder="Tìm tên món..." autocomplete="off" aria-label="Tìm tên món"><button type="submit" aria-label="Tìm món"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></form>
+  <div id="ydSharedAccount" class="yd-shared-account"><a class="yd-shared-login" href="auth.html">Đăng nhập / Đăng ký</a></div>
+ </div>
+ </div>
+</header>
+<!-- YUMMYDAY_MON_CHAY_V47 -->
+<main class="ydveg-page" id="danh-sach-chay">
+  <section class="ydveg-hero" aria-labelledby="ydvegHeroTitle">
+    <div class="ydveg-hero-copy">
+      <span class="ydveg-eyebrow">🌿 BỘ SƯU TẬP YUMMYDAY</span>
+      <h1 id="ydvegHeroTitle">Món chay ngon <span>cho mỗi ngày an lành</span></h1>
+      <p>Khám phá công thức món chay thanh đạm, dinh dưỡng và dễ chế biến cho bữa cơm gia đình.</p>
+      <div class="ydveg-hero-points" aria-label="Đặc điểm món chay"><span>🌱 Tươi ngon, thanh đạm</span><span>🍳 Dễ chế biến</span><span>🥗 Đa dạng món ăn</span></div>
+    </div>
+    <div class="ydveg-hero-visual" aria-hidden="true"><img src="/assets/images/yummyday-mon-chay-hero-v48.webp" width="865" height="241" alt="" fetchpriority="high"></div>
+  </section>
+  <div class="ydveg-tabs" role="group" aria-label="Chọn nhóm món chay">
+    <button type="button" class="ydveg-tab" data-ydveg-category="all" aria-pressed="true">▦ Tất cả</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="water" aria-pressed="false">♨ Món nước</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="xao" aria-pressed="false">🥬 Món xào</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="kho" aria-pressed="false">🍲 Món kho</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="chien" aria-pressed="false">🍳 Món chiên</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="canh" aria-pressed="false">🥣 Món canh</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="goi" aria-pressed="false">🥗 Món gỏi</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="hap" aria-pressed="false">♨ Món hấp</button>
+    <button type="button" class="ydveg-tab" data-ydveg-category="other" aria-pressed="false">⋯ Món khác</button>
+  </div>
+  <div class="ydveg-heading" id="ydvegHeading"><h2>Khám phá công thức món chay</h2><span id="ydvegCount" class="ydveg-count" aria-live="polite">Đang tải...</span></div>
+  <div class="ydveg-layout">
+    <aside class="ydveg-sidebar" id="ydvegSidebar" aria-label="Bộ lọc món chay">
+      <div class="ydveg-sidebar-title">⚑ Lọc món ăn</div>
+      <div class="ydveg-filter-section"><h3>Nguyên liệu nổi bật</h3><div class="ydveg-options">
+        <label class="ydveg-option"><input type="checkbox" data-ydveg-ingredient value="tofu">Đậu hũ</label>
+        <label class="ydveg-option"><input type="checkbox" data-ydveg-ingredient value="mushroom">Nấm</label>
+        <label class="ydveg-option"><input type="checkbox" data-ydveg-ingredient value="vegetable">Rau củ</label>
+        <label class="ydveg-option"><input type="checkbox" data-ydveg-ingredient value="beans">Đậu, hạt, ngũ cốc</label>
+      </div><small class="ydveg-filter-hint">Lọc theo từ khóa trong tên và mô tả công thức.</small></div>
+      <div class="ydveg-filter-section"><h3>Thời gian chế biến</h3><div class="ydveg-options">
+        <label class="ydveg-option"><input type="radio" name="ydveg-time" value="all" checked>Tất cả</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-time" value="under30">Dưới 30 phút</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-time" value="30to60">30–60 phút</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-time" value="over60">Trên 60 phút</label>
+      </div></div>
+      <div class="ydveg-filter-section"><h3>Độ khó</h3><div class="ydveg-options">
+        <label class="ydveg-option"><input type="radio" name="ydveg-difficulty" value="all" checked>Tất cả</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-difficulty" value="easy">Dễ</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-difficulty" value="medium">Trung bình</label>
+        <label class="ydveg-option"><input type="radio" name="ydveg-difficulty" value="hard">Khó</label>
+      </div></div>
+      <div class="ydveg-filter-section"><h3>Cách chế biến</h3><label class="ydveg-option" for="ydvegMethod">Chọn cách chế biến</label>
+        <select id="ydvegMethod" aria-label="Lọc theo cách chế biến" style="display:block;width:100%;margin-top:9px;padding:9px 7px;border:1px solid #cddfcc;border-radius:10px;color:#31523a;background:white;font-size:13px">
+          <option value="all">Tất cả cách chế biến</option><option value="kho">Kho</option><option value="chien">Chiên</option><option value="xao">Xào</option><option value="nuong">Nướng</option><option value="goi">Gỏi / nộm</option><option value="canh">Canh / súp</option><option value="hap">Hấp</option><option value="lau">Lẩu</option><option value="khac">Khác</option>
+        </select>
+      </div><button class="ydveg-reset" type="button" data-ydveg-reset>↻ Đặt lại bộ lọc</button>
+    </aside>
+    <section class="ydveg-main" aria-label="Danh sách công thức món chay">
+      <div class="ydveg-tools"><label class="ydveg-search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg><input id="ydvegSearch" type="search" autocomplete="off" placeholder="Tìm món chay theo tên, mô tả..." aria-label="Tìm món chay theo tên hoặc mô tả"></label>
+        <div class="ydveg-tool-end"><button class="ydveg-filter-toggle" type="button" id="ydvegFilterToggle" aria-controls="ydvegSidebar" aria-expanded="false">☷ Bộ lọc</button><select class="ydveg-sort" id="ydvegSort" aria-label="Sắp xếp món ăn"><option value="newest">Sắp xếp: Mới nhất</option><option value="name">Tên A–Z</option><option value="fast">Nấu nhanh nhất</option></select></div>
+      </div><p id="ydvegResults" class="ydveg-sample-count" role="status" aria-live="polite">Đang tải danh sách món chay từ hệ thống...</p>
+      <div id="ydvegCards" class="ydveg-cards"><div class="ydveg-empty">Đang tải các công thức món chay...</div></div>
+      <nav id="ydvegPagination" class="ydveg-pagination" aria-label="Chuyển trang công thức" hidden></nav>
+    </section>
+  </div>
+</main>
+<footer class="ydf-footer" id="yummydayFooter" aria-label="Thông tin và liên hệ YummyDay">
+  <div class="ydf-container">
+    <div class="ydf-grid">
+      <section class="ydf-column ydf-about" aria-label="Giới thiệu YummyDay">
+        <a class="ydf-brand" href="/index.html" aria-label="YummyDay - Trang chủ"><img class="ydf-brand-local-logo" src="/assets/images/yummyday-logo-v19.png" alt="YummyDay" width="174" height="50"></a>
+        <p class="ydf-slogan">Know <span>·</span> Love <span>·</span> Share</p>
+        <div class="ydf-values">
+          <p><strong>Know:</strong> Hiểu rõ điều đang làm và luôn học hỏi mỗi ngày</p>
+          <p><strong>Love:</strong> Đặt cái tâm, cái tình vào mỗi công thức</p>
+          <p><strong>Share:</strong> Chia sẻ niềm hạnh phúc qua những món ăn.</p>
+        </div>
+      </section>
+
+      <section class="ydf-column ydf-contact" aria-labelledby="ydf-contact-title">
+        <h2 id="ydf-contact-title" class="ydf-heading">Liên hệ</h2>
+        <div class="ydf-contact-list">
+          <div class="ydf-contact-item">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span>Khóm 4, Phường 5, Đường D5,<br>Thành phố Trà Vinh</span>
+          </div>
+          <a class="ydf-contact-item" href="tel:0368970319">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v2.8a2 2 0 0 1-2.2 2A19.6 19.6 0 0 1 2.3 4.2 2 2 0 0 1 4.3 2h2.8a2 2 0 0 1 2 1.7l.45 3a2 2 0 0 1-.57 1.76L7 10.5a16 16 0 0 0 6.5 6.5l2.03-1.98a2 2 0 0 1 1.76-.57l3 .45a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <span>0368 970 319</span>
+          </a>
+          <a class="ydf-contact-item" href="mailto:son93392@gmail.com">
+            <span class="ydf-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span>son93392@gmail.com</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="ydf-column ydf-follow" aria-labelledby="ydf-follow-title">
+        <h2 id="ydf-follow-title" class="ydf-heading">Theo dõi chúng tôi</h2>
+        <nav class="ydf-social" aria-label="Mạng xã hội YummyDay">
+          <a href="https://facebook.com/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M13.55 21v-8.2h2.78l.42-3.2h-3.2V7.57c0-.91.27-1.54 1.6-1.54h1.72V3.17C16.03 3.06 15.1 3 14.16 3c-2.77 0-4.56 1.69-4.56 4.79V9.6H6.8v3.2h2.8V21z"/></svg></a>
+          <a href="https://linkedin.com/company/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M4.7 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM3.1 8.8h3.2V21H3.1V8.8ZM9 8.8h3.1v1.7h.05c.43-.82 1.5-1.98 3.44-1.98 3.68 0 4.35 2.29 4.35 5.27V21h-3.25v-6.47c0-1.54-.03-3.5-2.14-3.5-2.15 0-2.48 1.67-2.48 3.39V21H9z"/></svg></a>
+          <a href="https://tiktok.com/@Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M14.2 2h3.2c.15 2.44 1.53 3.89 4.05 4.06v3.16a8.5 8.5 0 0 1-4.05-1.3v7.1a6.04 6.04 0 1 1-6.72-6v3.24a2.87 2.87 0 1 0 3.52 2.78V2Z"/></svg></a>
+          <a href="https://x.com/Yummy%20Day" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 3 20 21M20 3 4 21"/></svg></a>
+        </nav>
+        <nav class="ydf-policy" aria-label="Thông tin và chính sách">
+          <a href="/gioi-thieu.html">Giới thiệu</a>
+          <a href="https://yummyday.vn/chinh-sach-quang-cao" target="_blank" rel="noopener noreferrer">Chính sách quảng cáo</a>
+          <a href="https://yummyday.vn/chinh-sach-bao-mat" target="_blank" rel="noopener noreferrer">Chính sách bảo mật</a>
+          <a href="https://yummyday.vn/mien-tru-trach-nhiem" target="_blank" rel="noopener noreferrer">Miễn trừ trách nhiệm</a>
+        </nav>
+      </section>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/yummyday-favorites.js?v=19"></script>
+<script src="/assets/js/yummyday-mon-chay-v47.js?v=47"></script>
+<script defer src="/assets/js/yummyday-mon-chay-v48.js?v=48"></script>
+<script defer src="/assets/js/yummyday-shared-nav.js?v=29"></script>
+<script defer src="/assets/js/yummyday-public-pages-v35.js?v=35"></script>
+<script defer src="/assets/js/yummyday-identity-v45.js?v=45"></script>
+  <!-- YUMMYDAY_V61_SEARCH_JS -->
+  <script defer src="/assets/js/yummyday-search-suggest-v61.js?v=61.0.0"></script>
+</body></html>

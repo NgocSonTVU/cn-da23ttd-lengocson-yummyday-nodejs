@@ -1,0 +1,58 @@
+/* YummyDay V49 - short, staggered text reveal for Home and Kitchen Tools.
+   Visual-only. No layout sizes, navigation, API, or existing photo carousel changed.
+   All content stays visible if JavaScript is disabled or reduced motion is preferred. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes yd49-appear {
+    0% { opacity:0; transform:translate3d(0,23px,0); filter:blur(5px); }
+    100% { opacity:1; transform:translate3d(0,0,0); filter:blur(0); }
+  }
+  @keyframes yd49-accent-line {
+    from { transform:scaleX(0); opacity:.3; }
+    to   { transform:scaleX(1); opacity:1; }
+  }
+  /* Home: animate individual existing lines, not the photograph or slideshow. */
+  .page-home .modern-hero.yd49-animate .modern-hero-kicker {
+    animation:yd49-appear .65s cubic-bezier(.2,.8,.2,1) .08s both;
+  }
+  .page-home .modern-hero.yd49-animate .modern-headline-first {
+    animation:yd49-appear .88s cubic-bezier(.2,.8,.2,1) .27s both;
+  }
+  .page-home .modern-hero.yd49-animate .modern-headline-second {
+    animation:yd49-appear .88s cubic-bezier(.2,.8,.2,1) .49s both;
+  }
+  .page-home .modern-hero.yd49-animate .modern-hero-copy > p {
+    animation:yd49-appear .8s cubic-bezier(.2,.8,.2,1) .81s both;
+  }
+  .page-home .modern-hero.yd49-animate .hero-benefits > span {
+    animation:yd49-appear .66s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .page-home .modern-hero.yd49-animate .hero-benefits > span:nth-child(1) {animation-delay:1.12s;}
+  .page-home .modern-hero.yd49-animate .hero-benefits > span:nth-child(2) {animation-delay:1.28s;}
+  .page-home .modern-hero.yd49-animate .hero-benefits > span:nth-child(3) {animation-delay:1.44s;}
+
+  /* Kitchen V43: same rhythm, no interruption to action button click targets. */
+  .kitchen-v43 .hero.yd49-animate .hero-eyebrow {
+    animation:yd49-appear .65s cubic-bezier(.2,.8,.2,1) .08s both;
+  }
+  .kitchen-v43 .hero.yd49-animate .hero-copy h1 {
+    animation:yd49-appear .82s cubic-bezier(.2,.8,.2,1) .28s both;
+  }
+  .kitchen-v43 .hero.yd49-animate .hero-copy h1 > span {
+    animation:yd49-appear .80s cubic-bezier(.2,.8,.2,1) .51s both;
+  }
+  .kitchen-v43 .hero.yd49-animate .hero-copy > p {
+    animation:yd49-appear .76s cubic-bezier(.2,.8,.2,1) .87s both;
+  }
+  .kitchen-v43 .hero.yd49-animate .hero-actions > a {
+    animation:yd49-appear .65s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .kitchen-v43 .hero.yd49-animate .hero-actions > a:nth-child(1) {animation-delay:1.15s;}
+  .kitchen-v43 .hero.yd49-animate .hero-actions > a:nth-child(2) {animation-delay:1.34s;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-home .modern-hero.yd49-animate .modern-hero-copy *,
+  .kitchen-v43 .hero.yd49-animate .hero-copy * {
+    animation:none!important;
+    filter:none!important;
+  }
+}

@@ -1,0 +1,81 @@
+/* YummyDay V26 — trang Gioi thieu, doc lap voi he thong cong thuc. */
+:root{--ab-ink:#143f2b;--ab-muted:#5c7967;--ab-green:#17613a;--ab-green2:#388d4c;--ab-lime:#a4c867;--ab-cream:#fbfaf3;--ab-line:#e0e9de;--ab-shadow:0 22px 55px rgba(17,67,39,.075)}
+html{scroll-behavior:smooth}
+body.yd-about-v26{margin:0;background:#fcfdf9;color:var(--ab-ink);font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+.yd-about-v26 *, .yd-about-v26 *:before,.yd-about-v26 *:after{box-sizing:border-box}
+.yd-about-container{width:min(1270px,calc(100% - 64px));margin:0 auto}
+.yd-about-v26 a{text-decoration:none}
+.yd-about-v26 img{max-width:100%}
+.yd-about-v26 h1,.yd-about-v26 h2,.yd-about-v26 h3,.yd-about-v26 p{margin-top:0}
+.yd-about-v26 h2{font-size:clamp(30px,3vw,42px);line-height:1.33;letter-spacing:-1.25px;font-weight:850}
+.yd-about-v26 h2 em,.yd-about-v26 h1 em{font-style:normal;color:#579a4b}
+.yd-about-v26 p{line-height:1.8}
+.yd-about-v26 .yd-shared-header{position:sticky;top:0;z-index:200}
+.yd-about-v26 .yd-shared-link[data-page="about"]{background:#e9f3e2!important;color:#12532d!important}
+.yd-about-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 74% 37%,#e2f1db 0,transparent 32%),linear-gradient(116deg,#fcfaf2 0%,#f4f8ed 100%)!important;text-align:left!important;color:var(--ab-ink)!important;padding:68px 0 64px!important}
+.yd-about-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.99fr) minmax(0,1.01fr);gap:70px;align-items:center;min-height:475px}
+.yd-about-eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid #cfe5c8;border-radius:999px;padding:9px 16px;background:#edf7e9;color:#267240;font-weight:800;font-size:11px;letter-spacing:.65px;margin-bottom:24px}
+.yd-about-eyebrow-dot{height:9px;width:9px;border-radius:50%;background:#6db669;box-shadow:0 0 0 4px #6ebc6929}
+.yd-about-v26 .yd-about-hero h1{font-size:clamp(39px,4.1vw,62px)!important;line-height:1.2!important;font-weight:900!important;letter-spacing:-2.3px;max-width:680px!important;margin:0 0 24px!important;color:var(--ab-ink)!important;text-align:left!important}
+.yd-about-v26 .yd-about-hero h1 em{color:#5c9e49}
+.yd-about-hero-copy>p{font-size:16px!important;line-height:1.95!important;color:#55725f!important;max-width:580px;margin:0 0 30px!important;text-align:left!important;opacity:1!important}
+.yd-about-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.yd-about-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;padding:15px 20px;font-size:13px;font-weight:800;min-height:50px;box-shadow:none;transition:transform .2s ease,background .2s ease;white-space:nowrap}
+.yd-about-btn svg{height:16px;width:16px}.yd-about-btn:hover{transform:translateY(-2px)}
+.yd-about-btn-primary{background:#17643e;color:white!important;box-shadow:0 12px 25px #125c382e}.yd-about-btn-primary:hover{background:#0c4c30}
+.yd-about-btn-secondary{border:1px solid #cadcc7;background:#fff;color:#215b3c!important}
+.yd-about-hero-small{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11px;font-weight:650;color:#5a7761;margin-top:27px}
+.yd-about-round-check{display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#72ad58;border-radius:50%;height:19px;width:19px}.yd-about-round-check svg{height:12px;width:12px}
+.yd-about-sep{width:3px;height:3px;border-radius:50%;background:#91aa91}
+.yd-about-hero-visual{position:relative;min-width:0;padding:5px 0 33px 22px}
+.yd-about-hero-photo{border-radius:26px 95px 26px 95px;overflow:hidden;box-shadow:0 25px 45px #1b503229;border:9px solid #fff;height:445px;background:#dbead5;transform:rotate(1deg)}
+.yd-about-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block}
+.yd-about-hero-note{position:absolute;left:-20px;bottom:3px;background:#fff;border:1px solid #e0eadd;border-radius:18px;padding:15px 19px;box-shadow:0 14px 40px #1d52302e;display:flex;align-items:center;gap:12px;max-width:285px}
+.yd-about-note-icon{flex:0 0 41px;width:41px;height:41px;display:flex;align-items:center;justify-content:center;border-radius:13px;color:#1d713d;background:#e7f3e0}
+.yd-about-hero-note strong{display:block;font-size:12px;color:#1f5232}.yd-about-hero-note small{display:block;font-size:10px;color:#77917a;margin-top:4px}
+.yd-about-hero-bubble{position:absolute;top:13px;right:-19px;display:flex;align-items:center;gap:8px;transform:rotate(5deg);padding:11px 14px;border-radius:13px;background:#fffdf7;color:#2e643e;font-size:11px;font-weight:800;box-shadow:0 8px 25px #2e5d2930}.yd-about-hero-bubble svg{width:16px;height:16px;stroke:#d26366}
+.yd-about-hero-decoration{position:absolute;inset:auto auto -95px -95px;width:270px;height:270px;border-radius:50%;background:#dbeec7;opacity:.3}
+.yd-about-benefits{position:relative;background:white;border-block:1px solid #edf2e9;padding:26px 0}
+.yd-about-benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.yd-about-benefit{display:flex;align-items:center;gap:17px;padding:12px 30px}
+.yd-about-benefit:not(:last-child){border-right:1px solid #e1ebdf}
+.yd-about-benefit:first-child{padding-left:0}.yd-about-benefit:last-child{padding-right:0}
+.yd-about-benefit-icon{width:51px;height:51px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#eaf5e5;color:#237442;border-radius:15px}
+.yd-about-benefit strong{font-size:13px;line-height:1.5;font-weight:800}.yd-about-benefit p{font-size:11px;color:#748976;margin:5px 0 0;line-height:1.5}
+.yd-about-section{padding:100px 0}
+.yd-about-story{background:#fff}
+.yd-about-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.yd-about-story-visual{position:relative;min-height:416px}
+.yd-about-story-main{width:100%;height:427px;border-radius:26px;object-fit:cover;object-position:73% center;display:block;box-shadow:var(--ab-shadow)}
+.yd-about-story-sticker{position:absolute;right:-20px;bottom:-21px;display:flex;align-items:center;gap:10px;padding:15px 20px;background:#fff;box-shadow:0 15px 45px #25573727;border-radius:14px;font-size:13px;color:#1e6037}.yd-about-story-sticker span{display:flex;background:#fff0ec;border-radius:50%;height:36px;width:36px;align-items:center;justify-content:center;color:#d05e65}.yd-about-story-sticker svg{width:19px;height:19px}
+.yd-about-kicker{display:inline-block;color:#41834f;font-size:11px;letter-spacing:1.8px;font-weight:900;margin-bottom:14px}
+.yd-about-story-copy h2{margin:0 0 21px}
+.yd-about-v26 .yd-about-admin-content{border:0;box-shadow:none;padding:0;margin:0;background:transparent;max-width:none;border-radius:0}
+.yd-about-v26 .yd-about-admin-content p{white-space:pre-wrap;color:#617c69;line-height:1.95;font-size:14px;margin:0 0 16px}
+.yd-about-story-highlight{margin-top:24px;background:#f2f8ed;border-left:3px solid #8bbe72;border-radius:0 12px 12px 0;padding:14px 17px;display:flex;gap:12px;align-items:center;color:#2a6640;font-size:12px;font-weight:700;line-height:1.7}
+.yd-about-story-highlight svg{width:24px;min-width:24px;color:#64a55c}
+.yd-about-process{background:#f7faf4}
+.yd-about-section-head{margin-bottom:34px}.yd-about-section-head-center{text-align:center;margin-bottom:43px}.yd-about-section-head h2{margin-bottom:13px}.yd-about-section-head p{color:#69816d;font-size:13px;margin:0}
+.yd-about-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.yd-about-step{position:relative;background:white;border:1px solid #e2ecdf;border-radius:23px;padding:29px 31px 27px;min-height:250px;box-shadow:0 9px 23px #264b2710;transition:transform .2s ease,box-shadow .2s ease}
+.yd-about-step:hover{transform:translateY(-4px);box-shadow:0 14px 34px #264b271a}
+.yd-about-step-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.yd-about-step-num{font-size:31px;font-weight:900;color:#bdd9b3;letter-spacing:-1px}.yd-about-step-icon{display:flex;align-items:center;justify-content:center;width:53px;height:53px;border-radius:17px;background:#eaf7e7;color:#287a45}
+.yd-about-step h3{font-size:18px;font-weight:800;margin:0 0 10px}.yd-about-step p{font-size:12px;color:#718575;line-height:1.85;margin-bottom:15px}
+.yd-about-step-tag{display:inline-flex;border-radius:99px;padding:6px 11px;color:#397845;background:#edf7e7;font-size:10px;font-weight:800}
+.yd-about-features{background:#fff}.yd-about-features-head{display:flex;justify-content:space-between;align-items:end;gap:35px}.yd-about-features-head>p{width:340px;max-width:36%;padding-bottom:10px}
+.yd-about-feature-grid{display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:repeat(2, 217px);gap:19px}
+.yd-about-feature{position:relative;overflow:hidden;background:#f9fbf7;color:#17442d;border:1px solid #e1ebdd;padding:24px 25px;border-radius:19px;display:flex;align-items:flex-start;flex-direction:column;transition:transform .2s ease,border-color .2s ease}
+.yd-about-feature:hover{transform:translateY(-3px);border-color:#b5d5a7}
+.yd-about-feature-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:#e6f3e3;border-radius:12px;color:#307d46;flex-shrink:0;margin-bottom:15px}.yd-about-feature-icon svg{width:22px;height:22px}
+.yd-about-feature h3{font-size:16px;margin:0 0 7px;font-weight:800}.yd-about-feature p{font-size:11px;color:#758c77;line-height:1.75;margin-bottom:10px}.yd-about-feature>span:not(.yd-about-feature-icon){display:flex;align-items:center;gap:7px;margin-top:auto;font-size:11px;font-weight:800;color:#267548}.yd-about-feature>span svg{width:14px;height:14px}
+.yd-about-feature-main{grid-row:1/3;grid-column:1;background:linear-gradient(154deg,#e1f3d7 0%,#f4fbeb 100%);border-color:#d5e8cb;padding:30px 30px}.yd-about-feature-main .yd-about-feature-icon{background:#fff;color:#217446}
+.yd-about-feature-main h3{font-size:21px}.yd-about-feature-main p{font-size:13px;max-width:315px}.yd-about-feature-main img{position:absolute;width:290px;max-width:82%;height:auto;right:-23px;bottom:-23px;filter:drop-shadow(0 14px 12px #31572a20)}.yd-about-feature-main>span:not(.yd-about-feature-icon){position:relative;z-index:2;margin-top:9px}
+.yd-about-feature-rating{background:#fffcf4}.yd-about-stars{margin-top:auto;color:#efae32;font-size:18px;letter-spacing:5px}
+.yd-about-cta{background:linear-gradient(115deg,#12432f 2%,#1b6542 100%);color:#fff;padding:72px 0;overflow:hidden}
+.yd-about-cta-inner{display:flex;align-items:center;gap:60px;position:relative}.yd-about-cta-inner>div{max-width:680px;position:relative;z-index:2}.yd-about-cta-kicker{font-size:11px;font-weight:850;letter-spacing:1.6px;color:#aedd9e}.yd-about-cta h2{color:#fff;margin:12px 0 15px;font-size:clamp(31px,3.5vw,49px)}.yd-about-cta h2 em{color:#b7db8c}.yd-about-cta p{color:#d0e7d7;max-width:580px;font-size:13px;line-height:1.8}
+.yd-about-cta-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:26px}.yd-about-btn-light{background:#fff;color:#145d38!important}.yd-about-cta-link{display:inline-flex;align-items:center;gap:7px;color:#e8f8e9!important;font-weight:800;font-size:12px}.yd-about-cta-link svg{width:15px;height:15px}
+.yd-about-cta-inner>img{position:absolute;right:8px;bottom:-107px;width:360px;max-width:38%;filter:drop-shadow(0 15px 20px #102e1a60)}
+.yd-about-footer{background:#103925;color:#c2ddca;padding:36px 0 0}.yd-about-footer-inner{display:flex;align-items:center;gap:25px;justify-content:space-between;padding-bottom:28px}.yd-about-footer-brand{background:#fff;border-radius:10px;padding:6px 11px;display:flex;align-items:center}.yd-about-footer-brand img{width:140px;height:auto;display:block}.yd-about-footer-inner>span{font-size:12px;color:#c4dec7}.yd-about-footer-inner nav{display:flex;align-items:center;gap:25px}.yd-about-footer-inner nav a{font-size:12px;color:#d3e7d6!important;font-weight:650}.yd-about-footer-bottom{padding:16px 0;border-top:1px solid #ffffff21;font-size:10px;color:#a2c0ab}
+@media(max-width:1150px){.yd-about-hero-grid{gap:35px}.yd-about-hero-photo{height:405px}.yd-about-story-grid{gap:46px}.yd-about-feature-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,215px)}.yd-about-feature-main{grid-row:1/3;grid-column:1}.yd-about-feature:nth-child(2){grid-column:2;grid-row:1}.yd-about-feature:nth-child(3){grid-column:2;grid-row:2}.yd-about-feature:nth-child(4){grid-column:1/3;grid-row:3}}
+@media(max-width:800px){.yd-about-container{width:min(100% - 36px,620px)}.yd-about-hero{padding:56px 0!important}.yd-about-hero-grid{grid-template-columns:1fr;gap:38px}.yd-about-hero-copy{text-align:left}.yd-about-hero-photo{height:360px}.yd-about-hero-visual{padding-left:14px;padding-right:5px}.yd-about-hero-note{left:0}.yd-about-hero-bubble{right:0}.yd-about-benefits-grid{grid-template-columns:1fr}.yd-about-benefit{padding:16px 0!important;border-right:0!important}.yd-about-benefit:not(:last-child){border-bottom:1px solid #e5ede2}.yd-about-section{padding:65px 0}.yd-about-story-grid{grid-template-columns:1fr;gap:50px}.yd-about-story-main{height:370px}.yd-about-step-grid{grid-template-columns:1fr;gap:15px}.yd-about-step{min-height:0}.yd-about-features-head{display:block}.yd-about-features-head>p{max-width:none;width:auto}.yd-about-feature-grid{grid-template-columns:1fr 1fr;gap:15px}.yd-about-cta-inner>img{opacity:.21;right:-40px;max-width:none;width:270px}.yd-about-footer-inner{flex-wrap:wrap;justify-content:flex-start}}
+@media(max-width:520px){.yd-about-container{width:calc(100% - 32px)}.yd-about-hero{padding-top:38px!important}.yd-about-eyebrow{font-size:9px;padding:9px 12px}.yd-about-v26 .yd-about-hero h1{font-size:37px!important;letter-spacing:-1.3px}.yd-about-hero-copy>p{font-size:13px!important}.yd-about-hero-actions{align-items:stretch;flex-direction:column}.yd-about-btn{width:100%;font-size:12px}.yd-about-hero-small{font-size:10px}.yd-about-hero-photo{height:277px;border-width:6px;border-radius:21px 66px 21px 66px}.yd-about-hero-note{padding:10px 11px;gap:9px;bottom:-10px;max-width:255px}.yd-about-hero-bubble{top:-14px;font-size:9px}.yd-about-story-main{height:275px}.yd-about-story-sticker{right:0;bottom:-18px}.yd-about-section-head h2,.yd-about-v26 h2{font-size:30px}.yd-about-feature-grid{display:grid;grid-template-columns:1fr;grid-template-rows:auto}.yd-about-feature-main,.yd-about-feature:nth-child(2),.yd-about-feature:nth-child(3),.yd-about-feature:nth-child(4){grid-row:auto;grid-column:auto;min-height:205px}.yd-about-feature-main{min-height:360px}.yd-about-cta{padding:54px 0}.yd-about-cta-actions{gap:17px}.yd-about-cta-link{padding-left:5px}.yd-about-footer-inner{flex-direction:column;align-items:flex-start}.yd-about-footer-inner nav{gap:17px;flex-wrap:wrap}}

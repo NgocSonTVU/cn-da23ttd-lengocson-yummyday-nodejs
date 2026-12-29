@@ -1,0 +1,58 @@
+/* YummyDay About V32 — visual redesign. Header and shared footer remain independent. */
+body.yd-about-v32{background:#fcfdf8;color:#153b2c;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+body.yd-about-v32 .yd-about32,body.yd-about-v32 .yd-about32 *{box-sizing:border-box}
+.yd-about32{overflow:hidden}
+.yd-about32 .ab-wrap{width:min(1240px,calc(100% - 72px));margin-inline:auto}
+.yd-about32 h1,.yd-about32 h2,.yd-about32 h3,.yd-about32 p{margin:0}
+.yd-about32 h2{font-size:clamp(28px,3.1vw,43px);line-height:1.25;letter-spacing:-.045em;color:#103d2b;font-weight:850}
+.yd-about32 h3{color:#123f2f;font-weight:800}
+.yd-about32 p{line-height:1.85}
+.yd-about32 a{text-decoration:none}
+.yd-about32 .ab-kicker{display:inline-flex;align-items:center;gap:9px;color:#2b7b3b;font-weight:800;font-size:12px;letter-spacing:.04em}
+.yd-about32 .ab-kicker::before{content:'✦';font-size:17px;color:#76ad42}
+.yd-about32 .ab-hero{position:relative;padding:76px 0 102px;background:radial-gradient(circle at 75% 35%,#e1efd2,transparent 31%),linear-gradient(115deg,#fffef9,#f5f9ef)}
+.yd-about32 .ab-hero::before,.yd-about32 .ab-hero::after{position:absolute;content:'';pointer-events:none;width:260px;height:260px;background:radial-gradient(ellipse,#9fcf82b0,transparent 65%);filter:blur(35px);opacity:.32}
+.yd-about32 .ab-hero::before{left:-140px;top:-120px}.yd-about32 .ab-hero::after{right:-140px;top:-135px}
+.yd-about32 .ab-hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:80px;position:relative;z-index:1}
+.yd-about32 .ab-hero h1{font-size:clamp(42px,4.8vw,76px);line-height:1.07;letter-spacing:-.065em;margin:14px 0 22px;font-weight:900;color:#132e2a}
+.yd-about32 .ab-hero h1 em{display:block;font-style:italic;color:#256a3b;font-family:Georgia,serif;font-weight:800;letter-spacing:-.045em}
+.yd-about32 .ab-hero .ab-lead{font-size:16px;color:#395448;max-width:600px}
+.yd-about32 .ab-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.yd-about32 .ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:15px 23px;font-weight:800;font-size:13px;transition:transform .2s,box-shadow .2s,background .2s;min-height:48px}
+.yd-about32 .ab-btn:hover{transform:translateY(-3px)}.yd-about32 .ab-btn-primary{color:#fff;background:#135a35;box-shadow:0 11px 23px #145d3328}.yd-about32 .ab-btn-primary:hover{background:#0f432c}
+.yd-about32 .ab-btn-secondary{color:#245a36;border:1px solid #bed5ad;background:#fffef8}
+.yd-about32 .ab-hero-photo{position:relative;border-radius:38% 28% 35% 26%;padding:12px;background:#d7e9c0;isolation:isolate;box-shadow:0 28px 55px #37654222;transform:rotate(-2deg)}
+.yd-about32 .ab-hero-photo img{display:block;width:100%;height:385px;object-fit:cover;border-radius:38% 28% 35% 26%;transform:rotate(2deg)}
+.yd-about32 .ab-hero-sprig{position:absolute;right:-20px;bottom:0;font-size:65px;color:#649d37;transform:rotate(-24deg);z-index:1}
+.yd-about32 .ab-wave-separator{position:absolute;bottom:-1px;left:0;width:100%;height:56px;display:block;fill:#fff}
+.yd-about32 .ab-values{background:#fff;padding:45px 0 75px;text-align:center}
+.yd-about32 .ab-section-head{text-align:center;max-width:760px;margin:0 auto 34px}.yd-about32 .ab-section-head h2{margin-top:10px}.yd-about32 .ab-underline{display:block;height:3px;width:72px;background:#2e7c46;border-radius:99px;margin:16px auto 0}
+.yd-about32 .ab-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.yd-about32 .ab-value-card{border-radius:22px;min-height:165px;padding:27px 26px;display:flex;gap:20px;align-items:flex-start;text-align:left;transition:transform .28s,box-shadow .28s}.yd-about32 .ab-value-card:hover{transform:translateY(-7px);box-shadow:0 16px 36px #23542e16}
+.yd-about32 .ab-value-card:nth-child(1){background:#eff5e8}.yd-about32 .ab-value-card:nth-child(2){background:#fff5d9}.yd-about32 .ab-value-card:nth-child(3){background:#eaf5e7}
+.yd-about32 .ab-value-symbol{font-size:41px;line-height:1;color:#57962e;flex-shrink:0}.yd-about32 .ab-value-card:nth-child(2) .ab-value-symbol{color:#edaa16}
+.yd-about32 .ab-value-card h3{font-size:17px;margin:2px 0 10px}.yd-about32 .ab-value-card p{font-size:13px;color:#405747;line-height:1.7}
+.yd-about32 .ab-story{padding:70px 0 85px;background:#fff}
+.yd-about32 .ab-story-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:72px;align-items:center}
+.yd-about32 .ab-story-image{position:relative}.yd-about32 .ab-story-image img{width:100%;height:385px;object-fit:cover;border-radius:26% 9% 22% 8%;box-shadow:0 22px 40px #16452d20}
+.yd-about32 .ab-story-image::after{content:'';position:absolute;inset:auto -13px -13px 13px;height:96%;border:3px solid #b8cd8f;border-top:0;border-left:0;border-radius:26% 9% 22% 8%;z-index:0;pointer-events:none}
+.yd-about32 .ab-story h2{margin:15px 0 22px}.yd-about32 .ab-story h2 em{font-style:normal;color:#3e8d4d}
+.yd-about32 .ab-story p{font-size:15px;color:#3b5749;margin:0 0 15px}
+.yd-about32 .ab-story-marker{border-left:3px dashed #8ab757;padding:7px 0 7px 21px;margin-top:10px}
+.yd-about32 .ab-story-marker p{margin-bottom:13px}
+.yd-about32 .ab-features{padding:74px 0 84px;background:linear-gradient(180deg,#f0f7ea,#fbfcf7)}
+.yd-about32 .ab-feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.yd-about32 .ab-feature{text-align:center;padding:20px 23px;border-right:1px solid #e0e9d7;transition:transform .25s}.yd-about32 .ab-feature:last-child{border:0}.yd-about32 .ab-feature:hover{transform:translateY(-5px)}
+.yd-about32 .ab-feature-icon{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#fff;margin:0 auto 17px;font-size:36px;color:#5d992e;box-shadow:0 10px 24px #23582b0b}
+.yd-about32 .ab-feature h3{font-size:17px;margin:0 0 11px}.yd-about32 .ab-feature p{font-size:13px;line-height:1.75;color:#41564a}
+.yd-about32 .ab-workflow{background:#fff;padding:76px 0 85px}.yd-about32 .ab-workflow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.yd-about32 .ab-step{border:1px solid #dfead7;border-radius:22px;background:#fcfef9;padding:27px;transition:transform .25s,box-shadow .25s}.yd-about32 .ab-step:hover{transform:translateY(-5px);box-shadow:0 15px 30px #174d3012}
+.yd-about32 .ab-step-number{display:inline-grid;place-items:center;border-radius:12px;background:#e0edcf;color:#2c7542;font-size:22px;font-weight:900;width:55px;height:55px;margin-bottom:17px}.yd-about32 .ab-step h3{font-size:18px;margin:0 0 10px}.yd-about32 .ab-step p{font-size:14px;color:#4d6457}
+.yd-about32 .ab-cta-section{background:#fff;padding:0 0 85px}.yd-about32 .ab-cta{position:relative;min-height:245px;border-radius:36px;overflow:hidden;background:linear-gradient(90deg,#28652f 0%,#4d8c3d 44%,#83a95850 75%),url('/images/hero-04-rau-cu-trai-cay.webp') right center/cover;display:flex;align-items:center;padding:42px 7%;color:#fff}
+.yd-about32 .ab-cta-content{max-width:560px;position:relative;z-index:1}.yd-about32 .ab-cta h2{color:white;font-size:clamp(27px,3vw,38px);margin:0 0 13px}.yd-about32 .ab-cta p{margin:0 0 20px;font-size:14px;max-width:480px}.yd-about32 .ab-cta .ab-btn{background:white;color:#1e6738;padding:12px 22px;min-height:43px}
+.yd-about32 [data-ab-reveal]{opacity:0;transform:translateY(25px);transition:opacity .65s ease,transform .65s cubic-bezier(.21,.8,.27,1)}.yd-about32 [data-ab-reveal].ab-visible{opacity:1;transform:none}
+.yd-about32 [data-ab-reveal][data-ab-delay='1']{transition-delay:90ms}.yd-about32 [data-ab-reveal][data-ab-delay='2']{transition-delay:170ms}
+@media(max-width:1020px){.yd-about32 .ab-hero-grid,.yd-about32 .ab-story-grid{gap:35px}.yd-about32 .ab-hero-photo img{height:320px}.yd-about32 .ab-values-grid{gap:12px}.yd-about32 .ab-value-card{padding:23px 17px;gap:12px}.yd-about32 .ab-feature{padding:15px 12px}}
+@media(max-width:760px){.yd-about32 .ab-wrap{width:calc(100% - 36px)}.yd-about32 .ab-hero{padding:55px 0 70px}.yd-about32 .ab-hero-grid,.yd-about32 .ab-story-grid{grid-template-columns:1fr;gap:35px}.yd-about32 .ab-hero h1{font-size:47px}.yd-about32 .ab-hero-photo{width:min(500px,92%);margin:0 auto}.yd-about32 .ab-hero-photo img{height:300px}.yd-about32 .ab-values-grid{grid-template-columns:1fr}.yd-about32 .ab-value-card{min-height:auto}.yd-about32 .ab-story{padding:38px 0 62px}.yd-about32 .ab-story-image img{height:270px}.yd-about32 .ab-feature-grid{grid-template-columns:repeat(2,1fr)}.yd-about32 .ab-feature:nth-child(2){border:0}.yd-about32 .ab-workflow-grid{grid-template-columns:1fr}.yd-about32 .ab-cta{border-radius:24px;min-height:270px;background:linear-gradient(90deg,#255a32ed,#4d8c3dc7),url('/images/hero-04-rau-cu-trai-cay.webp') center/cover}.yd-about32 .ab-cta-section{padding-bottom:52px}}
+@media(max-width:440px){.yd-about32 .ab-feature-grid{grid-template-columns:1fr}.yd-about32 .ab-feature{border-right:0;border-bottom:1px solid #e0e9d7}.yd-about32 .ab-feature:last-child{border:0}.yd-about32 .ab-hero h1{font-size:39px}.yd-about32 .ab-hero-photo img{height:235px}.yd-about32 .ab-cta{padding:30px 23px}.yd-about32 .ab-actions{align-items:stretch;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.yd-about32 [data-ab-reveal]{opacity:1;transform:none;transition:none}.yd-about32 .ab-btn,.yd-about32 .ab-feature,.yd-about32 .ab-step,.yd-about32 .ab-value-card{transition:none}}

@@ -1,0 +1,66 @@
+/* YummyDay V28 – khung anh đồng nhất trang chủ / trang con, khoảng cách vừa phải. */
+.yd-v28-gallery{position:relative;isolation:isolate;overflow:hidden;background:#e2f0de;border-radius:22px;box-shadow:0 15px 30px rgba(10,53,30,.14)}
+.yd-v28-slides{position:absolute;inset:0;overflow:hidden}
+.yd-v28-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;opacity:0;transition:opacity .55s ease;pointer-events:none}
+.yd-v28-slide.is-active{opacity:1}
+.yd-v28-slide.is-broken{visibility:hidden}
+.yd-v28-dots{position:absolute;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;border-radius:99px;background:rgba(15,54,34,.42);backdrop-filter:blur(5px)}
+.yd-v28-dot{display:block;appearance:none;width:11px;height:11px;min-width:11px;border:2px solid #fff;border-radius:50%;background:rgba(255,255,255,.4);padding:0;margin:0;cursor:pointer;transition:transform .2s,background .2s}
+.yd-v28-dot[aria-pressed="true"]{background:#f5ffe0;transform:scale(1.18)}
+.yd-v28-dot:focus-visible{outline:3px solid #9ad96a;outline-offset:4px}
+/* Banner phu Trang chu – khung anh lon, bo goc va 3 cham tuong tu khung hero. */
+.yd-v28-secondary{width:min(1240px,calc(100% - 44px));margin:30px auto 37px}
+.yd-v28-gallery--wide{width:100%;height:clamp(240px,30vw,410px);border-radius:26px}
+.yd-v28-gallery--wide .yd-v28-slide{object-position:center 45%}
+/* Mon chay: anh thay tai vi tri minh hoa ben phai, khong them banner roi rac. */
+.vegetarian-banner.yd-v28-has-gallery{overflow:hidden;min-height:255px;margin-top:35px;padding-right:min(47%,520px)}
+.vegetarian-banner .yd-v28-gallery--veg{position:absolute;z-index:1;top:0;bottom:0;right:0;width:47%;border-radius:0 24px 24px 0;box-shadow:none}
+.vegetarian-banner .yd-v28-gallery--veg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#205c3f 0%,rgba(32,92,63,.05) 53%);pointer-events:none}
+.vegetarian-banner.yd-v28-has-gallery .vegetarian-banner-copy{z-index:2}
+/* Dung cu bep: cung ty le anh ben phai, khoang trong can doi. */
+.hero.yd-v28-has-gallery{padding-top:31px}
+.hero.yd-v28-has-gallery .wrap{min-height:230px;padding-right:44%;overflow:hidden}
+.hero.yd-v28-has-gallery .hero-art{position:absolute;z-index:0;top:0;right:0;bottom:0;width:45%;height:100%;display:block;pointer-events:auto}
+.hero.yd-v28-has-gallery .hero-art .yd-v28-gallery--tools{height:100%;width:100%;border-radius:0 19px 19px 0;box-shadow:none}
+.hero.yd-v28-has-gallery .hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#205c3f,transparent 50%);pointer-events:none}
+.hero.yd-v28-has-gallery .hero-copy{position:relative;z-index:2}
+/* Lien he: khong che anh len text; chia vung trai / phai nhu trang chu. */
+.ydc-hero.yd-v28-has-gallery{min-height:290px;padding:69px 0 88px;background:#f5f9ed}
+.ydc-hero.yd-v28-has-gallery .ydc-hero-inner{position:relative;z-index:2;text-align:left;padding-right:45%}
+.ydc-hero.yd-v28-has-gallery .ydc-hero-inner>p:last-child{margin-left:0}
+.ydc-hero .yd-v28-gallery--contact{position:absolute;z-index:1;right:0;top:0;height:100%;width:52%;border-radius:0;box-shadow:none}
+.ydc-hero .yd-v28-gallery--contact:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5f9ed 0%,rgba(245,249,237,.25) 43%,transparent 80%);pointer-events:none}
+.ydc-hero.yd-v28-has-gallery:after{display:none}
+/* Gioi thieu: giu nguyen vien anh va bo cuc V26. */
+.yd-about-hero-photo .yd-v28-gallery--about{width:100%;height:100%;border-radius:0;box-shadow:none}
+/* Khoang cach menu tang nhe; khong tran header. */
+@media (min-width:1501px){.yd-shared-header .yd-shared-links{column-gap:7px!important}.yd-shared-header .yd-shared-link{padding-inline:12px!important}}
+/* Khoang cach section – khong thay doi cu the phan bang / form. */
+body:not(.page-home) .yd-v28-gallery{box-sizing:border-box}
+@media(max-width:800px){
+ .yd-v28-secondary{width:calc(100% - 28px);margin:18px auto 26px}.yd-v28-gallery--wide{height:260px;border-radius:18px}
+ .vegetarian-banner.yd-v28-has-gallery{padding:28px 41% 27px 23px;min-height:225px;margin-top:26px}
+ .vegetarian-banner .yd-v28-gallery--veg{width:44%}
+ .hero.yd-v28-has-gallery .wrap{min-height:220px;padding-right:42%}
+ .hero.yd-v28-has-gallery .hero-art{width:43%}
+ .ydc-hero.yd-v28-has-gallery{min-height:240px;padding:42px 0 55px}
+}
+@media(max-width:600px){
+ .yd-v28-gallery--wide{height:205px;border-radius:15px}
+ .vegetarian-banner.yd-v28-has-gallery{padding:23px 40% 25px 18px;min-height:195px}
+ .vegetarian-banner.yd-v28-has-gallery h1{max-width:100%;font-size:clamp(22px,5vw,29px);margin:0 0 9px}
+ .vegetarian-banner.yd-v28-has-gallery p{font-size:12px}
+ .vegetarian-banner .yd-v28-gallery--veg{width:41%;border-radius:0 19px 19px 0}
+ .hero.yd-v28-has-gallery{padding:24px 14px 8px}
+ .hero.yd-v28-has-gallery .wrap{padding:22px 40% 22px 18px;min-height:210px}
+ .hero.yd-v28-has-gallery h1{font-size:23px}
+ .hero.yd-v28-has-gallery p{font-size:12px}
+ .hero.yd-v28-has-gallery .hero-art{width:41%}
+ .ydc-hero.yd-v28-has-gallery{padding:36px 0 40px;min-height:300px}
+ .ydc-hero.yd-v28-has-gallery .ydc-hero-inner{text-align:left;padding-right:0;padding-bottom:115px}
+ .ydc-hero.yd-v28-has-gallery .ydc-hero-inner>p:last-child{max-width:100%;font-size:14px}
+ .ydc-hero .yd-v28-gallery--contact{left:0;top:auto;bottom:0;width:100%;height:150px}
+ .ydc-hero .yd-v28-gallery--contact:after{background:linear-gradient(180deg,#f5f9ed 0%,transparent 55%)}
+ .yd-v28-dots{bottom:8px;padding:6px 9px;gap:8px}.yd-v28-dot{width:10px;height:10px;min-width:10px}
+}
+@media(prefers-reduced-motion:reduce){.yd-v28-slide,.yd-v28-dot{transition:none}}

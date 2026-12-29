@@ -1,0 +1,1 @@
+"""YummyDay local recommendation service."""

@@ -1,0 +1,224 @@
+/* YummyDay – Hero banner 600px / slideshow 5 ảnh.
+   Được đặt sau CSS trang chủ để chỉ ghi đè phần hero.
+   Không sửa menu, footer, danh sách công thức, tìm kiếm hay MySQL. */
+body.page-home .modern-hero.yd-hero-600 {
+  position: relative!important;
+  height: 600px!important;
+  min-height: 600px!important;
+  max-height: 600px!important;
+  overflow: hidden!important;
+  isolation: isolate;
+  margin: 0!important;
+  padding: 0!important;
+  background: #faf5e9!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-inner.container {
+  position: relative;
+  display: flex!important;
+  align-items: center!important;
+  width: 100%!important;
+  max-width: none!important;
+  min-height: 600px!important;
+  height: 600px!important;
+  padding: 22px clamp(24px, 4.9vw, 90px) 56px!important;
+  margin: 0 auto!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-copy {
+  position: relative!important;
+  z-index: 3!important;
+  flex: 0 1 790px;
+  width: min(56%,790px)!important;
+  max-width: 790px!important;
+  padding: 0!important;
+  margin: -10px 0 0!important;
+  text-align: left!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px!important;
+  color: #165b36!important;
+  font-size: clamp(11px, .85vw, 14px)!important;
+  font-weight: 760!important;
+  letter-spacing: .11em!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-kicker-dot {
+  width: 5px!important;
+  height: 24px!important;
+  border-radius: 3px!important;
+  background: #2d9947!important;
+  box-shadow: none!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-copy h1 {
+  font-size: clamp(38px, 3.38vw, 57px)!important;
+  font-weight: 810!important;
+  letter-spacing: -.045em!important;
+  line-height: 1.13!important;
+  color: #16472d!important;
+  margin: 0 0 26px!important;
+  max-width: 820px!important;
+  text-shadow: none!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-headline-first {
+  display: block!important;
+  white-space: normal!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-headline-second {
+  display: table!important;
+  position: relative;
+  width: fit-content;
+  margin-top: 3px!important;
+  font-weight: 800!important;
+  color: #3e9254!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-headline-second::after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 5px;
+  width: 62%;
+  left: 21%;
+  bottom: -8px;
+  background: #5ba946;
+  border-radius: 100% 100% 60% 50%;
+  transform: rotate(-1.2deg);
+}
+body.page-home .modern-hero.yd-hero-600 .modern-headline-second::before {
+  content: "";
+  position: absolute;
+  left: calc(100% + 15px);
+  top: .08em;
+  width: .98em;
+  height: .98em;
+  background: url("/images/yummyday-hero-leaf.svg") center/contain no-repeat;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-copy p {
+  max-width: 650px!important;
+  color: #28553d!important;
+  font-size: clamp(16px, 1.1vw, 19px)!important;
+  line-height: 1.6!important;
+  margin: 31px 0 31px!important;
+  text-shadow: none!important;
+}
+body.page-home .modern-hero.yd-hero-600 .hero-benefits {
+  display: flex!important;
+  align-items: center!important;
+  flex-wrap: wrap!important;
+  column-gap: 0!important;
+  row-gap: 12px!important;
+  margin-top: 0!important;
+  color: #16492c!important;
+  text-shadow: none!important;
+  font-size: clamp(11px, .92vw, 14px)!important;
+  font-weight: 700!important;
+}
+body.page-home .modern-hero.yd-hero-600 .hero-benefits > span {
+  padding: 0 19px!important;
+  border-left: 1px solid rgba(27,90,49,.25);
+}
+body.page-home .modern-hero.yd-hero-600 .hero-benefits > span:first-child {padding-left: 0!important;border-left:0;}
+body.page-home .modern-hero.yd-hero-600 .hero-benefits i {color:#17783e!important;font-size:18px!important;margin-right:6px!important;}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-actions,
+body.page-home .modern-hero.yd-hero-600 .modern-scroll-cue {display:none!important;}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-photo.yd-auto-carousel {
+  position: absolute!important;
+  inset: 0!important;
+  width: 100%!important;
+  height: 100%!important;
+  z-index: -2!important;
+  border: 0!important;
+  border-radius: 0!important;
+  overflow: hidden!important;
+  box-shadow: none!important;
+  pointer-events: none;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-photo.yd-auto-carousel > img.yd-hero-slide {
+  position: absolute!important;
+  inset: 0!important;
+  width: 100%!important;
+  height: 100%!important;
+  max-width: none!important;
+  display: block!important;
+  object-fit: cover!important;
+  object-position: center center!important;
+  filter: none!important;
+  transform: none!important;
+  visibility: visible!important;
+  opacity: 0!important;
+  pointer-events:none;
+  transition: opacity 550ms ease-in-out!important;
+}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-photo.yd-auto-carousel > img.yd-hero-slide.yd-hero-active {opacity: 1!important;}
+body.page-home .modern-hero.yd-hero-600 .modern-hero-fade {
+  position: absolute!important;
+  inset: 0!important;
+  pointer-events: none;
+  z-index: -1!important;
+  background: linear-gradient(90deg, rgba(251,247,235,.30) 0%,rgba(251,247,235,.12) 37%,rgba(251,247,235,0) 67%)!important;
+}
+body.page-home .modern-hero.yd-hero-600 .yd-hero-dots {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(251,249,241,.45);
+}
+body.page-home .modern-hero.yd-hero-600 .yd-hero-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: #c5dab8;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+body.page-home .modern-hero.yd-hero-600 .yd-hero-dot[aria-pressed="true"] {background:#136b3a;transform:scale(1.22);box-shadow:0 0 0 3px #f8f9f0;}
+body.page-home .modern-hero.yd-hero-600 .yd-hero-dot:hover {background:#489b50;transform:scale(1.18);}
+body.page-home .modern-hero.yd-hero-600 .yd-hero-dot:focus-visible {outline:3px solid #104a2b;outline-offset:4px;}
+@media (min-width: 801px) and (max-width: 1250px) {
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy {width: 62%!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy h1 {font-size:clamp(36px,3.7vw,49px)!important;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits {font-size:11.5px!important;}
+}
+@media (max-width: 800px) {
+  body.page-home .modern-hero.yd-hero-600 {height: 600px!important;min-height:600px!important;max-height:none!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-inner.container {
+    height: 600px!important;
+    min-height: 600px!important;
+    align-items: flex-start!important;
+    padding: 37px 22px 250px!important;
+  }
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy {width:100%!important;max-width:690px!important;margin:0!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy h1 {font-size:clamp(29px,6vw,45px)!important;line-height:1.16!important;margin-bottom:18px!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy p {font-size:15px!important;max-width:600px!important;margin:24px 0 20px!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-photo.yd-auto-carousel > img.yd-hero-slide {object-position: 70% center!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-fade {background:linear-gradient(180deg,#fcf9ef 0%,rgba(252,249,239,.96) 37%,rgba(252,249,239,.58) 55%,transparent 87%)!important;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits {gap:9px!important;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits > span {padding:0 11px!important;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits > span:first-child{padding-left:0!important;}
+}
+@media (max-width: 480px) {
+  body.page-home .modern-hero.yd-hero-600 {height: 650px!important;min-height:650px!important;max-height:none!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-inner.container {height:650px!important;min-height:650px!important;padding:28px 19px 265px!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy h1{font-size:clamp(30px,7.8vw,37px)!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-copy p{font-size:14px!important;}
+  body.page-home .modern-hero.yd-hero-600 .modern-headline-second::before {display:none;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits{font-size:11px!important;gap:8px!important;}
+  body.page-home .modern-hero.yd-hero-600 .hero-benefits > span {border:0;padding:0!important;margin-right:11px;}
+  body.page-home .modern-hero.yd-hero-600 .yd-hero-dots {bottom:15px;}
+  body.page-home .modern-hero.yd-hero-600 .yd-hero-dot {height:12px;width:12px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-home .modern-hero.yd-hero-600 .modern-hero-photo.yd-auto-carousel > img.yd-hero-slide,
+  body.page-home .modern-hero.yd-hero-600 .yd-hero-dot {transition:none!important;}
+}

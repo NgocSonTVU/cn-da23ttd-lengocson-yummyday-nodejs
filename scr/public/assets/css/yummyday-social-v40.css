@@ -1,0 +1,46 @@
+/* YummyDay V40 - social sign-in controls, compatible with V39 */
+.social-login { margin: 19px 0 0; text-align: center; }
+.social-divider { display:flex; align-items:center; gap:12px; color:#829188; font-size:12px; margin-bottom:15px; white-space:nowrap; }
+.social-divider:before,.social-divider:after { content:""; height:1px; flex:1; background:#dce6de; }
+.social-buttons { display:flex; justify-content:center; gap:15px; }
+.social-btn { width:59px; height:54px; border:1px solid #dae5dc; border-radius:16px; background:#fff; display:grid; place-items:center; box-shadow:0 3px 12px #164a3010; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.social-btn:hover { border-color:#a2c2a8; transform:translateY(-2px); box-shadow:0 7px 18px #164a3020; }
+.social-btn:focus-visible { outline:3px solid #9bc69c; outline-offset:3px; }
+.social-btn svg {width:27px;height:27px;display:block;}
+.social-btn.is-unavailable {opacity:.48;cursor:not-allowed;}
+.social-btn.is-unavailable:hover {transform:none;box-shadow:0 3px 12px #164a3010;}
+.social-hint {font-size:11px;color:#657b6d;line-height:1.55;margin:9px 0 0;}
+@media(prefers-reduced-motion:reduce){.social-btn{transition:none}}
+
+/* V41: Keep provider brand marks vivid even when OAuth is not configured.
+   Availability remains handled by the original V40 JavaScript. */
+.social-btn,
+.social-btn.is-unavailable,
+.social-btn[aria-disabled="true"],
+.social-btn:disabled {
+  opacity: 1 !important;
+  filter: none !important;
+  background: #ffffff;
+  border-color: #dae5dc;
+  box-shadow: 0 3px 12px rgba(22, 74, 48, 0.09);
+}
+.social-btn svg,
+.social-btn svg * {
+  opacity: 1 !important;
+  filter: none !important;
+}
+.social-btn svg { width: 32px; height: 32px; }
+.social-btn.is-unavailable,
+.social-btn[aria-disabled="true"] { cursor: pointer; }
+.social-btn:hover,
+.social-btn.is-unavailable:hover,
+.social-btn[aria-disabled="true"]:hover {
+  transform: translateY(-2px);
+  border-color: #3c9762;
+  box-shadow: 0 8px 20px rgba(22, 74, 48, 0.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-btn:hover,
+  .social-btn.is-unavailable:hover,
+  .social-btn[aria-disabled="true"]:hover { transform: none; }
+}

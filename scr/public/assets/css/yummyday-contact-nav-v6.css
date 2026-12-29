@@ -1,0 +1,21 @@
+/* YummyDay V6: đồng bộ điều hướng Liên hệ với trang chủ */
+.ydc-nav,.ydc-nav *{box-sizing:border-box}
+body .ydc-nav{background:#fbf7ed!important;color:#15462d!important;box-shadow:0 2px 11px #163b220d!important;border-bottom:1px solid #e5e9dc!important}
+body .ydc-nav-inner{max-width:1700px!important;width:calc(100% - 42px)!important;min-height:82px!important;gap:clamp(8px,1.1vw,18px)!important;padding:7px 0!important;align-items:center!important}
+body .ydc-brand{font-family:'Segoe Script','Brush Script MT',cursive!important;font-size:clamp(24px,1.8vw,29px)!important;font-style:italic!important;letter-spacing:-1.3px!important;font-weight:900!important;line-height:1.2!important;flex-shrink:0!important;text-decoration:none!important}
+body .ydc-links{gap:clamp(0px,.30vw,7px)!important;justify-content:center!important}
+body .ydc-links>a,body .ydc-method-menu>summary{font-family:Inter,'Segoe UI',Arial,sans-serif!important;font-size:clamp(13px,.93vw,16px)!important;font-weight:650!important;padding:10px 11px!important;letter-spacing:-.01em!important;white-space:nowrap!important;color:#14462e!important}
+body .ydc-links>a.active{background:#e6f1df!important;color:#164d31!important}
+body .ydc-links .ydc-nav-home{display:inline-flex!important;align-items:center!important;gap:7px!important}
+.ydc-nav-home svg{width:18px;height:18px;stroke:#175637;flex:none}
+body .ydc-nav-search{height:45px!important;background:#fffefa!important;border:1px solid #cfddca!important;border-radius:28px!important;min-width:0!important}
+body .ydc-nav-search input{font-family:Inter,'Segoe UI',Arial,sans-serif!important;font-size:13.5px!important;color:#214530!important}
+body .ydc-nav-favorites,body #ydcAccount>*{font-family:Inter,'Segoe UI',Arial,sans-serif!important;font-size:13px!important;font-weight:650!important;border-radius:25px!important;white-space:nowrap!important;box-shadow:none!important}
+body .ydc-nav-favorites{border:1px solid #cadec7!important;background:#f0f7e9!important;color:#1a5634!important;padding:10px 13px!important}
+body #ydcAccount{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;white-space:nowrap!important}
+body #ydcAccount .ydc-admin{border-radius:13px!important;background:#208140!important;color:white!important}
+body #ydcAccount button{border:1px solid #f0cbc6!important;color:#bc403d!important;background:#fff!important}
+body .ydc-links a:focus-visible,body .ydc-nav button:focus-visible{outline:3px solid #71b77b;outline-offset:2px}
+@media(min-width:1251px){body .ydc-nav-inner{flex-wrap:nowrap!important}body .ydc-links{flex:1 1 auto!important;white-space:nowrap!important}body .ydc-nav-tools{flex:0 1 auto!important}body .ydc-nav-search{width:clamp(190px,16vw,272px)!important}}
+@media(max-width:1250px){body .ydc-nav-inner{flex-wrap:wrap!important;justify-content:space-between!important}body .ydc-links{order:3!important;flex:1 0 100%!important;justify-content:center!important;overflow-x:auto!important;white-space:nowrap!important;min-width:0!important;padding:2px 0!important}body .ydc-nav-tools{margin-left:auto!important}body .ydc-nav-search{width:210px!important}}
+@media(max-width:780px){body .ydc-nav-inner{width:calc(100% - 24px)!important;gap:8px!important}body .ydc-nav-tools{order:4!important;flex:1 1 100%!important;display:flex!important}body .ydc-nav-search{flex:1 1 auto!important;width:auto!important}body .ydc-links{justify-content:flex-start!important}body #ydcAccount{flex-wrap:wrap!important;gap:6px!important}body .ydc-brand{font-size:24px!important}}

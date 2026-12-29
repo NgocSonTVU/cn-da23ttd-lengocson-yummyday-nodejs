@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YummyDay | Trang quản trị</title>
+  <style>
+    :root{--gold:#ffc107;--brown:#3e1e1e;--bg:#f8f6f1;--line:#e9e5dc;--muted:#7a7a7a;--danger:#bf3434}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,'Segoe UI',sans-serif;color:#343434}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+    .app{display:flex;min-height:100vh}.sidebar{width:235px;background:#fff;border-right:1px solid var(--line);padding:22px 16px;flex-shrink:0}
+    .logo{font-size:27px;font-weight:850;color:var(--brown);margin:0 6px 32px}.logo span{color:#d6a200}.navbtn{width:100%;display:block;text-align:left;background:transparent;border:0;padding:13px 15px;border-radius:12px;color:#535353;margin-bottom:6px;font-weight:650}
+    .navbtn.active,.navbtn:hover{background:#fff5d3;color:var(--brown)}.navfooter{margin-top:30px;border-top:1px solid var(--line);padding-top:15px}
+    main{flex:1;min-width:0}.top{height:74px;padding:0 28px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .top strong{font-size:18px}.top small{display:block;color:var(--muted)}.content{padding:28px;max-width:1450px;margin:auto}
+    .head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:19px}.head h1{font-size:25px;margin:0;color:var(--brown)}
+    .head p{margin:4px 0 0;color:var(--muted)}.btn{padding:10px 16px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:650;color:#393939}
+    .btn.primary{background:var(--gold);border-color:var(--gold);color:var(--brown)}.btn.danger{border-color:#f5c5c5;color:var(--danger)}.btn.sm{font-size:13px;padding:6px 10px}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px;margin-bottom:22px}.stat,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 4px 13px #30210b09}
+    .stat small{color:var(--muted)}.stat strong{display:block;font-size:32px;color:var(--brown);margin-top:5px}.card h2{font-size:18px;margin:0 0 14px;color:var(--brown)}
+    .tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.input{width:100%;border:1px solid #dedede;border-radius:10px;padding:10px 12px;background:white}
+    .tools .input{max-width:330px}.muted{color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:#676767;background:#fffcf5;font-size:13px;white-space:nowrap}td{font-size:14px}
+    .thumb{width:62px;height:62px;border-radius:12px;object-fit:cover;background:#fff1c7;vertical-align:middle}.photo{display:inline-flex;width:62px;height:62px;border-radius:12px;align-items:center;justify-content:center;background:#fff1c7;overflow:hidden;vertical-align:middle;color:#9b7a20}
+    .photo img{height:100%;width:100%;object-fit:cover}.namephoto{display:flex;align-items:center;gap:12px;min-width:160px}.actions{display:flex;gap:7px;flex-wrap:wrap}.pill{display:inline-block;border-radius:30px;background:#f5f0e0;padding:3px 9px;font-size:12px}.pill.admin{background:#fff0c0}.pill.off{background:#ffe8e8;color:#a23434}
+    .status{margin:10px 0;color:#245835}.status.error{color:var(--danger)}.empty{padding:22px;color:var(--muted);text-align:center}
+    .pager{display:flex;justify-content:flex-end;gap:10px;align-items:center;margin-top:17px}.view[hidden]{display:none}
+    dialog{width:min(850px,calc(100% - 24px));max-height:90vh;border:0;border-radius:18px;padding:0;box-shadow:0 20px 90px #17110a55;color:#333}dialog::backdrop{background:#211b18aa}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;background:#fff9e7;border-bottom:1px solid var(--line);padding:18px 24px}.modal-head h2{font-size:20px;margin:0;color:var(--brown)}
+    .modal-body{padding:23px;max-height:66vh;overflow:auto}.modal-foot{display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--line);padding:15px 23px}
+    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field.wide{grid-column:1/-1}
+    .field label{font-weight:650}.field textarea{resize:vertical;min-height:100px}.help{font-size:12px;color:var(--muted)}
+    .ing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(137px,1fr));gap:12px;max-height:330px;overflow:auto;border:1px solid var(--line);padding:12px;border-radius:12px}
+    .ing-choice{display:block;border:1px solid #e3e3e3;padding:8px;text-align:center;border-radius:12px;cursor:pointer;background:#fff}
+    .ing-choice:has(input[type=checkbox]:checked){border:2px solid #e5a900;background:#fff9e4}.ing-choice .photo{width:100%;height:92px}.ing-choice strong{display:block;margin:6px 0}
+    .ing-choice .checkrow{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}.ing-choice .qty{margin-top:7px;font-size:12px;padding:7px}
+    .image-preview{width:120px;height:90px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .note{background:#fff9e9;padding:16px;border-radius:13px;color:#6c5720}.danger-text{color:var(--danger)}
+    @media(max-width:970px){.sidebar{width:180px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:15px}}
+    @media(max-width:680px){.app{display:block}.sidebar{width:100%;display:flex;gap:4px;overflow:auto;padding:10px}.logo,.navfooter{display:none}.navbtn{white-space:nowrap;width:auto}.top{height:auto;padding:12px}.formgrid,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+
+    /* Trình biên tập công thức nhiều cách nấu */
+    .guide-pane { grid-column:1/-1; border:1px solid #e9dec4; border-radius:13px; background:#fffcf3; padding:17px; margin-top:14px; }
+    .guide-pane h3 { margin:0 0 12px; color:#3e1e1e; font-size:18px; }
+    .guide-method { border:1px solid #eadfc8; border-radius:11px; background:white; padding:14px; margin:12px 0; }
+    .guide-method h4 { margin:0; color:#3e1e1e; font-size:16px; }
+    .guide-step { margin:10px 0; padding:12px; border-left:4px solid #ffc107; background:#fbfaf7; border-radius:8px; }
+    .guide-step .input { margin-bottom:8px; }
+    .guide-step img { max-width:160px; max-height:120px; object-fit:cover; border-radius:8px; margin:6px 0; }
+    .guide-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .guide-button-row { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin:10px 0; }
+    .guide-help { font-size:12px; color:#6f6456; }
+    @media(max-width:680px){.guide-row{grid-template-columns:1fr}}
+  
+    /* Nhập hàng loạt: tông xanh rừng, giữ layout cũ */
+    #page-imports .card { margin-bottom:16px; }
+    #page-imports .tools .input { max-width:460px; }
+    #draftEditor #draftIngredientList { max-height:155px; overflow-y:auto; padding-left:22px; }
+    #draftEditor .guide-step { border-left-color:#1c5d35; }
+    .draft-ing-row { display:grid;grid-template-columns:minmax(135px,2fr) minmax(100px,1fr) minmax(70px,1fr) auto;gap:7px;align-items:center;margin:7px 0 }
+    .draft-ing-row .input { min-width:0 }
+    #draftImagePreview { width:170px;max-width:100%;max-height:140px;object-fit:cover;border-radius:11px;border:1px solid #b8d5bf }
+    #draftReviewInfo { background:#edf5ee;color:#20462d;border:1px solid #c9dfcf;padding:12px;border-radius:10px;margin-bottom:13px }
+    #draftSourceLink { overflow-wrap:anywhere }
+    #draftDataStatus { color:#44624c;font-size:13px }
+    @media(max-width:680px){.draft-ing-row{grid-template-columns:1fr 1fr}.draft-ing-row .draft-ing-name{grid-column:1/-1} }
+
+
+    /* Quản lý dụng cụ bếp */
+    .tool-check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;max-height:230px;overflow:auto;padding:12px;border:1px solid #cdddce;border-radius:12px;background:#f7faf7}
+    .tool-check{display:flex;gap:9px;align-items:center;background:#fff;padding:11px;border:1px solid #dbe7dd;border-radius:10px;cursor:pointer}
+    .tool-check:has(input:checked){background:#e6f3e8;border-color:#1c5d35}
+    #page-kitchen-tools .card{margin-bottom:16px}
+    #page-kitchen-tools .photo{background:#e3eee5;color:#1c5d35}
+  </style>
+  <link rel="stylesheet" href="/assets/css/yummyday-forest-theme.css?v=4">
+  <link rel="stylesheet" href="/assets/css/yummyday-typography-unified.css?v=20261127b">
+<!-- YUMMYDAY_INGREDIENT_RULES_V1 -->
+<link rel="stylesheet" href="/assets/css/yummyday-ingredient-rules.css?v=1">
+  <!-- YUMMYDAY_ADMIN_PRO_2026_V1 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-admin-pro.css?v=18">
+  <!-- YUMMYDAY_ADMIN_NAV_2026_V1 -->
+  <link rel="stylesheet" href="/assets/css/yummyday-admin-navigation.css?v=20261127">
+<link rel="stylesheet" href="/assets/css/yummyday-contact-admin.css?v=25">
+<link rel="stylesheet" href="/assets/css/yummyday-font-consistency-v2.css?v=2">
+<style id="yd-recipe-admin-clean-v1">
+/* Bảng điều khiển gọn sau khi bỏ khung Lưu ý về dữ liệu */
+#page-dashboard .yd-quick-actions-only{display:block!important}
+#page-dashboard .yd-quick-actions-only > .card{width:100%;max-width:none}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/yummyday-admin-font-v6.css?v=6">
+<!-- YUMMYDAY_RESPONSIVE_V12 -->
+<link rel="stylesheet" href="/assets/css/yummyday-responsive-v12.css?v=12">
+  <link rel="stylesheet" href="/assets/css/yummyday-admin-v17.css?v=17">
+<link rel="stylesheet" href="/assets/css/yummyday-be-vietnam-pro-v17.css?v=17">
+<link rel="stylesheet" href="/assets/css/yummyday-admin-emphasis-v25.css?v=25">
+  <!-- YUMMYDAY_ADMIN_GON_BA_MUC_V59_START -->
+  <style id="yd-admin-retired-views-v59">
+    /* Chi an 3 man hinh admin. Giu node de cac script cu khong bi loi.
+       Khong xoa noi dung Gioi thieu, banner, ban nhap hay API MySQL. */
+    #page-imports, #yd-v17-banners, #yd-v17-about { display: none !important; }
+  </style>
+  <!-- YUMMYDAY_ADMIN_GON_BA_MUC_V59_END -->
+<link rel="stylesheet" href="/assets/css/yummyday-admin-dashboard-v63.css?v=63">
+<link rel="stylesheet" href="/assets/css/yummyday-home-today-v67.css?v=67">
+</head>
+<body class="yummyday-forest page-admin">
+<div class="app" id="application" hidden>
+  <aside class="sidebar" aria-label="Điều hướng quản trị">
+    <div class="logo">Yummy<span>Day</span><small>QUẢN TRỊ HỆ THỐNG</small></div>
+    <a class="yd-nav-home" href="/index.html" aria-label="Về trang chủ YummyDay"><svg class="yd-v45-home-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.6 1.8 11h3v10.4h5.1v-6.2h4.2v6.2h5.1V11h3L12 2.6Z"/></svg> <span>Về trang chủ</span></a>
+    <div class="yd-v17-nav-title">QUẢN LÝ NỘI DUNG</div>
+    <button class="navbtn active" data-page="dashboard">▦ <span>Tổng quan</span></button>
+    <button class="navbtn" data-page="recipes">♨ <span>Danh sách món ăn</span></button>
+    <button type="button" class="navbtn" id="ydTodayNav">🍽 <span>Món ngon hôm nay</span></button>
+    <button class="navbtn" data-page="ingredients">❀ <span>Nguyên liệu</span></button>
+    <button type="button" id="ydcaInboxNav" class="navbtn yd-contact-nav" data-yd-contact-inbox>✉ <span>Liên hệ</span></button>
+    <button class="navbtn" data-page="reviews">☆ <span>Đánh giá</span></button>
+    <button class="navbtn" data-page="users">♙ <span>Người dùng</span></button>
+    <button class="navbtn" data-page="kitchen-tools">♧ <span>Dụng cụ bếp</span></button>
+    <div class="yd-v17-side-foot">© 2026 YummyDay<br>Know · Love · Share</div>
+  </aside>
+  <main>
+    <header class="top"><strong><span id="heading">Tổng quan</span></strong><div class="yd-top-right"><div class="yd-admin-identity"><small>Quản trị viên</small><b id="adminName">Admin</b></div><button class="yd-logout-btn" id="logout" type="button" title="Đăng xuất khỏi YummyDay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/></svg><span>Đăng xuất</span></button></div></header>
+    <div class="content">
+      <section class="view" id="page-dashboard">
+        <div class="head"><div><h1>Bảng điều khiển</h1><p>Thông tin tổng quan hoạt động của YummyDay.</p></div><button class="btn" id="refreshStats">↻ Làm mới</button></div>
+        <div class="stats"><div class="stat"><small>🍽 Món ăn</small><strong id="sRecipes">—</strong></div><div class="stat"><small>🥕 Nguyên liệu</small><strong id="sIngredients">—</strong></div><div class="stat"><small>👥 Người dùng</small><strong id="sUsers">—</strong></div><div class="stat"><small>⭐ Đánh giá</small><strong id="sReviews">—</strong></div></div>
+        <div class="two yd-quick-actions-only"><article class="card"><h2>Bắt đầu nhanh</h2><p><button class="btn primary" data-open="recipes">+ Thêm món ăn</button> <button class="btn" data-open="ingredients">+ Thêm nguyên liệu</button></p><p class="muted">Món ăn cần có ít nhất một nguyên liệu liên kết để xuất hiện trong phần gợi ý.</p></article>
+        </div>
+      </section>
+      <section class="view" id="ydTodayPage" hidden>
+        <div class="head"><div><h1>🍽 Chọn 4 món ngon hôm nay</h1><p>Bạn tự quyết định những món nào xuất hiện trên trang chủ và vị trí hiển thị từ trái sang phải.</p></div><button class="btn" id="ydTodayRefresh" type="button">↻ Tải lại</button></div>
+        <div class="card yd-today-panel">
+          <p class="muted">Chọn 4 món khác nhau trong danh sách công thức. Khi bấm <b>Lưu 4 món</b>, trang chủ sẽ cập nhật ngay khi người xem tải lại.</p>
+          <div id="ydTodayChoices" class="yd-today-choices"><p>Đang tải các món ăn...</p></div>
+          <p id="ydTodayMessage" role="status" aria-live="polite"></p>
+          <button type="button" id="ydTodaySave" class="btn primary">✓ Lưu 4 món lên trang chủ</button>
+          <button type="button" id="ydTodayOpenHome" class="btn">Xem trang chủ</button>
+        </div>
+      </section>
+      <section class="view" id="page-list" hidden>
+        <div class="head"><div><h1 id="listTitle">Quản lý</h1><p id="listDescription"></p></div><button class="btn primary" id="addNew">+ Thêm mới</button></div>
+        <div class="card"><div class="tools"><input class="input" type="search" id="search" placeholder="Tìm kiếm..." aria-label="Tìm dữ liệu"><span class="muted" id="counter"></span></div><p id="feedback" class="status" role="status"></p>
+          <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
+          <div class="pager"><button class="btn sm" id="prev">← Trước</button><span id="pageLabel">Trang 1</span><button class="btn sm" id="next">Sau →</button></div>
+        </div>
+      </section>
+      <section class="view" id="page-kitchen-tools" hidden>
+        <div class="head"><div><h1>🍳 Quản lý dụng cụ bếp</h1><p>Thêm, sửa, thay ảnh và liên kết dụng cụ với công thức.</p></div>
+          <button id="addKitchenTool" class="btn primary">+ Thêm dụng cụ</button></div>
+        <div class="card">
+          <div class="tools">
+            <input id="toolSearchAdmin" class="input" type="search" placeholder="Tìm dụng cụ theo tên...">
+            <span id="toolAdminCount" class="muted"></span>
+          </div>
+          <p id="toolAdminMessage" class="status" role="status"></p>
+          <p class="help">Danh sách kéo cuộn liên tục. Bạn có thể gắn dụng cụ cho từng món trong <b>Món ăn & công thức → Sửa</b>.</p>
+          <div class="table-wrap"><table><thead><tr><th>Tên / Ảnh</th><th>Nhóm</th><th>Món đã liên kết</th><th>Thao tác</th></tr></thead><tbody id="toolAdminRows"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>🔗 Gợi ý liên kết dụng cụ cho công thức cũ</h2>
+          <p class="muted">Dựa trên các từ như “canh”, “xào”, “chiên”, “hấp”, “nướng” trong <b>tên món</b>. Bạn vẫn nên kiểm tra và chỉnh sửa từng món sau đó.</p>
+          <button class="btn" id="autoMapTools">✨ Gợi ý liên kết tự động</button>
+        </div>
+      </section>
+      <section class="view" id="page-imports" hidden>
+        <div class="head">
+          <div>
+            <h1>Danh sách món chờ duyệt</h1>
+            <p>Kiểm tra và biên soạn công thức trước khi xuất bản lên YummyDay.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Danh sách các món đang chờ duyệt</h2>
+          <div class="tools">
+            <input class="input" id="draftSearch" placeholder="Tìm tên món hoặc mã nguồn..." type="search">
+            <select class="input" id="draftStatus" style="max-width:220px">
+              <option value="cho_duyet">Chờ duyệt</option>
+              <option value="da_duyet">Đã xuất bản</option>
+              <option value="bo_qua">Đã bỏ qua</option>
+              <option value="all">Tất cả</option>
+            </select>
+            <button class="btn sm" id="draftReload" type="button">↻ Làm mới</button>
+          </div>
+          <p id="draftMessage" class="status" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mã nguồn</th><th>Tên món ăn</th><th>Nhóm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+              <tbody id="draftRows"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button class="btn sm" type="button" id="draftPrev">← Trước</button>
+            <span id="draftPageLabel">Trang 1</span>
+            <button class="btn sm" type="button" id="draftNext">Sau →</button>
+          </div>
+        </div>
+      </section>
+      <!-- YUMMYDAY_ADMIN_CMS_V17 -->
+      <section id="yd-v17-banners" class="yd-v17-cms-view" hidden>
+        <div class="head"><div><span class="yd-v17-breadcrumb">Quản trị / Nội dung</span><h1>Quản lý banner</h1><p>Quản lý và thay ảnh đầu trang, ảnh nổi bật ở Trang chủ, Món chay, Dụng cụ bếp, Giới thiệu và Liên hệ.</p></div><button class="btn primary" id="yd-v17-banner-add" type="button">+ Thêm banner</button></div>
+        <div class="card"><div class="tools"><label class="yd-v17-filter">Vị trí <select id="yd-v17-banner-filter" class="input"><option value="all">Tất cả vị trí</option><option value="home-hero">Ảnh đầu trang chủ</option><option value="home-secondary">Giữa trang chủ</option><option value="recipes">Món chay (ảnh đầu trang)</option><option value="tools">Dụng cụ bếp</option><option value="contact">Liên hệ</option><option value="about">Giới thiệu</option></select></label><span class="muted" id="yd-v17-banner-count"></span></div>
+          <p class="muted" id="yd-v35-image-note"></p><p class="status" id="yd-v17-banner-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Ảnh</th><th>Tên banner</th><th>Vị trí</th><th>Thứ tự</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="yd-v17-banner-rows"><tr><td colspan="6">Đang tải dữ liệu…</td></tr></tbody></table></div>
+        </div>
+      </section>
+      <section id="yd-v17-about" class="yd-v17-cms-view" hidden>
+        <div class="head"><div><span class="yd-v17-breadcrumb">Quản trị / Nội dung</span><h1>Nội dung giới thiệu</h1><p>Biên tập trang “Giới thiệu YummyDay” để người dùng xem ngoài website.</p></div><a class="btn" target="_blank" rel="noopener" href="/gioi-thieu.html">Xem trang giới thiệu ↗</a></div>
+        <form class="card yd-v17-form" id="yd-v17-about-form"><div class="field"><label for="yd-v17-about-title">Tiêu đề trang *</label><input id="yd-v17-about-title" class="input" maxlength="250" required></div><div class="field"><label for="yd-v17-about-subtitle">Dòng giới thiệu ngắn</label><input id="yd-v17-about-subtitle" class="input" maxlength="250"></div><div class="field"><label for="yd-v17-about-body">Nội dung giới thiệu *</label><textarea id="yd-v17-about-body" class="input" rows="12" maxlength="8000" required></textarea><span class="help">Ngắt dòng để tách các đoạn. Nội dung hiển thị dưới dạng văn bản an toàn, không chèn HTML.</span></div><button class="btn primary" type="submit">Lưu nội dung giới thiệu</button><span class="status" id="yd-v17-about-status" role="status"></span></form>
+
+        <!-- YUMMYDAY ADMIN V35: page-specific public text settings -->
+        <form class="card yd-v17-form" id="yd-v35-page-form" style="margin-top:18px">
+          <h2>Nội dung hiển thị trên từng trang</h2>
+          <p class="muted">Chọn trang rồi sửa tiêu đề hoặc đoạn mô tả. Sau khi lưu, nội dung sẽ xuất hiện ở trang người dùng khi tải lại.</p>
+          <div class="field"><label for="yd-v35-page-select">Chọn trang</label><select class="input" id="yd-v35-page-select"></select></div>
+          <div id="yd-v35-page-fields"></div>
+          <button class="btn primary" type="submit">Lưu nội dung trang đang chọn</button><span id="yd-v35-page-status" class="status" role="status"></span>
+        </form>
+      </section>
+      <section id="yd-v17-settings" class="yd-v17-cms-view" hidden>
+        <div class="head"><div><span class="yd-v17-breadcrumb">Quản trị / Hệ thống</span><h1>Cấu hình hệ thống</h1><p>Điều chỉnh các thông tin hiển thị trên website YummyDay.</p></div></div>
+        <form class="card yd-v17-form" id="yd-v17-settings-form"><div class="field"><label for="yd-v17-tagline">Khẩu hiệu website</label><input class="input" id="yd-v17-tagline" maxlength="250"></div><div class="field"><label for="yd-v17-email">Email liên hệ công khai</label><input class="input" id="yd-v17-email" type="email" maxlength="250" placeholder="diachi@example.com"></div><div class="field"><label for="yd-v17-footer">Dòng chữ cuối trang</label><input class="input" id="yd-v17-footer" maxlength="250"></div><p class="note">Trang này chỉ thay đổi nội dung hiển thị. Không thay đổi MySQL, khóa bảo mật hoặc tài khoản quản trị.</p><button type="submit" class="btn primary">Lưu cấu hình</button><span class="status" id="yd-v17-settings-status" role="status"></span></form>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="checking" class="card" style="margin:12vh auto;max-width:480px;text-align:center"><h2>YummyDay Admin</h2>Đang kiểm tra tài khoản quản trị...</div>
+<dialog id="kitchenToolEditor">
+  <div class="modal-head"><h2 id="kitchenToolEditorTitle">Dụng cụ bếp</h2><button class="btn sm" id="closeKitchenTool" type="button">✕</button></div>
+  <form id="kitchenToolForm"><div class="modal-body">
+    <div class="formgrid">
+      <div class="field wide"><label for="toolName">Tên dụng cụ *</label><input class="input" id="toolName" maxlength="120" required></div>
+      <div class="field"><label for="toolCategory">Nhóm dụng cụ *</label><select class="input" id="toolCategory">
+        <option>Dụng cụ nấu</option><option>Thiết bị điện</option><option>Dụng cụ sơ chế</option><option>Dụng cụ làm bánh</option>
+      </select></div>
+      <div class="field"><label for="toolImageUrl">URL ảnh (không bắt buộc)</label><input class="input" id="toolImageUrl" maxlength="255" placeholder="https://..."></div>
+      <div class="field wide"><label for="toolImageUpload">Hoặc tải ảnh JPG/PNG lên (tối đa 4MB)</label><input class="input" id="toolImageUpload" type="file" accept="image/png,image/jpeg"></div>
+      <div class="field wide"><label for="toolDesc">Giới thiệu / công dụng</label><textarea class="input" id="toolDesc" rows="3" maxlength="5000"></textarea></div>
+      <div class="field wide"><label for="toolUse">Hướng dẫn sử dụng</label><textarea class="input" id="toolUse" rows="3" maxlength="10000"></textarea></div>
+      <div class="field wide"><label for="toolClean">Vệ sinh và bảo quản</label><textarea class="input" id="toolClean" rows="3" maxlength="10000"></textarea></div>
+      <div class="field wide"><label for="toolSafety">Lưu ý an toàn</label><textarea class="input" id="toolSafety" rows="3" maxlength="10000"></textarea></div>
+    </div><p class="help">Nếu không chọn ảnh mới, ảnh cũ sẽ được giữ nguyên. Bạn có thể thay ảnh sau.</p>
+  </div><div class="modal-foot"><button class="btn" id="cancelKitchenTool" type="button">Hủy</button><button class="btn primary" id="saveKitchenTool" type="submit">💾 Lưu dụng cụ</button></div></form>
+</dialog>
+<dialog id="yd-v17-banner-editor" class="yd-v17-banner-dialog"><div class="modal-head"><h2 id="yd-v17-banner-dialog-title">Thêm banner</h2><button class="btn sm" id="yd-v17-banner-close" type="button">✕</button></div>
+  <form id="yd-v17-banner-form"><div class="modal-body"><div class="formgrid"><div class="field wide"><label>Tên banner *</label><input class="input" id="yd-v17-banner-title" maxlength="140" required></div><div class="field"><label>Vị trí *</label><select class="input" id="yd-v17-banner-placement"><option value="home-hero">Ảnh đầu trang chủ</option><option value="home-secondary">Giữa trang chủ</option><option value="recipes">Món chay (ảnh đầu trang)</option><option value="tools">Dụng cụ bếp</option><option value="contact">Liên hệ</option><option value="about">Giới thiệu</option></select></div><div class="field"><label>Thứ tự</label><input class="input" type="number" min="0" max="9999" id="yd-v17-banner-order" value="1"></div><div class="field wide"><label>Chọn ảnh từ máy (JPG/PNG, tối đa 4 MB)</label><input class="input" id="yd-v17-banner-upload" type="file" accept="image/jpeg,image/png"></div><div class="field wide"><label>Hoặc đường dẫn ảnh hiện tại / ảnh HTTPS</label><input class="input" id="yd-v17-banner-url" placeholder="/images/... hoặc https://..."></div><div class="field wide"><label>Ảnh đang chọn</label><img id="yd-v17-banner-preview" alt="Xem trước banner" class="yd-v17-preview" hidden></div></div></div>
+  <div class="modal-foot"><button class="btn" id="yd-v17-banner-cancel" type="button">Hủy</button><button class="btn primary" type="submit">Lưu banner</button></div></form></dialog>
+<dialog id="editor">
+  <div class="modal-head"><h2 id="editorTitle">Thêm mới</h2><button class="btn sm" id="closeEditor" type="button">✕</button></div>
+  <form id="editorForm"><div class="modal-body" id="editorFields"></div><div class="modal-foot"><button type="button" class="btn" id="cancelEditor">Hủy</button><button type="submit" class="btn primary" id="saveEditor">💾 Lưu thay đổi</button></div></form>
+</dialog>
+<dialog id="activity">
+  <div class="modal-head"><h2 id="activityTitle">Hồ sơ người dùng</h2><button class="btn sm" id="closeActivity" type="button">✕</button></div><div class="modal-body" id="activityBody"></div><div class="modal-foot"><button class="btn" id="doneActivity">Đóng</button></div>
+</dialog>
+<dialog id="draftEditor">
+  <div class="modal-head">
+    <h2 id="draftEditorTitle">Duyệt món ăn</h2>
+    <button id="draftClose" type="button" class="btn sm">✕</button>
+  </div>
+  <form id="draftPublishForm">
+    <div class="modal-body">
+      <p class="note">Nháp có thể đã lưu công thức và ảnh minh họa, nhưng <b>chưa được kiểm chứng đầy đủ</b>. Hãy rà soát nội dung và quyền sử dụng ảnh trước khi xuất bản.</p>
+      <div id="draftReviewInfo" hidden>
+        <p id="draftDataStatus" style="margin:0 0 6px"></p>
+        <a id="draftSourceLink" href="#" target="_blank" rel="noopener noreferrer" hidden>🔗 Mở nguồn tham khảo của món</a>
+      </div>
+      <h3 id="draftRecipeTitle"></h3>
+      <p><b>Nguyên liệu & định lượng (có thể sửa trước khi duyệt):</b></p>
+      <div id="draftIngredientList"></div>
+      <button class="btn sm" id="draftAddIngredient" type="button">+ Thêm nguyên liệu</button>
+      <div class="formgrid">
+        <div class="field wide">
+          <label for="draftIntro">Giới thiệu món ăn</label>
+          <textarea id="draftIntro" maxlength="3000" class="input" rows="3" placeholder="Giới thiệu do bạn tự biên soạn..."></textarea>
+        </div>
+        <div class="field"><label for="draftPrep">Chuẩn bị (phút)</label><input id="draftPrep" type="number" class="input" value="15" min="0" max="1440" required></div>
+        <div class="field"><label for="draftCook">Nấu (phút)</label><input id="draftCook" type="number" class="input" value="20" min="0" max="1440" required></div>
+        <div class="field"><label for="draftServings">Khẩu phần</label><input id="draftServings" class="input" value="2 người" maxlength="60" required></div>
+        <div class="field"><label for="draftCookingMethod">Danh mục chế biến *</label><select id="draftCookingMethod" class="input" required><option value="" selected disabled>-- Chọn danh mục --</option><option value="kho">Kho</option><option value="chien">Chiên</option><option value="xao">Xào</option><option value="nuong">Nướng</option><option value="goi">Gỏi/nộm</option><option value="canh">Canh/súp</option><option value="hap">Hấp</option><option value="lau">Lẩu</option><option value="khac">Cách chế biến khác</option></select></div>
+        <div class="field"><label for="draftVegetarian">Loại món ăn *</label>
+          <select id="draftVegetarian" class="input" required>
+            <option value="0" selected>Món thường / Không phải món chay</option>
+            <option value="1">🌱 Món chay</option>
+          </select>
+          <p class="help">Chỉ chọn Món chay sau khi kiểm tra nguyên liệu và gia vị không có thành phần động vật.</p>
+        </div>
+        <div class="field"><label for="draftDifficulty">Độ khó</label><select id="draftDifficulty" class="input"><option>Dễ</option><option>Trung bình</option><option>Khó</option></select></div>
+        <div class="field wide" id="draftSavedPhotoArea" hidden>
+          <label>Ảnh minh họa đã chuẩn bị trong thư mục dự án</label>
+          <div><img id="draftImagePreview" alt="Ảnh minh họa lưu nháp" hidden></div>
+          <p class="help" id="draftImageInfo"></p>
+          <label><input id="draftUseSavedPhoto" type="checkbox"> Dùng ảnh minh họa này khi xuất bản (sau khi kiểm tra kỹ)</label>
+        </div>
+        <div class="field wide"><label for="draftPhoto">Hoặc chọn ảnh JPG/PNG của bạn (tối đa 4 MB)</label><input id="draftPhoto" type="file" accept="image/png,image/jpeg" class="input"></div>
+      </div>
+      <h3>Cách làm từng bước *</h3>
+      <div id="draftStepList"></div>
+      <button class="btn" id="draftAddStep" type="button">+ Thêm bước nấu</button>
+      <p class="help">Ít nhất 2 bước, mỗi bước mô tả tối thiểu 25 ký tự. Nhấn <b>Lưu bản nháp</b> để giữ nội dung và nguyên liệu đã sửa mà chưa đưa lên trang chủ. Ảnh JPG mới chọn chỉ được tải lên khi xuất bản.</p>
+      <label style="display:block;margin-top:16px;font-weight:600"><input id="draftReviewed" type="checkbox"> Tôi đã kiểm tra nội dung, định lượng, độ chín và quyền sử dụng ảnh; tôi đồng ý công khai món này.</label>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="draftCancel">Đóng</button>
+      <button type="button" class="btn" id="draftSaveButton">💾 Lưu bản nháp (chưa xuất bản)</button>
+      <button type="submit" id="draftPublishButton" class="btn primary">✓ Duyệt & xuất bản</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const token = localStorage.getItem('token');
+  const storedUser = (() => {try{return JSON.parse(localStorage.getItem('user') || '{}');}catch{return {};}})();
+  const COOKING_METHODS = Object.freeze({kho:'Kho',chien:'Chiên',xao:'Xào',nuong:'Nướng',goi:'Gỏi/nộm',canh:'Canh/súp',hap:'Hấp',lau:'Lẩu',khac:'Cách chế biến khác'});
+  const state = {page:'dashboard', rows:[], search:'', number:1, limit:10, pages:1, total:0, ingredients:[]};
+  const labels = {dashboard:'Tổng quan', recipes:'Món ăn & công thức', ingredients:'Nguyên liệu', users:'Người dùng', reviews:'Đánh giá', imports:'Món chờ duyệt', 'kitchen-tools':'Dụng cụ bếp'};
+  const notes = {recipes:'Thêm, sửa, xóa món và thay đổi các nguyên liệu, định lượng, hình ảnh.',ingredients:'Danh mục nguyên liệu dùng chung với trang chủ.',users:'Thông tin tài khoản, lịch sử xem món và đánh giá.',reviews:'Xem phản hồi, xóa đánh giá vi phạm.',imports:'Kiểm tra và duyệt các công thức đang chờ xử lý.','kitchen-tools':'Quản lý danh mục dụng cụ bếp.'};
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeImage = value => {
+    const s=String(value||'');
+    if (/^\/uploads\/[a-zA-Z0-9._-]+$/.test(s)) return s;
+    try {const url = new URL(s); return ['http:','https:'].includes(url.protocol) ? url.href : '';}catch{return '';}
+  };
+  const img = (value,emoji='🍽') => {
+    const src=safeImage(value);
+    return `<span class="photo">${src?`<img src="${esc(src)}" alt="Ảnh nguyên liệu hoặc món ăn" loading="lazy" onerror="this.remove()">`:esc(emoji)}</span>`;
+  };
+  const date = value => value ? new Date(value).toLocaleString('vi-VN'):'Chưa có';
+  const showError = (msg,bad=true) => { const el=$('feedback');el.textContent=msg;el.classList.toggle('error',bad); };
+  async function api(url,options={}) {
+    let response;
+    try {
+      response=await fetch(url,{...options,headers:{...options.headers,Authorization:`Bearer ${token}`}});
+    } catch { throw new Error('Không kết nối được Backend. Kiểm tra Terminal.'); }
+    const data=await response.json().catch(()=>({}));
+    if(response.status===401){throw new Error('Phiên đăng nhập hết hạn. Đăng nhập lại tại /auth.html.');}
+    if(response.status===404){throw new Error('Backend chưa có API '+url+' (404). Cần bổ sung trong server.js.');}
+    if(!response.ok) throw new Error(data.message||`Lỗi HTTP ${response.status}`);
+    return data;
+  }
+  function headCols(items){$('tableHead').innerHTML=`<tr>${items.map(t=>`<th>${esc(t)}</th>`).join('')}</tr>`;}
+  function action(type,id,label,extra=''){return `<button class="btn sm ${extra}" type="button" data-action="${type}" data-id="${Number(id)}">${label}</button>`;}
+  async function loadStats(){
+    try {
+      let stats;try{stats=await api('/api/admin/stats/full');}catch(e){if(!e.message.includes('(404)'))throw e;stats=await api('/api/admin/stats');}
+      const ing=await api('/api/ingredients');
+      $('sRecipes').textContent=stats.recipes??'—';$('sUsers').textContent=stats.users??'—';
+      $('sIngredients').textContent=stats.ingredients??ing.data?.length??'—';$('sReviews').textContent=stats.reviews??'—';
+    } catch (err){alert(err.message);}
+  }
+  function rowsHtml(items){
+    if(!items.length) return '<tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>';
+    return items.map(r=>{
+      if(state.page==='recipes')return `<tr><td><div class="namephoto">${img(r.image_url)}<b>${esc(r.title)}</b></div></td><td>${esc((r.description||'').slice(0,80))}</td><td>${Number(r.ingredient_count)||0} nguyên liệu</td><td>${esc(COOKING_METHODS[r.cooking_method] || 'Chưa phân loại')}${Number(r.is_vegetarian)===1?' · 🌱 Món chay':''}</td><td><div class="actions">${action('edit',r.id,'Sửa')}${action('delete',r.id,'Xóa','danger')}</div></td></tr>`;
+      if(state.page==='ingredients')return `<tr><td><div class="namephoto">${img(r.image_url,'🥕')}<b>${esc(r.name)}</b></div></td><td>${Number(r.recipe_count)||0} món</td><td><div class="actions">${action('edit',r.id,'Sửa / Đổi ảnh')}${action('delete',r.id,'Xóa','danger')}</div></td></tr>`;
+      if(state.page==='users')return `<tr><td><b>${esc(r.full_name||r.username)}</b><br><small class="muted">${esc(r.username)}</small></td><td>${esc(r.email)}<br><small>${esc(r.phone||'')}</small></td><td><span class="pill ${r.role==='admin'?'admin':''}">${r.role==='admin'?'Admin':'User'}</span> ${Number(r.is_active)===0?'<span class="pill off">Tạm khóa</span>':''}</td><td>${Number(r.total_views??r.view_count??0)} xem / ${Number(r.total_reviews??r.review_count??0)} đánh giá</td><td><div class="actions">${action('activity',r.id,'Hồ sơ & lịch sử')}${action('edit',r.id,'Sửa')}${Number(r.id)===Number(storedUser.id)?'':action('delete',r.id,'Xóa','danger')}</div></td></tr>`;
+      return `<tr><td>${esc(r.username)}</td><td>${esc(r.recipe_title)}</td><td>⭐ ${Number(r.rating)||0}/5</td><td>${esc(r.comment||'—')}</td><td>${date(r.created_at)}</td><td>${action('delete',r.id,'Xóa','danger')}</td></tr>`;
+    }).join('');
+  }
+  // Danh sách nguyên liệu và món ăn: hiển thị TOÀN BỘ trên một trang để cuộn xem.
+  // API món ăn giới hạn tối đa 50 món / lượt, nên tải ngầm các trang và nối dữ liệu.
+  let listLoadVersion = 0;
+  async function loadList(){
+    if(state.page==='dashboard')return loadStats();
+    const myVersion = ++listLoadVersion;
+    const currentPage = state.page;
+    const showAll = currentPage==='ingredients' || currentPage==='recipes';
+    // Chỉ ẩn thanh phân trang ở 2 mục người dùng yêu cầu.
+    $('prev').parentElement.hidden = showAll;
+    $('tableBody').innerHTML='<tr><td colspan="8" class="empty">Đang tải dữ liệu...</td></tr>';
+    $('counter').textContent = 'Đang tải danh sách...';
+    showError('');
+    try {
+      if(currentPage==='ingredients') {
+        let payload;
+        try { payload=await api('/api/admin/ingredients'); }
+        catch(err) {if (!err.message.includes('(404)')) throw err; payload=await api('/api/ingredients');}
+        if(myVersion!==listLoadVersion) return;
+        state.ingredients=payload.data||[];
+        const keyword=state.search.toLocaleLowerCase('vi');
+        const list=state.ingredients.filter(r=>String(r.name||'').toLocaleLowerCase('vi').includes(keyword));
+        state.rows=list; // Không cắt 10 món bằng slice() nữa.
+        state.total=list.length;
+        state.number=1;
+        state.pages=1;
+      } else if(currentPage==='recipes') {
+        const keyword=state.search;
+        const recipeUrl=page=>`/api/admin/recipes?${new URLSearchParams({page,limit:50,search:keyword})}`;
+        const first=await api(recipeUrl(1));
+        if(myVersion!==listLoadVersion) return;
+        const allRows=[...(first.data||[])];
+        const total=Number(first.total??allRows.length);
+        const pages=Math.max(1,Number(first.pages??Math.ceil(total/50)));
+        // Mỗi đợt tối đa 4 yêu cầu, giảm tải cho MySQL và Node.js.
+        for(let p=2;p<=pages;p+=4) {
+          const pageNumbers=Array.from({length:Math.min(4,pages-p+1)},(_,i)=>p+i);
+          const results=await Promise.all(pageNumbers.map(page=>api(recipeUrl(page))));
+          if(myVersion!==listLoadVersion) return;
+          results.forEach(result=>allRows.push(...(result.data||[])));
+          $('counter').textContent=`Đang tải ${allRows.length} / ${total} món ăn...`;
+        }
+        state.rows=allRows;
+        state.total=allRows.length;
+        state.number=1;
+        state.pages=1;
+      } else if(currentPage==='users') {
+        const payload=await api('/api/admin/users');
+        if(myVersion!==listLoadVersion) return;
+        let list=payload.data||[];
+        if(state.search)list=list.filter(r=>[r.username,r.full_name,r.email].some(v=>String(v||'').toLowerCase().includes(state.search)));
+        state.total=list.length;state.pages=Math.max(1,Math.ceil(list.length/state.limit));
+        if(state.number>state.pages)state.number=state.pages;
+        state.rows=list.slice((state.number-1)*state.limit,state.number*state.limit);
+      } else {
+        const query=new URLSearchParams({page:state.number,limit:state.limit,search:state.search});
+        const payload=await api(`/api/admin/${currentPage}?${query}`);
+        if(myVersion!==listLoadVersion) return;
+        state.rows=payload.data||[];
+        state.total=Number(payload.total??state.rows.length);
+        state.pages=Math.max(1,Number(payload.pages??Math.ceil(state.total/state.limit)));
+      }
+      if(myVersion!==listLoadVersion) return;
+      const cols={recipes:['Tên món ăn','Mô tả','Nguyên liệu','Cách chế biến','Thao tác'],ingredients:['Hình ảnh & tên','Sử dụng trong','Thao tác'],users:['Họ tên & tài khoản','Email & SĐT','Vai trò','Hoạt động','Thao tác'],reviews:['Người dùng','Món ăn','Số sao','Bình luận','Ngày','Thao tác']};
+      headCols(cols[currentPage]);
+      $('tableBody').innerHTML=rowsHtml(state.rows);
+      $('counter').textContent=showAll ? `Hiển thị tất cả ${state.total} ${currentPage==='recipes'?'món ăn':'nguyên liệu'} · Kéo xuống để xem` : `${state.total} bản ghi`;
+      $('pageLabel').textContent=`Trang ${state.number} / ${state.pages}`;
+      $('prev').disabled=state.number<=1;
+      $('next').disabled=state.number>=state.pages;
+    } catch(err){
+      if(myVersion!==listLoadVersion) return;
+      $('tableBody').innerHTML='<tr><td colspan="8" class="empty">Không tải được dữ liệu.</td></tr>';
+      $('counter').textContent='';
+      showError(err.message);
+    }
+  }
+  async function showPage(p){
+    ++listLoadVersion; // Ngừng cập nhật của yêu cầu cũ khi chuyển sang mục khác.
+    state.page=p;state.number=1;state.search='';$('search').value='';
+    document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+    $('heading').textContent=labels[p];$('page-dashboard').hidden=p!=='dashboard';$('page-list').hidden=p==='dashboard'||p==='imports'||p==='kitchen-tools';$('page-imports').hidden=p!=='imports';$('page-kitchen-tools').hidden=p!=='kitchen-tools';
+    $('listTitle').textContent='Quản lý '+labels[p].toLowerCase();$('listDescription').textContent=notes[p]||'';
+    $('addNew').hidden=p==='reviews';$('search').placeholder='Tìm '+labels[p].toLowerCase()+'...';
+    if(p==='dashboard')await loadStats(); else if(p==='imports'){await loadDrafts();} else if(p==='kitchen-tools')await loadKitchenTools(); else await loadList();
+  }
+  function fileFields(row={}){
+    const url=safeImage(row.image_url);
+    return `<div class="field wide"><label>Ảnh mới từ máy tính (JPG/PNG, tối đa 4MB)</label><input class="input" type="file" id="photo" accept="image/png,image/jpeg"></div>${url?`<div class="field wide"><label>Ảnh hiện tại</label><div>${img(url)}</div></div>`:''}`;
+  }
+  // Hướng dẫn chi tiết được biên soạn theo Cách 1, Cách 2... và từng bước.
+  function recipeStepForm(step = {}) {
+    return `<div class="guide-step">
+      <div class="guide-button-row"><b>👩‍🍳 Bước chế biến</b><button type="button" class="btn sm danger step-remove">Xóa bước</button></div>
+      <div class="field"><label>Tên bước (vd: Sơ chế nguyên liệu)</label>
+        <input class="input step-title" maxlength="200" value="${esc(step.title || '')}" placeholder="Sơ chế nguyên liệu"></div>
+      <div class="field"><label>Mô tả cách thực hiện chi tiết *</label>
+        <textarea class="input step-description" rows="4" maxlength="10000" placeholder="Rửa sạch, thái nhỏ, cách chế biến, thời gian...">${esc(step.description || '')}</textarea></div>
+      <div class="field"><label>URL ảnh bước này (không bắt buộc)</label>
+        <input class="input step-image-url" maxlength="255" value="${esc(step.image_url || '')}" placeholder="https://... hoặc /uploads/..."></div>
+      <div class="field"><label>Hoặc chọn ảnh mới trên máy tính (JPG/PNG, 4MB)</label>
+        <input class="input step-upload" type="file" accept="image/jpeg,image/png"></div>
+      <div class="field"><label>Chú thích ảnh</label>
+        <input class="input step-caption" maxlength="300" value="${esc(step.caption || '')}" placeholder="Ví dụ: Thái cà rốt thành hạt lựu"></div>
+      ${step.image_url ? `<div>Ảnh hiện tại: ${img(step.image_url,'📷')}</div>` : ''}
+    </div>`;
+  }
+  function recipeMethodForm(method = {}) {
+    const steps = Array.isArray(method.steps) && method.steps.length ? method.steps : [{}];
+    return `<article class="guide-method">
+      <div class="guide-button-row"><h4>📖 Cách nấu</h4><button type="button" class="btn sm danger method-remove">Xóa cách nấu</button></div>
+      <div class="field"><label>Tên cách nấu *</label>
+        <input class="input method-title" maxlength="160" value="${esc(method.title || '')}" placeholder="Cách 1. Súp gà với nấm và ngô non"></div>
+      <div class="field"><label>Giới thiệu riêng cho cách này</label>
+        <textarea class="input method-introduction" rows="2" maxlength="3000">${esc(method.introduction || '')}</textarea></div>
+      <div class="field"><label>Nguyên liệu và định lượng của cách này (mỗi dòng một loại)</label>
+        <textarea class="input method-ingredients" rows="5" maxlength="5000" placeholder="100g thịt gà\n50g ngô non\n1 củ cà rốt">${esc(method.ingredients_text || '')}</textarea></div>
+      <div class="guide-steps">${steps.map(recipeStepForm).join('')}</div>
+      <button type="button" class="btn sm primary step-add">+ Thêm bước nấu</button>
+    </article>`;
+  }
+  function recipeGuideFields(guide = {}) {
+    const methods = Array.isArray(guide.methods) && guide.methods.length ? guide.methods : [{}];
+    const diff = guide.difficulty || 'Dễ';
+    return `<div class="guide-pane" id="guideEditor">
+      <h3>📚 Bài hướng dẫn nấu ăn đầy đủ</h3>
+      <p class="guide-help">Phần này hiển thị thành bài viết có mục lục, nguyên liệu từng cách và ảnh minh họa từng bước. Hướng dẫn ngắn phía trên vẫn được giữ để tương thích với dữ liệu cũ.</p>
+      <div class="guide-row">
+        <div class="field"><label>Thời gian chuẩn bị (phút)</label><input id="guidePrep" class="input" type="number" min="0" max="1440" value="${Number(guide.prep_minutes)||0}"></div>
+        <div class="field"><label>Thời gian nấu (phút)</label><input id="guideCook" class="input" type="number" min="0" max="1440" value="${Number(guide.cook_minutes)||0}"></div>
+        <div class="field"><label>Khẩu phần</label><input id="guideServings" class="input" maxlength="60" value="${esc(guide.servings || '2 người')}"></div>
+        <div class="field"><label>Độ khó</label><select id="guideDifficulty" class="input">
+          ${['Dễ','Trung bình','Khó'].map(d=>`<option value="${d}" ${d===diff?'selected':''}>${d}</option>`).join('')}</select></div>
+      </div>
+      <div class="field"><label>Giới thiệu món ăn / lời mở đầu</label>
+        <textarea class="input" id="guideIntroduction" rows="4" maxlength="6000" placeholder="Điểm nổi bật của món ăn, lưu ý khi chuẩn bị...">${esc(guide.introduction || '')}</textarea></div>
+      <div id="guideMethods">${methods.map(recipeMethodForm).join('')}</div>
+      <button type="button" class="btn primary" id="guideAddMethod">+ Thêm một cách nấu khác</button>
+    </div>`;
+  }
+  // Cho phép thêm, bớt phương pháp và bước mà không cần chỉnh HTML thủ công.
+  $('editorFields').addEventListener('click', event => {
+    const b = event.target.closest('button');
+    if (!b || !$('guideEditor')) return;
+    if (b.id === 'guideAddMethod') $('guideMethods').insertAdjacentHTML('beforeend', recipeMethodForm());
+    if (b.classList.contains('method-remove')) {
+      if ($('guideMethods').children.length <= 1) return alert('Cần ít nhất một cách nấu.');
+      b.closest('.guide-method').remove();
+    }
+    if (b.classList.contains('step-add')) b.closest('.guide-method').querySelector('.guide-steps').insertAdjacentHTML('beforeend', recipeStepForm());
+    if (b.classList.contains('step-remove')) {
+      const list = b.closest('.guide-steps');
+      if (list.children.length <= 1) return alert('Mỗi cách nấu cần ít nhất một bước.');
+      b.closest('.guide-step').remove();
+    }
+  });
+  async function collectGuide() {
+    const methods = [];
+    for (const section of document.querySelectorAll('#guideMethods .guide-method')) {
+      const steps = [];
+      for (const step of section.querySelectorAll('.guide-step')) {
+        let image_url = step.querySelector('.step-image-url').value.trim();
+        const file = step.querySelector('.step-upload').files[0];
+        if (file) {
+          if (!['image/png','image/jpeg'].includes(file.type) || file.size > 4*1024*1024) {
+            throw new Error('Ảnh cho từng bước phải là JPG/PNG và không quá 4MB.');
+          }
+          const fd = new FormData(); fd.append('guideImage',file);
+          const uploaded = await api('/api/admin/guide-images', {method:'POST',body:fd});
+          image_url = uploaded.image_url;
+        }
+        const description = step.querySelector('.step-description').value.trim();
+        if (!description) throw new Error('Bạn cần viết nội dung chi tiết cho mỗi bước.');
+        steps.push({
+          title: step.querySelector('.step-title').value.trim(),
+          description,
+          image_url,
+          caption: step.querySelector('.step-caption').value.trim()
+        });
+      }
+      const title = section.querySelector('.method-title').value.trim();
+      if (!title) throw new Error('Hãy đặt tên cho mỗi cách nấu.');
+      methods.push({title, introduction: section.querySelector('.method-introduction').value.trim(),
+        ingredients_text: section.querySelector('.method-ingredients').value.trim(), steps});
+    }
+    return {
+      prep_minutes: Number($('guidePrep').value),
+      cook_minutes: Number($('guideCook').value),
+      servings: $('guideServings').value.trim(),
+      difficulty: $('guideDifficulty').value,
+      introduction: $('guideIntroduction').value.trim(),
+      methods
+    };
+  }
+
+  async function openEditor(record=null){
+    const creating=!record;
+    const t=state.page;
+    if(t==='reviews')return;
+    let data=record||{};
+    if(t==='recipes'&&!creating){
+      try {const detail=await api(`/api/admin/recipes/${record.id}`);data=detail.data||data;}catch(e){showError(e.message);return;}
+    }
+    $('editorTitle').textContent=`${creating?'Thêm':'Chỉnh sửa'} ${t==='recipes'?'món ăn':t==='ingredients'?'nguyên liệu':'người dùng'}`;
+    $('editorForm').dataset.type=t;$('editorForm').dataset.id=creating?'':String(data.id);
+    if(t==='recipes'){
+      if(!state.ingredients.length){const raw=await api('/api/ingredients');state.ingredients=raw.data||[];}
+      const catalog=await getKitchenToolCatalog();
+      const recipeToolIds=creating?[]:(await api(`/api/admin/recipes/${data.id}/kitchen-tools`)).data||[];
+      const selectedTools=new Set(recipeToolIds.map(Number));
+      // YUMMYDAY_INGREDIENT_RULES_V1 – nạp lại định lượng và các tùy chọn đã lưu.
+      const selected=new Map((data.ingredients||[]).map(i=>[Number(i.id),{quantity:i.quantity||'',is_optional:Number(i.is_optional)||0,alternative_group:i.alternative_group||''}]));
+      $('editorFields').innerHTML=`<div class="formgrid">
+        <div class="field wide"><label>Tên món ăn *</label><input id="recipeTitle" class="input" value="${esc(data.title||'')}" maxlength="150" required></div>
+        <div class="field"><label for="recipeCookingMethod">Danh mục chế biến *</label><select id="recipeCookingMethod" class="input" required>
+          <option value="" disabled ${data.cooking_method ? '' : 'selected'}>-- Chọn danh mục --</option>
+          ${Object.entries(COOKING_METHODS).map(([key,label])=>`<option value="${key}" ${data.cooking_method===key?'selected':''}>${label}</option>`).join('')}
+          </select><p class="help">Chọn một danh mục để món xuất hiện đúng menu Món ngon.</p></div>
+        <div class="field"><label for="recipeVegetarian">Phân loại món ăn *</label>
+          <select id="recipeVegetarian" class="input" required>
+            <option value="0" ${Number(data.is_vegetarian)===1?'':'selected'}>Món thường / Không phải món chay</option>
+            <option value="1" ${Number(data.is_vegetarian)===1?'selected':''}>🌱 Món chay</option>
+          </select>
+          <p class="help">Có thể vừa là Món chay, vừa là Kho/Chiên/Xào. Hãy kiểm tra nước dùng và gia vị trước khi chọn.</p>
+        </div>
+        <div class="field wide"><label>Mô tả món ăn</label><textarea id="recipeDesc" class="input" maxlength="4000">${esc(data.description||'')}</textarea></div>
+        <div class="field wide"><label>Hướng dẫn ngắn (dữ liệu cũ, có thể để trống)</label><textarea id="recipeInstructions" class="input" rows="3" placeholder="Nếu để trống, hệ thống sẽ tự tạo từ các bước chi tiết bên dưới.">${esc(data.instructions||'')}</textarea></div>
+        <div class="field wide"><label>Nguyên liệu cần cho món *</label><input id="ingredientSearch" class="input" placeholder="Tìm nguyên liệu..." type="search"></div>
+        <div class="field wide"><div id="ingredientChoices" class="ing-grid">${state.ingredients.map(i=>`<label class="ing-choice" data-name="${esc(i.name.toLowerCase())}">${img(i.image_url,'🥕')}<strong>${esc(i.name)}</strong><span class="checkrow"><input type="checkbox" class="pickIngredient" value="${Number(i.id)}" ${selected.has(Number(i.id))?'checked':''}> Chọn nguyên liệu</span><input class="input qty" placeholder="Định lượng: 200g" maxlength="50" value="${esc(selected.get(Number(i.id))?.quantity||'')}"><span class="ing-rule-caption">Vai trò trong công thức</span><select class="input ing-role"><option value="required" ${selected.get(Number(i.id))?.is_optional?'':'selected'}>Bắt buộc</option><option value="optional" ${selected.get(Number(i.id))?.is_optional?'selected':''}>Tùy chọn</option></select><span class="ing-rule-caption">Nhóm thay thế (OR)</span><input class="input ing-alt-group" maxlength="40" placeholder="VD: NAM" value="${esc(selected.get(Number(i.id))?.alternative_group||'')}" ${selected.get(Number(i.id))?.is_optional?'disabled':''}></label>`).join('')}</div><p class="help">Nhóm thay thế: ví dụ Nấm rơm và Nấm đùi gà cùng nhóm NAM, chỉ cần một trong hai. Gia vị không bắt buộc có thể đặt Tùy chọn. Mỗi công thức cần ít nhất một nguyên liệu bắt buộc.</p></div>
+        <div class="field wide"><label>🍳 Dụng cụ dùng để nấu món này</label>
+          <div class="tool-check-grid">${catalog.length?catalog.map(t=>`<label class="tool-check"><input class="pickKitchenTool" type="checkbox" value="${Number(t.id)}" ${selectedTools.has(Number(t.id))?'checked':''}> ${esc(t.name)}</label>`).join(''):'<span class="muted">Chưa có dụng cụ. Hãy vào mục Dụng cụ bếp để thêm.</span>'}</div>
+          <p class="help">Đánh dấu các dụng cụ thực sự cần. Món ăn chỉ xuất hiện trong gợi ý khi người dùng có đủ các dụng cụ đã đánh dấu.</p>
+        </div>
+        ${fileFields(data)}
+        ${recipeGuideFields(data.guide || {})}
+      </div>`;
+      $('ingredientSearch').addEventListener('input',e=>{
+        const text=e.target.value.toLowerCase().trim();
+        document.querySelectorAll('.ing-choice').forEach(el=>el.hidden=!el.dataset.name.includes(text));
+      });
+      $('ingredientChoices').addEventListener('change',e=>{
+        if(!e.target.matches('.ing-role'))return;
+        const group=e.target.closest('.ing-choice').querySelector('.ing-alt-group');
+        group.disabled=e.target.value==='optional';
+        if(group.disabled)group.value='';
+      });
+    } else if(t==='ingredients'){
+      $('editorFields').innerHTML=`<div class="formgrid"><div class="field wide"><label>Tên nguyên liệu *</label><input id="ingredientName" class="input" value="${esc(data.name||'')}" maxlength="100" required></div>${fileFields(data)}</div><p class="help">Khi thay ảnh nguyên liệu, trang chủ sẽ dùng ảnh mới trong database sau khi tải lại.</p>`;
+    } else if(t==='users'){
+      $('editorFields').innerHTML=`<div class="formgrid"><div class="field"><label>Tên đăng nhập</label><input id="userName" class="input" value="${esc(data.username||'')}" ${creating?'required':'readonly'} maxlength="100"></div><div class="field"><label>Email</label><input id="email" type="email" class="input" value="${esc(data.email||'')}" ${creating?'required':'readonly'}></div><div class="field"><label>Họ và tên</label><input id="fullName" class="input" value="${esc(data.full_name||'')}" maxlength="150"></div><div class="field"><label>Số điện thoại</label><input id="phone" class="input" value="${esc(data.phone||'')}" maxlength="20"></div><div class="field"><label>Vai trò</label><select class="input" id="role"><option value="user" ${data.role==='admin'?'':'selected'}>Người dùng</option><option value="admin" ${data.role==='admin'?'selected':''}>Admin</option></select></div><div class="field"><label>Trạng thái</label><select class="input" id="active"><option value="1" ${Number(data.is_active)===0?'':'selected'}>Hoạt động</option><option value="0" ${Number(data.is_active)===0?'selected':''}>Tạm khóa</option></select></div><div class="field wide"><label>${creating?'Mật khẩu *':'Mật khẩu mới (để trống = giữ nguyên)'}</label><input id="userPass" type="password" class="input" minlength="8" maxlength="72" autocomplete="new-password" ${creating?'required':''}></div></div><p class="help">Mật khẩu lưu dưới dạng mã hóa bcrypt. Không thể xem mật khẩu cũ.</p>`;
+    }
+    $('editor').showModal();
+  }
+  async function saveEditor(event){
+    event.preventDefault();const t=$('editorForm').dataset.type;const id=$('editorForm').dataset.id;
+    const button=$('saveEditor');button.disabled=true;
+    try{
+      if(t==='recipes'){
+        const ingredients=[...document.querySelectorAll('.pickIngredient:checked')].map(x=>{
+          const card=x.closest('.ing-choice');
+          const optional=card.querySelector('.ing-role').value==='optional';
+          return {id:Number(x.value),quantity:card.querySelector('.qty').value.trim(),is_optional:optional,
+            alternative_group:optional?null:(card.querySelector('.ing-alt-group').value.trim()||null)};
+        });
+        if(!ingredients.length)throw new Error('Bạn phải chọn ít nhất 1 nguyên liệu.');
+        if(!ingredients.some(i=>!i.is_optional))throw new Error('Mỗi món phải có ít nhất một nguyên liệu bắt buộc.');
+        if(ingredients.some(i=>i.alternative_group&&!/^[A-Za-z0-9_-]{1,40}$/.test(i.alternative_group)))
+          throw new Error('Nhóm thay thế chỉ dùng chữ A-Z, số, dấu - hoặc _, tối đa 40 ký tự.');
+        const fd=new FormData();fd.append('title',$('recipeTitle').value.trim());fd.append('cooking_method',$('recipeCookingMethod').value);fd.append('is_vegetarian',$('recipeVegetarian').value);fd.append('description',$('recipeDesc').value.trim());fd.append('instructions',$('recipeInstructions').value.trim());
+        // Hỗ trợ cả Backend ban đầu (ingredient_ids) lẫn Backend CRUD mở rộng (ingredients)
+        fd.append('ingredient_ids',JSON.stringify(ingredients.map(i=>i.id)));fd.append('ingredients',JSON.stringify(ingredients));
+        if($('photo').files[0])fd.append('recipeImage',$('photo').files[0]);
+        // Lưu món và dữ liệu cơ bản trước, sau đó lưu bài viết nhiều bước.
+        const guide = await collectGuide();
+        const fallbackInstructions = guide.methods.map(m => [m.title, ...m.steps.map((s,i)=>`Bước ${i+1}: ${s.title}\n${s.description.slice(0, 400)}`)].join('\n')).join('\n\n').slice(0, 19000);
+        if (!$('recipeInstructions').value.trim()) fd.set('instructions', fallbackInstructions);
+        const saved = await api(id?`/api/admin/recipes/${id}`:'/api/admin/recipes',{method:id?'PUT':'POST',body:fd});
+        const recipeId = id || saved.id || saved.recipeId;
+        if (!recipeId) throw new Error('Đã lưu thông tin món nhưng chưa nhận được ID để lưu các bước nấu.');
+        try {
+          await api(`/api/admin/recipes/${recipeId}/guide`, {
+            method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(guide)
+          });
+        } catch (detailError) {
+          throw new Error('Thông tin món đã lưu, nhưng phần hướng dẫn chi tiết chưa lưu: '+detailError.message);
+        }
+        try {
+          const toolIds=[...document.querySelectorAll('.pickKitchenTool:checked')].map(el=>Number(el.value));
+          await api(`/api/admin/recipes/${recipeId}/kitchen-tools`,{
+            method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_ids:toolIds})
+          });
+        } catch(toolError) {
+          throw new Error('Món và hướng dẫn đã lưu, nhưng liên kết dụng cụ chưa lưu: '+toolError.message);
+        }
+      } else if(t==='ingredients'){
+        const fd=new FormData();fd.append('name',$('ingredientName').value.trim());if($('photo').files[0])fd.append('ingredientImage',$('photo').files[0]);
+        await api(id?`/api/admin/ingredients/${id}`:'/api/admin/ingredients',{method:id?'PUT':'POST',body:fd});
+      } else if(t==='users'){
+        const data={username:$('userName').value.trim(),email:$('email').value.trim(),
+          full_name:$('fullName').value.trim(),phone:$('phone').value.trim(),
+          role:$('role').value,is_active:$('active').value==='1'};
+        if($('userPass').value) data.password=$('userPass').value;
+        await api(id?`/api/admin/users/${id}`:'/api/admin/users',{
+          method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+        });
+      }
+      $('editor').close();showError('Đã lưu thành công.',false);await loadList();if(t==='recipes'||t==='ingredients')await loadStats();
+    } catch(err){alert('Không lưu được: '+err.message);}finally{button.disabled=false;}
+  }
+  async function viewActivity(id){
+    $('activityTitle').textContent=`Hồ sơ tài khoản #${id}`;$('activityBody').textContent='Đang tải...';$('activity').showModal();
+    try{
+      const data=await api(`/api/admin/users/${id}/activity`);
+      const u=data.user||{};
+      $('activityTitle').textContent=u.full_name||u.username||`Tài khoản #${id}`;
+      const views=data.history||data.views||[], reviews=data.reviews||[];
+      $('activityBody').innerHTML=`<p><b>Username:</b> ${esc(u.username)} · <b>Email:</b> ${esc(u.email)} · <b>Số điện thoại:</b> ${esc(u.phone||'Chưa cập nhật')}<br><b>Ngày đăng ký:</b> ${date(u.created_at)} · <b>Đăng nhập gần đây:</b> ${date(u.last_login_at)}</p>
+        <h3>📖 Công thức đã mở</h3><div class="table-wrap"><table><thead><tr><th>Món ăn</th><th>Thời gian</th></tr></thead><tbody>${views.length?views.map(v=>`<tr><td>${esc(v.title)}</td><td>${date(v.viewed_at)}</td></tr>`).join(''):'<tr><td colspan="2">Chưa có lịch sử</td></tr>'}</tbody></table></div>
+        <h3>⭐ Đánh giá đã gửi</h3><div class="table-wrap"><table><thead><tr><th>Món ăn</th><th>Số sao</th><th>Bình luận</th></tr></thead><tbody>${reviews.length?reviews.map(r=>`<tr><td>${esc(r.title)}</td><td>${Number(r.rating)||0}/5 ⭐</td><td>${esc(r.comment||'')}</td></tr>`).join(''):'<tr><td colspan="3">Chưa có đánh giá</td></tr>'}</tbody></table></div>`;
+    }catch(err){$('activityBody').textContent=err.message;}
+  }
+  async function deleteRecord(id){
+    const t=state.page;const item=state.rows.find(x=>Number(x.id)===id);if(!item)return;
+    const label=item.title||item.name||item.username||`đánh giá #${id}`;
+    if(!confirm(`Bạn chắc chắn muốn xóa "${label}"? Dữ liệu liên quan có thể mất và không thể khôi phục.`))return;
+    try{await api(`/api/admin/${t}/${id}`,{method:'DELETE'});showError('Đã xóa thành công.',false);await loadList();await loadStats();}catch(err){alert(err.message);}
+  }
+  $('tableBody').addEventListener('click',e=>{
+    const btn=e.target.closest('button[data-action]');if(!btn)return;
+    const id=Number(btn.dataset.id);const item=state.rows.find(x=>Number(x.id)===id);if(!item)return;
+    if(btn.dataset.action==='activity')viewActivity(id);
+    if(btn.dataset.action==='edit')openEditor(item).catch(err=>alert(err.message));
+    if(btn.dataset.action==='delete')deleteRecord(id);
+  });
+  document.querySelectorAll('[data-page]').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
+  document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.open).then(()=>openEditor()).catch(err=>alert(err.message))));
+  $('search').addEventListener('input',e=>{state.search=e.target.value.toLowerCase().trim();state.number=1;clearTimeout(window.searchTimer);window.searchTimer=setTimeout(loadList,250);});
+  $('addNew').addEventListener('click',()=>openEditor().catch(e=>alert(e.message)));
+  $('refreshStats').addEventListener('click',loadStats);
+  $('prev').addEventListener('click',()=>{if(state.number>1){state.number--;loadList();}});
+  $('next').addEventListener('click',()=>{if(state.number<state.pages){state.number++;loadList();}});
+  $('editorForm').addEventListener('submit',saveEditor);
+  $('closeEditor').addEventListener('click',()=>$('editor').close());$('cancelEditor').addEventListener('click',()=>$('editor').close());
+  $('closeActivity').addEventListener('click',()=>$('activity').close());$('doneActivity').addEventListener('click',()=>$('activity').close());
+  $('logout').addEventListener('click',()=>{localStorage.removeItem('token');localStorage.removeItem('user');location.href='/auth.html';});
+  // ===========================================================
+  // GIAO DIỆN QUẢN LÝ VÀ DUYỆT CÔNG THỨC
+  // ===========================================================
+  const draftState = {page: 1, pages: 1, total: 0, sourceId: null};
+  let draftSearchTimer;
+
+  function draftNotice(message, isError = false) {
+    $('draftMessage').textContent = message;
+    $('draftMessage').classList.toggle('error', isError);
+  }
+
+  async function loadDrafts() {
+    $('draftRows').innerHTML = '<tr><td colspan="5" class="empty">Đang tải...</td></tr>';
+    try {
+      const q = new URLSearchParams({
+        page: String(draftState.page), limit: '10',
+        search: $('draftSearch').value.trim(),
+        status: $('draftStatus').value
+      });
+      const json = await api(`/api/admin/import-drafts?${q}`);
+      draftState.pages = json.pages || 1;
+      draftState.total = json.total || 0;
+      draftState.page = json.page || 1;
+      $('draftPageLabel').textContent = `Trang ${draftState.page}/${draftState.pages} · ${draftState.total} món`;
+      $('draftPrev').disabled = draftState.page <= 1;
+      $('draftNext').disabled = draftState.page >= draftState.pages;
+      $('draftRows').innerHTML = json.data.length ? json.data.map(d => `
+        <tr>
+          <td>${esc(d.source_id)}</td>
+          <td><b>${esc(d.title)}</b>${d.has_saved_content ? '<br><small class="muted">✓ Có công thức nháp</small>' : ''}</td>
+          <td>${esc(d.category || '')}</td>
+          <td>${d.review_status === 'da_duyet' ? 'Đã xuất bản' : d.review_status === 'bo_qua' ? 'Bỏ qua' : 'Chờ duyệt'}</td>
+          <td><div class="actions">
+            ${d.review_status === 'cho_duyet' ? `
+              <button class="btn sm primary" data-draft="${esc(d.source_id)}" data-draft-action="review">Biên soạn & duyệt</button>
+              <button class="btn sm" data-draft="${esc(d.source_id)}" data-draft-action="skip">Bỏ qua</button>` : ''}
+            ${d.review_status === 'bo_qua' ? `<button class="btn sm" data-draft="${esc(d.source_id)}" data-draft-action="reopen">Đưa lại chờ duyệt</button>` : ''}
+            ${d.review_status === 'da_duyet' && Number(d.published_recipe_id) > 0 ? `<button class="btn sm" data-draft-action="recipe" data-recipe-id="${Number(d.published_recipe_id)}">Xem mã món #${Number(d.published_recipe_id)}</button>` : ''}
+          </div></td>
+        </tr>`).join('') : '<tr><td colspan="5" class="empty">Chưa có món trong trạng thái này.</td></tr>';
+    } catch (err) {
+      $('draftRows').innerHTML = '<tr><td colspan="5" class="empty">Không thể tải danh sách.</td></tr>';
+      draftNotice(err.message, true);
+    }
+  }
+
+  function draftStepHtml(step={}) {
+    return `<div class="guide-step draft-step">
+      <div class="guide-button-row"><b>Bước chế biến</b><button type="button" class="btn sm danger draft-remove-step">Xóa bước</button></div>
+      <div class="field"><label>Tên bước</label><input class="input draft-step-title" placeholder="Sơ chế / Chế biến / Hoàn thành" maxlength="150" value="${esc(step.title || '')}"></div>
+      <div class="field"><label>Hướng dẫn chi tiết *</label><textarea class="input draft-step-description" maxlength="5000" rows="4" placeholder="Viết cụ thể cách làm, thời gian, nhiệt độ..." required>${esc(step.description || '')}</textarea></div>
+    </div>`;
+  }
+  function draftIngredientHtml(ingredient={}) {
+    return `<div class="draft-ing-row">
+      <input class="input draft-ing-name" placeholder="Tên nguyên liệu" maxlength="100" value="${esc(ingredient.name || '')}" required>
+      <input class="input draft-ing-quantity" placeholder="Định lượng, ví dụ 500 gr" maxlength="50" value="${esc(ingredient.quantity ?? '')}">
+      <input class="input draft-ing-unit" placeholder="Đơn vị" maxlength="35" value="${esc(ingredient.unit || '')}">
+      <button class="btn sm danger draft-remove-ingredient" type="button">Xóa</button>
+    </div>`;
+  }
+  let draftPhotoObjectUrl = null;
+  function clearDraftImagePreview() {
+    if (draftPhotoObjectUrl) URL.revokeObjectURL(draftPhotoObjectUrl);
+    draftPhotoObjectUrl = null;
+    $('draftImagePreview').hidden = true;
+    $('draftImagePreview').removeAttribute('src');
+  }
+  function getDraftFormData() {
+    return {
+      introduction:$('draftIntro').value.trim(),
+      prep_minutes:Number($('draftPrep').value),
+      cook_minutes:Number($('draftCook').value),
+      servings:$('draftServings').value.trim(),
+      difficulty:$('draftDifficulty').value,
+      ingredients:[...document.querySelectorAll('#draftIngredientList .draft-ing-row')].map(el=>({
+        name:el.querySelector('.draft-ing-name').value.trim(),
+        quantity:el.querySelector('.draft-ing-quantity').value.trim(),
+        unit:el.querySelector('.draft-ing-unit').value.trim()
+      })),
+      steps:[...document.querySelectorAll('#draftStepList .draft-step')].map(el=>({
+        title:el.querySelector('.draft-step-title').value.trim(),
+        description:el.querySelector('.draft-step-description').value.trim()
+      }))
+    };
+  }
+  function validateDraftData(data) {
+    if (!data.ingredients.length || data.ingredients.length>60 || data.ingredients.some(i=>!i.name))
+      throw new Error('Cần ít nhất một nguyên liệu và tên không được để trống.');
+    if (!data.steps.length || data.steps.length<2 || data.steps.some(s=>s.description.length<25))
+      throw new Error('Cần ít nhất 2 bước nấu, mỗi bước tối thiểu 25 ký tự.');
+    if (!data.servings || !Number.isInteger(data.prep_minutes) || !Number.isInteger(data.cook_minutes) ||
+        data.prep_minutes<0 || data.cook_minutes<0 || data.prep_minutes>1440 || data.cook_minutes>1440)
+      throw new Error('Hãy điền đầy đủ thời gian nấu và khẩu phần hợp lệ.');
+  }
+  async function saveDraftEdits(quiet=false) {
+    if (!draftState.hasPayload) {
+      if (quiet) return;
+      throw new Error('Món này chưa có nội dung nháp chi tiết trong MySQL.');
+    }
+    const data = getDraftFormData();
+    validateDraftData(data);
+    const button=$('draftSaveButton');button.disabled=true;
+    try {
+      const resp=await api(`/api/admin/import-drafts/${encodeURIComponent(draftState.sourceId)}/review-payload`,{
+        method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+      });
+      if (!quiet) alert(resp.message);
+      return data;
+    } finally {button.disabled=false;}
+  }
+  async function openDraft(id) {
+    const result = await api(`/api/admin/import-drafts/${encodeURIComponent(id)}`);
+    const d = result.data;
+    const review = d.review;
+    draftState.sourceId = d.source_id;
+    draftState.hasPayload = !!review;
+    $('draftPublishForm').reset();
+    clearDraftImagePreview();
+    $('draftEditorTitle').textContent = `Duyệt món: ${d.title}`;
+    $('draftRecipeTitle').textContent = d.title;
+    $('draftIngredientList').innerHTML = (d.ingredients || []).map(draftIngredientHtml).join('');
+    $('draftSaveButton').disabled = !review;
+    $('draftReviewInfo').hidden = !review;
+    $('draftSavedPhotoArea').hidden = !review;
+    $('draftUseSavedPhoto').disabled = true;
+    $('draftUseSavedPhoto').checked = false;
+    $('draftPhoto').required = true;
+    $('draftSourceLink').hidden = true;
+    if (review) {
+      $('draftIntro').value = review.introduction || '';
+      $('draftPrep').value = review.prep_minutes ?? 15;
+      $('draftCook').value = review.cook_minutes ?? 20;
+      $('draftServings').value = review.servings || '2 người';
+      $('draftDifficulty').value = ['Dễ','Trung bình','Khó'].includes(review.difficulty) ? review.difficulty : 'Dễ';
+      $('draftDataStatus').textContent = `Đã lấy hướng dẫn chi tiết từ MySQL. Tình trạng: ${review.verification_status === 'da_bien_tap' ? 'Đã chỉnh sửa nháp, chưa xác minh' : 'Chưa xác minh'}. Loại ảnh: ${review.image_kind === 'do_hoa' ? 'ảnh đồ họa minh họa' : 'ảnh AI minh họa'}.`;
+      try {const u=new URL(review.source_url);if(['http:','https:'].includes(u.protocol)){
+        $('draftSourceLink').href=u.href;$('draftSourceLink').hidden=false;
+      }} catch {}
+      $('draftImageInfo').textContent = review.image_available ? 'Đang tải ảnh lưu nháp...' : 'Không tìm thấy ảnh trong thư mục anh_minh_hoa của dự án. Bạn có thể chọn một ảnh khác.';
+      $('draftStepList').innerHTML = Array.isArray(review.steps) && review.steps.length >= 2 ? review.steps.map(draftStepHtml).join('') : draftStepHtml() + draftStepHtml();
+    } else {
+      $('draftStepList').innerHTML = draftStepHtml() + draftStepHtml();
+    }
+    $('draftEditor').showModal();
+    if (review && review.image_available) {
+      try {
+        const response = await fetch(`/api/admin/import-drafts/${encodeURIComponent(id)}/review-image`,{
+          headers:{Authorization:`Bearer ${token}`},cache:'no-store'
+        });
+        if (!response.ok) throw new Error('Ảnh không tải được.');
+        const blob=await response.blob();
+        if(draftState.sourceId !== id || !$('draftEditor').open)return;
+        draftPhotoObjectUrl=URL.createObjectURL(blob);
+        $('draftImagePreview').src=draftPhotoObjectUrl;
+        $('draftImagePreview').hidden=false;
+        $('draftUseSavedPhoto').disabled=false;
+        $('draftImageInfo').textContent = 'Ảnh này chưa được xác nhận là ảnh chụp món thật. Bạn cần kiểm tra trước khi chọn sử dụng.';
+      } catch(err) {$('draftImageInfo').textContent='Không xem được ảnh lưu nháp: '+err.message;}
+    }
+  }
+  $('draftPhoto').addEventListener('change',()=>{
+    const chosen=$('draftPhoto').files[0];
+    if(chosen){
+      $('draftUseSavedPhoto').checked=false;
+      $('draftUseSavedPhoto').disabled=true;
+      $('draftPhoto').required=true;
+      if(['image/jpeg','image/png'].includes(chosen.type) && chosen.size<=4*1024*1024){
+        clearDraftImagePreview();
+        draftPhotoObjectUrl=URL.createObjectURL(chosen);
+        $('draftImagePreview').src=draftPhotoObjectUrl;
+        $('draftImagePreview').hidden=false;
+        $('draftSavedPhotoArea').hidden=false;
+        $('draftImageInfo').textContent='Đây là ảnh MỚI bạn vừa chọn. Ảnh chỉ được tải lên khi xuất bản.';
+      }
+    }
+  });
+  $('draftUseSavedPhoto').addEventListener('change',()=>{
+    if($('draftUseSavedPhoto').checked){$('draftPhoto').value='';$('draftPhoto').required=false;}
+    else $('draftPhoto').required=true;
+  });
+  $('draftSaveButton').addEventListener('click',async()=>{
+    try {await saveDraftEdits();}catch(err){alert('Chưa lưu được bản nháp: '+err.message);}
+  });
+  $('draftAddIngredient').addEventListener('click',()=>{
+    if($('draftIngredientList').children.length>=60)return alert('Tối đa 60 nguyên liệu.');
+    $('draftIngredientList').insertAdjacentHTML('beforeend',draftIngredientHtml());
+  });
+  $('draftIngredientList').addEventListener('click',e=>{
+    if(!e.target.closest('.draft-remove-ingredient'))return;
+    if($('draftIngredientList').children.length<=1)return alert('Cần ít nhất một nguyên liệu.');
+    e.target.closest('.draft-ing-row').remove();
+  });
+  $('draftAddStep').addEventListener('click', () => {
+    if ($('draftStepList').children.length >= 25) return alert('Tối đa 25 bước.');
+    $('draftStepList').insertAdjacentHTML('beforeend', draftStepHtml());
+  });
+
+  $('draftStepList').addEventListener('click', event => {
+    const btn = event.target.closest('.draft-remove-step');
+    if (!btn) return;
+    if ($('draftStepList').children.length <= 2) return alert('Cần ít nhất 2 bước.');
+    btn.closest('.draft-step').remove();
+  });
+
+  $('draftRows').addEventListener('click', async event => {
+    const btn = event.target.closest('button[data-draft-action]');
+    if (!btn) return;
+    const action = btn.dataset.draftAction;
+    const id = btn.dataset.draft;
+    if (action === 'recipe') {
+      alert(`Món đã xuất bản có ID #${btn.dataset.recipeId}. Bạn có thể vào Món ăn & công thức để chỉnh sửa.`);
+      return;
+    }
+    try {
+      if (action === 'review') return await openDraft(id);
+      if (action === 'skip' && !confirm('Bỏ qua món này? Bạn vẫn có thể đưa trở lại chờ duyệt.')) return;
+      await api(`/api/admin/import-drafts/${encodeURIComponent(id)}/${action}`, {method: 'POST'});
+      await loadDrafts();
+    } catch (err) { draftNotice(err.message, true); }
+  });
+
+  $('draftPublishForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const photo = $('draftPhoto').files[0];
+    const useSavedPhoto = $('draftUseSavedPhoto').checked && !$('draftUseSavedPhoto').disabled;
+    const payload = getDraftFormData();
+    try {validateDraftData(payload);} catch(err){return alert(err.message);}
+    if ((!photo && !useSavedPhoto) || (photo && (!['image/jpeg','image/png'].includes(photo.type) || photo.size>4*1024*1024)))
+      return alert('Hãy chọn ảnh JPG/PNG hợp lệ hoặc tích chọn ảnh minh họa đã xem.');
+    if (!COOKING_METHODS[$('draftCookingMethod').value]) return alert('Bạn hãy chọn danh mục chế biến cho món.');
+    if (!$('draftReviewed').checked) return alert('Bạn cần kiểm tra và tích xác nhận nội dung, định lượng và quyền sử dụng ảnh trước khi xuất bản.');
+    if (!confirm('Xác nhận xuất bản công khai món này? Nội dung và ảnh sẽ hiển thị trên trang chủ YummyDay.')) return;
+    const button = $('draftPublishButton');button.disabled=true;
+    try {
+      // Đảm bảo nguyên liệu và các bước đã sửa được lưu vào bảng nháp trước khi xuất bản.
+      if (draftState.hasPayload) await saveDraftEdits(true);
+      const body = new FormData();
+      body.append('introduction', payload.introduction);
+      body.append('prep_minutes', String(payload.prep_minutes));
+      body.append('cook_minutes', String(payload.cook_minutes));
+      body.append('servings', payload.servings);
+      body.append('difficulty', payload.difficulty);
+      body.append('cooking_method', $('draftCookingMethod').value);
+      body.append('is_vegetarian', $('draftVegetarian').value);
+      body.append('steps_json', JSON.stringify(payload.steps));
+      body.append('review_confirmed','yes');
+      if(photo) body.append('recipeImage', photo);
+      if(useSavedPhoto) body.append('use_staged_image','1');
+      const result = await api(`/api/admin/import-drafts/${encodeURIComponent(draftState.sourceId)}/publish`, {
+        method: 'POST', body
+      });
+      $('draftEditor').close();clearDraftImagePreview();
+      draftNotice(`Đã xuất bản món #${result.recipe_id}. Vào Món ăn & công thức để chỉnh sửa thêm.`, false);
+      await loadDrafts();
+      await loadStats();
+    } catch(err) {
+      alert('Chưa xuất bản: '+err.message);
+    } finally {button.disabled=false;}
+  });
+
+  $('draftClose').addEventListener('click', () => {$('draftEditor').close();clearDraftImagePreview();});
+  $('draftCancel').addEventListener('click', () => {$('draftEditor').close();clearDraftImagePreview();});
+  $('draftEditor').addEventListener('close',clearDraftImagePreview);
+  $('draftStatus').addEventListener('change', () => { draftState.page = 1; loadDrafts(); });
+  $('draftReload').addEventListener('click', loadDrafts);
+  $('draftSearch').addEventListener('input', () => {
+    draftState.page = 1;
+    clearTimeout(draftSearchTimer);
+    draftSearchTimer = setTimeout(loadDrafts, 250);
+  });
+  $('draftPrev').addEventListener('click', () => { if (draftState.page > 1) {draftState.page--; loadDrafts();} });
+  $('draftNext').addEventListener('click', () => { if (draftState.page < draftState.pages) {draftState.page++; loadDrafts();} });
+
+
+  // ===== QUẢN TRỊ DỤNG CỤ: danh sách cuộn và sửa/ảnh =====
+  let kitchenToolCatalog=[];
+  async function getKitchenToolCatalog(force=false){
+    if(force||!kitchenToolCatalog.length){
+      const resp=await api('/api/admin/kitchen-tools');
+      kitchenToolCatalog=resp.data||[];
+    }
+    return kitchenToolCatalog;
+  }
+  function toolAdminNotice(message,bad=false){
+    $('toolAdminMessage').textContent=message;
+    $('toolAdminMessage').classList.toggle('error',bad);
+  }
+  function renderKitchenToolsAdmin(){
+    const q=$('toolSearchAdmin').value.trim().toLocaleLowerCase('vi');
+    const items=kitchenToolCatalog.filter(t=>String(t.name||'').toLocaleLowerCase('vi').includes(q));
+    $('toolAdminCount').textContent=`Hiển thị ${items.length}/${kitchenToolCatalog.length} dụng cụ`;
+    $('toolAdminRows').innerHTML=items.length?items.map(t=>`<tr>
+      <td><div class="namephoto">${img(t.image_url,'🍳')}<b>${esc(t.name)}</b></div></td>
+      <td>${esc(t.category)}</td><td>${Number(t.recipe_count)||0} món</td>
+      <td><div class="actions"><button class="btn sm" data-tool-edit="${Number(t.id)}">Sửa / Đổi ảnh</button>
+        <button class="btn sm danger" data-tool-delete="${Number(t.id)}">Xóa</button></div></td>
+      </tr>`).join(''):'<tr><td colspan="4" class="empty">Chưa có dụng cụ.</td></tr>';
+  }
+  async function loadKitchenTools(){
+    try{await getKitchenToolCatalog(true);renderKitchenToolsAdmin();toolAdminNotice('');}
+    catch(err){toolAdminNotice(err.message,true);}
+  }
+  function openKitchenToolEditor(id=null){
+    const item=kitchenToolCatalog.find(t=>Number(t.id)===Number(id))||{};
+    $('kitchenToolForm').dataset.id=id?String(id):'';
+    $('kitchenToolEditorTitle').textContent=id?'Chỉnh sửa dụng cụ':'Thêm dụng cụ mới';
+    $('kitchenToolForm').reset();
+    $('toolName').value=item.name||'';
+    const category=item.category||'Dụng cụ nấu';
+    if (![...$('toolCategory').options].some(o=>o.value===category)) $('toolCategory').add(new Option(category,category));
+    $('toolCategory').value=category;
+    $('toolImageUrl').value=item.image_url||'';
+    $('toolDesc').value=item.description||'';
+    $('toolUse').value=item.usage_guide||'';
+    $('toolClean').value=item.cleaning_guide||'';
+    $('toolSafety').value=item.safety_notes||'';
+    $('kitchenToolEditor').showModal();
+  }
+  $('addKitchenTool').addEventListener('click',()=>openKitchenToolEditor());
+  $('toolSearchAdmin').addEventListener('input',renderKitchenToolsAdmin);
+  $('toolAdminRows').addEventListener('click',async e=>{
+    const edit=e.target.closest('button[data-tool-edit]');
+    if(edit)return openKitchenToolEditor(Number(edit.dataset.toolEdit));
+    const del=e.target.closest('button[data-tool-delete]');if(!del)return;
+    const id=Number(del.dataset.toolDelete);
+    const t=kitchenToolCatalog.find(t=>Number(t.id)===id);
+    if(!confirm(`Xóa dụng cụ "${t?.name||id}"? Liên kết món ăn dùng dụng cụ này cũng sẽ bị xóa.`))return;
+    try{await api(`/api/admin/kitchen-tools/${id}`,{method:'DELETE'});await loadKitchenTools();toolAdminNotice('Đã xóa dụng cụ.',false);}
+    catch(err){toolAdminNotice(err.message,true);}
+  });
+  $('kitchenToolForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const id=$('kitchenToolForm').dataset.id;
+    const button=$('saveKitchenTool');button.disabled=true;
+    try{
+      const body=new FormData();
+      for(const [field,dom] of Object.entries({name:'toolName',category:'toolCategory',description:'toolDesc',
+        usage_guide:'toolUse',cleaning_guide:'toolClean',safety_notes:'toolSafety',image_url:'toolImageUrl'}))
+        body.append(field,$(dom).value.trim());
+      const file=$('toolImageUpload').files[0];
+      if(file)body.append('toolImage',file);
+      await api(id?`/api/admin/kitchen-tools/${id}`:'/api/admin/kitchen-tools',{method:id?'PUT':'POST',body});
+      $('kitchenToolEditor').close();
+      await loadKitchenTools();toolAdminNotice('Đã lưu dụng cụ thành công.',false);
+    }catch(err){alert('Không thể lưu dụng cụ: '+err.message);}
+    finally{button.disabled=false;}
+  });
+  $('closeKitchenTool').addEventListener('click',()=>$('kitchenToolEditor').close());
+  $('cancelKitchenTool').addEventListener('click',()=>$('kitchenToolEditor').close());
+  $('autoMapTools').addEventListener('click',async()=>{
+    if(!confirm('Tạo các liên kết gợi ý dựa vào TÊN món ăn? Các liên kết đã có sẽ không bị xóa. Bạn có thể sửa lại từng món sau.'))return;
+    const b=$('autoMapTools');b.disabled=true;
+    try{
+      const data=await api('/api/admin/kitchen-tools/auto-map',{method:'POST'});
+      await loadKitchenTools();toolAdminNotice(`${data.message} Đã thêm ${data.inserted} liên kết.`,false);
+    }catch(err){toolAdminNotice(err.message,true);}
+    finally{b.disabled=false;}
+  });
+  // ===== HẾT QUẢN TRỊ DỤNG CỤ =====
+
+  async function init(){
+    const checking=$('checking');
+    if(!token){checking.innerHTML='Bạn cần <a href="/auth.html">đăng nhập tài khoản quản trị</a> để tiếp tục.';return;}
+    try {
+      // Không tin vai trò người dùng hoặc token cũ chỉ vì localStorage còn dữ liệu.
+      const res=await fetch('/api/me/profile',{headers:{Authorization:`Bearer ${token}`}});
+      if(res.status===401||res.status===403){
+        localStorage.removeItem('token');localStorage.removeItem('user');
+        checking.innerHTML='Phiên đăng nhập đã hết hạn. <a href="/auth.html">Đăng nhập lại</a>.';
+        return;
+      }
+      if(!res.ok)throw new Error(`Không kiểm tra được phiên đăng nhập (HTTP ${res.status}).`);
+      const user=(await res.json()).data;
+      if(user?.role!=='admin'){checking.innerHTML='Tài khoản hiện tại không có quyền quản trị. <a href="/auth.html">Đăng nhập bằng Admin</a>.';return;}
+      $('adminName').textContent=user.full_name||user.display_name||user.username||storedUser.full_name||storedUser.username||'Quản trị viên';
+      checking.hidden=true;$('application').hidden=false;
+      await loadStats();
+    }catch(err){
+      checking.innerHTML='Không xác thực được phiên đăng nhập. Kiểm tra máy chủ hoặc <a href="/admin.html">thử lại</a>.';
+      console.error('[YummyDay admin auth]',err);
+    }
+  }
+  init();
+
+})();
+</script>
+  <script defer src="/assets/js/yummyday-admin-pro.js?v=60" data-v60="YUMMYDAY_V60_PHAN_NHOM_BO_KHAC"></script>
+<script defer src="/assets/js/yummyday-contact-admin.js?v=25"></script>
+<script defer src="/assets/js/yummyday-admin-cms-v17.js?v=17"></script>
+<script defer src="/assets/js/yummyday-admin-pages-v35.js?v=35"></script>
+<script defer src="/assets/js/yummyday-admin-dashboard-v63.js?v=63"></script>
+<script defer src="/assets/js/yummyday-home-today-admin-v67.js?v=67"></script>
+</body>
+</html>

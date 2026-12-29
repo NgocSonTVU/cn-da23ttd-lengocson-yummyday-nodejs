@@ -1,0 +1,69 @@
+/* YummyDay V53: Cooking history and public review photos */
+.yd-v53-section{padding-top:30px;padding-bottom:35px;color:#104b31}
+.yd-v53-section .yd-v53-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.yd-v53-section h2{font-weight:850;letter-spacing:-.03em;margin:5px 0;color:#0c4f30;font-size:clamp(23px,2.1vw,32px)}
+.yd-v53-heading p{color:#617569;margin:2px 0;font-size:14px}
+.yd-v53-eyebrow{font-weight:800;letter-spacing:.11em;color:#208a4e;font-size:11px}
+.yd-v53-small-action{border:1px solid #afd5bb;color:#155b36;background:#f5fbf6;border-radius:30px;padding:10px 17px;font-weight:750;white-space:nowrap}
+.yd-v53-small-action:hover,.yd-v53-recipe button:hover{background:#e5f5e7}
+.yd-v53-recipe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.yd-v53-recipe{background:#fff;border:1px solid #e2ece4;border-radius:17px;box-shadow:0 7px 19px rgba(33,71,44,.07);display:flex;gap:13px;align-items:center;padding:12px;min-width:0}
+.yd-v53-thumb{flex:0 0 86px;width:86px;height:86px;overflow:hidden;border-radius:12px;background:#edf6eb}
+.yd-v53-thumb img,.yd-v53-photo-card img{width:100%;height:100%;object-fit:cover}
+.yd-v53-placeholder{display:grid;place-items:center;height:100%;font-size:28px}
+.yd-v53-recipe-content{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.yd-v53-recipe-content strong{font-size:14px;color:#174d35;line-height:1.28}
+.yd-v53-recipe-content small{font-size:12px;color:#799183}
+.yd-v53-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.yd-v53-recipe button{border:1px solid #c7e0ce;background:#fff;color:#185934;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}
+.yd-v53-recipe .yd-v53-highlight{background:#1a8650;border-color:#1a8650;color:white}
+.yd-v53-recipe .yd-v53-highlight:hover{background:#116b3f}
+.yd-v53-rated{font-size:11px;color:#257b4e;padding:5px 0}
+.yd-v53-profile-section{margin-bottom:21px}
+.yd-v53-profile-section>h3{font-weight:850;color:#154c32;font-size:22px;margin:0 0 4px}
+.yd-v53-profile-section>p{color:#687d70;font-size:13px;margin-bottom:16px}
+.yd-v53-two-lists{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.yd-v53-two-lists>div>h4{font-weight:800;font-size:17px;color:#145734}
+.yd-v53-two-lists .yd-v53-recipe{margin-bottom:9px}
+.yd-v53-cooked-wrap{margin:13px 0 6px;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.yd-v53-cooked-button{border:1px solid #74bf8d;border-radius:12px;background:#eff9f0;color:#16613b;font-size:14px;font-weight:800;padding:11px 15px}
+.yd-v53-cooked-button[aria-pressed="true"]{background:#17884f;border-color:#17884f;color:white}
+.yd-v53-cooked-wrap small{font-size:12px;color:#758579}
+.yd-v53-photo-upload{border:1px dashed #b9dcc1;background:#f7fcf7;border-radius:14px;padding:14px;margin:9px 0 16px}
+.yd-v53-photo-upload>label{font-weight:750;color:#145b35}
+.yd-v53-photo-upload>small{display:block;color:#607b67;font-size:12px;margin:6px 0 10px}
+.yd-v53-public-notice{font-size:12px;line-height:1.5;background:#e8f6eb;border-left:3px solid #1d8a51;color:#22583a;padding:10px;border-radius:6px;margin:12px 0 0}
+.yd-v53-photo-list,.yd-v53-public-photos{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.yd-v53-public-photos img{width:88px;height:88px;object-fit:cover;border-radius:12px;border:1px solid #d9e9d9}
+.yd-v53-public-photos a:focus-visible,.yd-v53-photo-card a:focus-visible{outline:3px solid #10874a}
+.yd-v53-selected-file,.yd-v53-existing-photo{position:relative;border-radius:11px;overflow:hidden;background:#fff;border:1px solid #d6e5d9;width:88px}
+.yd-v53-selected-file img,.yd-v53-existing-photo img{display:block;width:88px;height:79px;object-fit:cover}
+.yd-v53-selected-file button{position:absolute;right:4px;top:4px;border:0;background:#fff;color:#af2c37;border-radius:50%;width:23px;height:23px;font-size:17px;line-height:20px}
+.yd-v53-existing-photo button{display:block;border:0;background:#fceceb;color:#a82e31;width:100%;font-size:11px;padding:5px 2px}
+.yd-v53-existing-title{font-size:12px;font-weight:750;color:#315f45;margin:6px 0 0}
+.yd-v53-community-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.yd-v53-photo-card{border:1px solid #dfeae2;border-radius:16px;overflow:hidden;background:white;box-shadow:0 5px 16px rgba(16,70,38,.06)}
+.yd-v53-photo-card>a{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#eff8f0}
+.yd-v53-photo-card>a img{transition:transform .25s}
+.yd-v53-photo-card>a:hover img{transform:scale(1.06)}
+.yd-v53-photo-card>div{padding:10px;display:flex;flex-direction:column;gap:3px}
+.yd-v53-photo-card strong{font-size:12px;line-height:1.3;color:#1b5436}
+.yd-v53-photo-card small{font-size:11px;color:#738577}
+.yd-v53-empty{font-size:14px;color:#6c8275;background:#f6faf5;border:1px dashed #c5dbc8;border-radius:12px;padding:16px;grid-column:1/-1}
+@media(max-width:1100px){.yd-v53-recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yd-v53-community-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.yd-v53-section{padding-top:22px;padding-bottom:22px}.yd-v53-section .yd-v53-heading{align-items:flex-start;flex-direction:column}.yd-v53-recipe-grid,.yd-v53-two-lists{grid-template-columns:1fr}.yd-v53-community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.yd-v53-thumb{width:78px;height:78px;flex-basis:78px}.yd-v53-profile-section{padding:12px}.yd-v53-section h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.yd-v53-photo-card>a img{transition:none}}
+
+/* V53.1: Distinguish selected images from successfully published images. */
+.yd-v53-file-counter{font-size:12px;line-height:1.5;color:#315c42;margin:7px 0 10px}
+#ydV531UploadOnly{margin-top:10px;cursor:pointer;font-size:13px}
+#ydV531UploadOnly[hidden]{display:none!important}
+#ydV531UploadOnly:disabled{opacity:.55;cursor:not-allowed}
+
+/* V54: Review status must remain visible and stable while photos are uploaded. */
+#recipeModal #reviewStatus:not(:empty){display:block;padding:10px 12px;border-radius:9px;
+  background:#f0f9f2;line-height:1.5;border:1px solid #d5e6d9}
+#recipeModal #reviewStatus.text-danger{background:#fff4f2;border-color:#edc5c2}
+#recipeModal #reviewStatus.text-success{background:#edfaef;border-color:#b8dec2}
+#recipeModal #reviewForm button[disabled]{opacity:.65;cursor:wait}
+#recipeModal .modal-body{overscroll-behavior:contain}

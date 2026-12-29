@@ -1,0 +1,185 @@
+/* YummyDay V48 - Full-bleed vegetarian hero with gentle entrance animation.
+   Scoped to the vegetarian page. Preserves navigation, recipes and filters. */
+.ydveg-page>.ydveg-hero{
+  box-sizing:border-box;
+  position:relative;
+  width:var(--ydveg-v48-viewport,100vw);
+  max-width:none;
+  margin-left:var(--ydveg-v48-offset,calc(50% - 50vw));
+  margin-right:0;
+  min-height:420px;
+  padding:52px max(28px,calc((100vw - 1400px)/2 + 48px));
+  border-radius:0;
+  box-shadow:none;
+  isolation:isolate;
+  background:#edf6e4;
+}
+.ydveg-page>.ydveg-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(245,251,235,.52) 0%,
+    rgba(245,251,235,.30) 32%,
+    rgba(245,251,235,.07) 58%,
+    transparent 76%);
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-copy{
+  position:relative;
+  z-index:4;
+  width:min(48%,650px);
+  padding:6px 0;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-visual{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  width:100%;
+  height:100%;
+  opacity:1;
+  overflow:hidden;
+  mask-image:none;
+  -webkit-mask-image:none;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-visual img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  transform-origin:68% 50%;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-copy h1{
+  font-size:clamp(34px,3.8vw,54px);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  margin:17px 0 15px;
+  color:#104b2f;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-copy h1 span{
+  width:fit-content;
+  max-width:100%;
+  font-size:.80em;
+  color:#20743b;
+  position:relative;
+  margin-top:7px;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-copy h1 span::after{
+  content:"";
+  display:block;
+  position:absolute;
+  left:0;
+  bottom:-7px;
+  height:4px;
+  width:min(82%,330px);
+  border-radius:999px;
+  background:linear-gradient(90deg,#9dcb45,#4b9c4e);
+  transform-origin:left center;
+  transform:scaleX(1);
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-copy p{
+  font-size:clamp(13px,1.03vw,16px);
+  line-height:1.65;
+  max-width:495px;
+  color:#375848;
+}
+.ydveg-page>.ydveg-hero .ydveg-eyebrow{
+  background:rgba(224,242,199,.86);
+  border-color:#d4e9b9;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-points{
+  margin-top:22px;
+  gap:10px;
+}
+.ydveg-page>.ydveg-hero .ydveg-hero-points>span{
+  border-color:rgba(223,236,216,.9);
+  background:rgba(255,255,255,.86);
+  box-shadow:0 7px 19px rgba(31,81,46,.08);
+}
+.ydveg-v48-leaf{
+  position:absolute;
+  z-index:3;
+  width:27px;
+  height:15px;
+  border-radius:100% 4% 100% 4%;
+  background:linear-gradient(145deg,rgba(129,191,67,.74),rgba(55,135,61,.28));
+  box-shadow:0 2px 12px rgba(92,159,44,.09);
+  pointer-events:none;
+  opacity:.35;
+}
+.ydveg-v48-leaf-one{top:14%;left:37%;transform:rotate(-30deg)}
+.ydveg-v48-leaf-two{top:67%;left:42%;width:19px;height:11px;transform:rotate(30deg)}
+@media(min-width:1900px){
+  .ydveg-page>.ydveg-hero{min-height:430px}
+}
+@media(max-width:1150px){
+  .ydveg-page>.ydveg-hero{min-height:365px;padding:38px 34px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy{width:55%}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy h1{font-size:clamp(29px,4vw,44px)}
+  .ydveg-page>.ydveg-hero .ydveg-hero-visual img{object-position:60% center}
+}
+@media(max-width:760px){
+  .ydveg-page>.ydveg-hero{min-height:340px;padding:26px 20px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy{width:65%}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy h1{font-size:clamp(26px,4.3vw,37px)}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy p{font-size:13px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-visual{top:0;bottom:0;height:100%;width:100%;mask-image:none;-webkit-mask-image:none}
+  .ydveg-page>.ydveg-hero .ydveg-hero-visual img{object-position:64% center}
+  .ydveg-page>.ydveg-hero::before{background:linear-gradient(90deg,rgba(246,251,238,.76) 0%,rgba(246,251,238,.64) 51%,rgba(246,251,238,.06) 100%)}
+}
+@media(max-width:540px){
+  .ydveg-page>.ydveg-hero{min-height:412px;padding:23px 19px 152px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy{width:100%}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy h1{font-size:clamp(27px,7.2vw,34px);margin:10px 0 13px;max-width:100%}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy h1 span{font-size:.83em}
+  .ydveg-page>.ydveg-hero .ydveg-hero-copy p{font-size:12px;line-height:1.55;max-width:100%}
+  .ydveg-page>.ydveg-hero .ydveg-hero-visual img{object-position:73% center}
+  .ydveg-page>.ydveg-hero::before{background:linear-gradient(180deg,rgba(246,252,238,.97) 0%,rgba(246,252,238,.93) 42%,rgba(246,252,238,.48) 67%,transparent 94%)}
+  .ydveg-page>.ydveg-hero .ydveg-hero-points{margin-top:13px;gap:5px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-points>span{font-size:10px;padding:6px 8px}
+  .ydveg-page>.ydveg-hero .ydveg-hero-points>span:last-child{display:none}
+  .ydveg-v48-leaf-one{left:78%;top:18%}
+  .ydveg-v48-leaf-two{left:75%;top:72%}
+}
+/* Animation is opt-in: if JavaScript is blocked or reduced motion is enabled,
+   all text stays fully readable. No continuous or flashing text. */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes ydveg48-reveal{
+    from{opacity:0;transform:translate3d(0,19px,0);filter:blur(6px)}
+    to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+  }
+  @keyframes ydveg48-line{
+    from{transform:scaleX(0);opacity:.3}
+    to{transform:scaleX(1);opacity:1}
+  }
+  @keyframes ydveg48-photo{
+    from{transform:scale(1.065)}
+    to{transform:scale(1)}
+  }
+  @keyframes ydveg48-leaf-float{
+    0%{opacity:0;translate:-30px 26px;rotate:-20deg}
+    30%{opacity:.34}
+    70%{opacity:.29}
+    100%{opacity:0;translate:88px -26px;rotate:12deg}
+  }
+  .ydveg-hero.ydveg-v48-enter .ydveg-eyebrow{animation:ydveg48-reveal .65s cubic-bezier(.2,.8,.2,1) .08s both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-copy h1{animation:ydveg48-reveal .84s cubic-bezier(.2,.8,.2,1) .28s both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-copy h1 span{animation:ydveg48-reveal .8s cubic-bezier(.2,.8,.2,1) .52s both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-copy h1 span::after{animation:ydveg48-line .82s ease-out 1.28s both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-copy p{animation:ydveg48-reveal .78s cubic-bezier(.2,.8,.2,1) .88s both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-points>span{animation:ydveg48-reveal .56s cubic-bezier(.2,.8,.2,1) both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-points>span:nth-child(1){animation-delay:1.16s}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-points>span:nth-child(2){animation-delay:1.32s}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-points>span:nth-child(3){animation-delay:1.48s}
+  .ydveg-hero.ydveg-v48-enter .ydveg-hero-visual img{animation:ydveg48-photo 8s cubic-bezier(.14,.64,.3,1) both}
+  .ydveg-hero.ydveg-v48-enter .ydveg-v48-leaf-one{animation:ydveg48-leaf-float 9s linear 0s infinite}
+  .ydveg-hero.ydveg-v48-enter .ydveg-v48-leaf-two{animation:ydveg48-leaf-float 12s linear -4s infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .ydveg-page>.ydveg-hero *,
+  .ydveg-page>.ydveg-hero *::before,
+  .ydveg-page>.ydveg-hero *::after{animation:none!important;transition:none!important}
+  .ydveg-page>.ydveg-hero .ydveg-v48-leaf{display:none!important}
+}

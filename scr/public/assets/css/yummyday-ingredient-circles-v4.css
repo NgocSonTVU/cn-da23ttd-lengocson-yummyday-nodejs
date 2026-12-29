@@ -1,0 +1,128 @@
+/* YUMMYDAY_INGREDIENT_CIRCLES_V4
+   Ảnh tròn + tên nguyên liệu, không có thẻ vuông.
+   Chỉ tác động vào bộ chọn nguyên liệu trang chủ; không thay đổi JS, API hoặc dữ liệu.
+*/
+body.page-home #ingredientSuggestions .yd-ing-list {
+  column-gap: clamp(8px, 1.2vw, 22px) !important;
+  row-gap: clamp(14px, 2vw, 28px) !important;
+  align-items: start !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-item {
+  min-width: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+/* Xóa toàn bộ nền, khung viền và bóng của những ô vuông cũ. */
+body.page-home #ingredientSuggestions .yd-ing-card,
+body.page-home #ingredientSuggestions .yd-ing-card:hover,
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card,
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card:hover {
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 5px 4px 9px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+/* Vòng tròn là thành phần chính, rõ hình, đồng đều dù ảnh gốc khác tỷ lệ. */
+body.page-home #ingredientSuggestions .yd-ing-photo {
+  display: block !important;
+  width: clamp(92px, 7.8vw, 120px) !important;
+  height: clamp(92px, 7.8vw, 120px) !important;
+  max-width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  border: 4px solid #fff !important;
+  background: #f8f9f3 !important;
+  box-shadow: 0 4px 14px rgba(22, 76, 46, .13) !important;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-card:hover .yd-ing-photo {
+  transform: translateY(-3px) scale(1.045) !important;
+  border-color: #c7dfc6 !important;
+  box-shadow: 0 8px 20px rgba(22, 76, 46, .17) !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-name {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  color: #17482f !important;
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-size: clamp(13px, 1vw, 16px) !important;
+  font-weight: 700 !important;
+  line-height: 1.42 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  text-shadow: none !important;
+}
+/* Chọn: chỉ tô viền ảnh tròn, dấu tick xanh đặt đúng mép ảnh. */
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card .yd-ing-photo,
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card:hover .yd-ing-photo {
+  border-color: #efb51d !important;
+  box-shadow: 0 0 0 3px rgba(240, 184, 30, .16), 0 8px 22px rgba(23, 81, 47, .16) !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-check {
+  display: none;
+  position: absolute !important;
+  top: 5px !important;
+  left: calc(50% + clamp(25px, 2.7vw, 39px)) !important;
+  right: auto !important;
+  width: 29px !important;
+  height: 29px !important;
+  border: 2px solid #edf5e8 !important;
+  border-radius: 50% !important;
+  background: #21814c !important;
+  color: #fff !important;
+  font: 800 19px/1 Arial, sans-serif !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 3px 9px rgba(21, 78, 44, .2) !important;
+  pointer-events: none !important;
+  z-index: 1;
+}
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card .yd-ing-check {
+  display: flex !important;
+}
+/* Người dùng điều hướng bằng bàn phím vẫn thấy rõ nguyên liệu đang focus. */
+body.page-home #ingredientSuggestions .ingredient-checkbox:focus-visible + .yd-ing-card,
+body.page-home #ingredientSuggestions .ingredient-checkbox:focus-visible + .yd-ing-card:hover {
+  outline: none !important;
+}
+body.page-home #ingredientSuggestions .ingredient-checkbox:focus-visible + .yd-ing-card .yd-ing-photo {
+  outline: 3px solid #14613a !important;
+  outline-offset: 3px !important;
+}
+/* Tablet và điện thoại: ảnh vẫn tròn, tên dễ đọc, không tràn ngang. */
+@media (max-width: 990px) {
+  body.page-home #ingredientSuggestions .yd-ing-photo {
+    width: clamp(80px, 12vw, 106px) !important;
+    height: clamp(80px, 12vw, 106px) !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-check {
+    left: calc(50% + clamp(19px, 4.3vw, 34px)) !important;
+  }
+}
+@media (max-width: 620px) {
+  body.page-home #ingredientSuggestions .yd-ing-list { column-gap: 8px !important; row-gap: 15px !important; }
+  body.page-home #ingredientSuggestions .yd-ing-card,
+  body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card { padding: 3px 1px 7px !important; gap: 7px !important; }
+  body.page-home #ingredientSuggestions .yd-ing-photo { width: clamp(68px, 22vw, 94px) !important; height: clamp(68px, 22vw, 94px) !important; border-width: 3px !important; }
+  body.page-home #ingredientSuggestions .yd-ing-name { font-size: 12.5px !important; line-height: 1.36 !important; }
+  body.page-home #ingredientSuggestions .yd-ing-check { top: 1px !important; left: calc(50% + clamp(18px, 7vw, 28px)) !important; width: 25px !important; height: 25px !important; font-size: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-home #ingredientSuggestions .yd-ing-photo { transition: none !important; }
+}

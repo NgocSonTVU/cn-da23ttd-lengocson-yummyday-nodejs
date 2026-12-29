@@ -1,0 +1,132 @@
+/* YummyDay • Responsive & typography V12 • 28/11/2026
+   Giao diện xanh rừng / kem; không thay đổi cấu trúc DOM hay logic API.
+   Lớp này được nạp sau toàn bộ CSS của từng trang. */
+:root{
+  --yd-ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --yd-ui-text:#214430;
+  --yd-ui-muted:#607365;
+  --yd-ui-border:#dae7da;
+}
+html{box-sizing:border-box;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:96px;}
+*,*::before,*::after{box-sizing:inherit}
+body,body.page-home,body.page-admin.yummyday-forest{font-family:var(--yd-ui-font)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body button,body input,body textarea,body select,body option{font-family:var(--yd-ui-font)!important}
+body p,body li,body label,body td,body th{overflow-wrap:break-word}
+body img,body video{max-width:100%}
+body :is(h1,h2,h3,h4,h5){text-wrap:balance;overflow-wrap:break-word}
+body :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #83b791;outline-offset:3px}
+body :is(.container,.wrap,.content,.modal-content,.yd-shared-inner,.ydc-nav-inner){min-width:0}
+body :is(.grid,.rec-grid,.recipes,.ydf-grid,.yd-ing-catalog,.yd-directory-grid)>*{min-width:0}
+/* Không thay logo thương hiệu, giữ chữ viết tay nếu máy có font phù hợp. */
+body :is(.navbar-brand,.yd-shared-brand,.ydc-brand,.auth-brand,.ydf-brand,.ydf-logo-fallback,.logo){font-family:"Segoe Script","Brush Script MT",cursive!important}
+/* Các thành phần chứa dữ liệu động không tạo thanh cuộn ngang toàn trang. */
+body{max-width:100%;overflow-x:clip}
+body :is(.table-wrap,.ydca-table-wrap){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body table{max-width:100%}
+body :is(dialog,.modal-dialog){max-width:calc(100vw - 24px)}
+body dialog{max-height:calc(100dvh - 28px)}
+body :is(.modal-body,.tool-details,.ydca-panel){min-width:0}
+/* Header gọn, tránh đẩy nội dung khi đổi chiều rộng. */
+body .yd-shared-header .yd-shared-inner,
+body .ydc-nav .ydc-nav-inner{max-width:100%;}
+body .yd-shared-header .yd-shared-search,
+body .ydc-nav .ydc-nav-search{min-width:0}
+body .ydc-nav .ydc-links{max-width:100%;scrollbar-width:thin;overscroll-behavior-x:contain}
+/* Trang chủ: giới hạn vùng chọn nguyên liệu, từng gây tràn 10–32px. */
+body.page-home section#ingredientSuggestions.modern-ingredients.container{
+  width:calc(100% - 24px)!important;max-width:1560px!important;
+  margin-inline:auto!important;min-width:0;padding-inline:0!important;
+}
+body.page-home #ingredientSuggestions .modern-ingredients-inner{
+  width:100%!important;max-width:100%!important;
+  min-width:0!important;margin-inline:0!important;
+}
+body.page-home #ingredientSuggestions :is(.yd-ing-catalog,.yd-ing-list,.yd-ing-toolbar,.yd-ing-panel){min-width:0;max-width:100%}
+body.page-home .yd-directory-section{max-width:100%;overflow:clip}
+body.page-home .yd-directory-content{max-width:100%}
+body.page-home .home-food-card,
+body.page-home .recipe-card{min-width:0}
+body.page-home .home-food-open img,
+body.page-home .recipe-card img{object-fit:cover}
+/* Tránh thay đổi kích thước ảnh khi dữ liệu công thức về sau khi tải. */
+body.page-home .home-food-open{overflow:hidden}
+body .tool .visual,body .recipe .recipe-img{overflow:hidden}
+body .tool .visual img,body .recipe .recipe-img img{object-fit:cover}
+/* Trang Liên hệ: cột không được ép rộng hơn thiết bị. */
+body .ydc-nav .ydc-links,
+body .ydc-nav .ydc-nav-tools,
+body .ydc-nav .ydc-nav-search,
+body #ydcAccount{min-width:0;max-width:100%}
+/* Thẻ nhập và nút bấm ổn định, không phóng to màn hình khi focus trên iOS. */
+@media(max-width:767.98px){
+  html{scroll-padding-top:74px}
+  body :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){font-size:16px!important}
+  body :is(button,.btn,a){-webkit-tap-highlight-color:transparent}
+  body :is(.modal-body,dialog .modal-body){max-height:calc(100dvh - 140px);overscroll-behavior-y:contain}
+  body.page-home .modern-hero,
+  body.page-home .modern-hero-inner{
+    min-height:clamp(390px,65svh,580px)!important;
+  }
+  body.page-home .modern-hero-inner{padding-top:30px!important;padding-bottom:52px!important}
+  body.page-home .modern-hero-copy{width:min(100%,540px)!important;padding-inline:12px!important}
+  body.page-home .modern-hero-copy h1{font-size:clamp(28px,7vw,41px)!important;line-height:1.17!important;letter-spacing:-.035em!important}
+  body.page-home .modern-hero-copy p{font-size:clamp(14px,3.7vw,17px)!important;line-height:1.55!important}
+  body.page-home .hero-benefits{gap:10px;flex-wrap:wrap}
+  body.page-home .modern-hero-photo img{object-position:70% center}
+  body.page-home .modern-hero-fade{background:linear-gradient(90deg,#fff9ed 0%,rgba(255,249,237,.96) 46%,rgba(255,249,237,.72) 76%,rgba(255,249,237,.44) 100%)}
+  body.page-home section#ingredientSuggestions.modern-ingredients.container{width:calc(100% - 20px)!important}
+  body.page-home #ingredientSuggestions .modern-ingredients-inner{padding:20px 13px!important}
+  body.page-home .yd-directory-content{width:100%!important}
+  body.page-home .yd-directory-art{display:none!important}
+  body .yd-shared-header .yd-shared-inner{padding-inline:14px;gap:8px}
+  body .ydc-nav .ydc-nav-inner{width:calc(100% - 24px)!important}
+  body .ydc-nav .ydc-links{justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important}
+  body .ydc-nav .ydc-nav-tools{flex-wrap:wrap!important;max-width:100%}
+  body #ydcAccount{flex-wrap:wrap!important;white-space:normal!important}
+  body .choose{padding:17px;gap:12px}
+  body .choose .btn{max-width:100%;white-space:normal}
+  body .rec-grid,body .grid{min-width:0}
+  body.page-admin .top{flex-wrap:wrap;height:auto;min-height:60px}
+  body.page-admin .content{padding:12px!important}
+  body.page-admin .sidebar{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  body.page-admin .table-wrap{border-radius:10px}
+}
+@media(max-width:429.98px){
+  body.page-home .modern-hero,
+  body.page-home .modern-hero-inner{min-height:410px!important}
+  body.page-home .modern-hero-copy h1{font-size:clamp(29px,8vw,34px)!important}
+  body.page-home .modern-scroll-cue{bottom:12px;font-size:11px}
+  body.page-home .home-section-heading h2{font-size:clamp(22px,6vw,28px)!important}
+  body .hero .wrap{min-width:0}
+  body .hero .hero-art{max-width:43vw}
+  body .tool-actions{flex-wrap:wrap}
+  body .tool-actions .btn,body .tool-actions .have{min-width:0}
+  body .ydc-nav .ydc-links{scroll-padding-inline:12px}
+}
+/* Tablet: cho phép hàng nội dung linh hoạt thay vì bị bó hẹp giữa hai mép. */
+@media(min-width:768px) and (max-width:1100px){
+  body.page-home section#ingredientSuggestions.modern-ingredients.container{width:calc(100% - 32px)!important}
+  body.page-home #ingredientSuggestions .modern-ingredients-inner{padding-inline:20px!important}
+  body.page-home .yd-directory-art{display:none!important}
+  body.page-home .yd-directory-content{width:min(100%,930px)!important}
+  body .ydc-nav .ydc-nav-inner{width:calc(100% - 26px)!important}
+  body .ydc-nav .ydc-links{max-width:100%;overflow-x:auto!important}
+}
+/* Chỉ chuyển động khi người dùng không bật giảm chuyển động. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* Giữ cỡ chữ/tông nhất quán trên thanh liên hệ vốn có nhiều lớp font cũ. */
+body .ydc-nav .ydc-links>a,
+body .ydc-nav .ydc-method-menu>summary,
+body .ydc-nav .ydc-nav-search input,
+body .ydc-nav #ydcAccount>*{font-family:var(--yd-ui-font)!important}
+body .ydc-info-card>div:not(.ydc-info-icon){min-width:0;overflow-wrap:anywhere}
+body .ydc-info-card a{overflow-wrap:anywhere;word-break:break-word}
+@media(min-width:741px) and (max-width:900px){
+  body .ydc-contact-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  body .ydc-contact-grid>.ydc-info-card:last-child{grid-column:1/-1}
+  body .ydc-panels{grid-template-columns:minmax(0,1fr)}
+  body .ydc-info-card{padding:16px}
+}

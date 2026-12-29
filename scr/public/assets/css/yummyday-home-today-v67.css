@@ -1,0 +1,14 @@
+/* YummyDay V67 - featured recipes editor */
+#ydTodayPage[hidden]{display:none!important}
+.yd-today-panel{max-width:1200px;padding:24px}
+.yd-today-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:22px 0}
+.yd-today-choice{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #dce8dd;border-radius:18px;background:#fbfdf9;min-width:0}
+.yd-today-choice label{font-weight:800;color:#20583a}
+.yd-today-choice select{width:100%;height:44px;padding:8px;border:1px solid #c9d8cd;border-radius:10px;background:white;color:#1b412e}
+.yd-today-choice img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#eaf3e8}
+.yd-today-choice .yd-today-placeholder{display:grid;place-items:center;aspect-ratio:4/3;border-radius:12px;background:#edf5e9;font-size:38px}
+.yd-today-choice small{color:#526c5c;line-height:1.5}
+#ydTodayMessage{min-height:20px;margin:8px 0 16px;color:#247046;font-weight:600}
+#ydTodayMessage[data-error="true"]{color:#a53636}
+@media(max-width:1080px){.yd-today-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.yd-today-choices{grid-template-columns:1fr}}

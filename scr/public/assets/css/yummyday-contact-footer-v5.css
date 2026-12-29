@@ -1,0 +1,63 @@
+/* YUMMYDAY_CONTACT_FOOTER_V5 — Footer Liên hệ khớp bố cục footer Trang chủ */
+body footer.ydf-footer{
+  display:block!important;position:relative!important;isolation:isolate;
+  margin:0!important;padding:55px 0 0!important;
+  width:100%!important;max-width:none!important;
+  background:linear-gradient(125deg,#103d2b 0%,#194d37 52%,#10442f 100%)!important;
+  border-top:3px solid #2f7c55;color:#f9fdf8!important;
+  font-family:Nunito,'Segoe UI',Arial,sans-serif!important;text-align:left!important;
+  box-sizing:border-box;
+}
+body footer.ydf-footer *{box-sizing:border-box}
+body footer.ydf-footer .ydf-container{width:min(1640px,calc(100% - 100px));max-width:1640px;margin:0 auto;padding:0 10px}
+body footer.ydf-footer .ydf-grid{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:0;align-items:start}
+body footer.ydf-footer .ydf-column{padding:4px 47px 24px;min-width:0;}
+body footer.ydf-footer .ydf-column:first-child{padding-left:0}
+body footer.ydf-footer .ydf-column:last-child{padding-right:0}
+body footer.ydf-footer .ydf-column+.ydf-column{border-left:1px solid rgba(244,255,246,.22)}
+body footer.ydf-footer .ydf-brand{display:inline-flex;align-items:center;min-height:54px;margin:0 0 17px;max-width:100%;text-decoration:none!important}
+body footer.ydf-footer .ydf-logo-fallback{font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-size:42px;line-height:1.2;letter-spacing:-1.4px;font-weight:900;color:white}
+body footer.ydf-footer .ydf-logo-fallback span{color:#acd96e}
+body footer.ydf-footer .ydf-slogan{font-size:21px!important;margin:0 0 24px!important;line-height:1.5!important;font-weight:600;color:#fff!important}
+body footer.ydf-footer .ydf-slogan span{color:#cce3bd}
+body footer.ydf-footer .ydf-values{display:grid;gap:13px}
+body footer.ydf-footer .ydf-values p{font-size:16px!important;line-height:1.7!important;color:#f5fff6!important;margin:0!important;font-weight:500}
+body footer.ydf-footer .ydf-values strong{color:#fff;font-weight:850}
+body footer.ydf-footer .ydf-heading{font-size:24px!important;line-height:1.4!important;color:white!important;font-weight:900!important;margin:0 0 26px!important}
+body footer.ydf-footer .ydf-contact-list{display:grid;gap:20px}
+body footer.ydf-footer .ydf-contact-item{display:flex;align-items:flex-start;gap:17px;font-size:17px!important;line-height:1.6!important;color:#f6fff8!important;min-width:0;text-decoration:none!important}
+body footer.ydf-footer .ydf-contact-icon{display:block;flex:0 0 22px;margin-top:5px;color:#ecf8ee}
+body footer.ydf-footer .ydf-contact-icon svg{display:block}
+body footer.ydf-footer a.ydf-contact-item:hover span:last-child{color:#c5eba7!important}
+body footer.ydf-footer .ydf-social{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 27px}
+body footer.ydf-footer .ydf-social a{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:14px;background:#0b3827;color:white!important;border:1px solid rgba(255,255,255,.08);box-shadow:0 5px 14px rgba(1,27,13,.1);transition:background .18s,transform .18s;text-decoration:none}
+body footer.ydf-footer .ydf-social a svg{display:block}
+body footer.ydf-footer .ydf-social a:hover{background:#276646;transform:translateY(-3px)}
+body footer.ydf-footer .ydf-policy{display:grid;gap:15px}
+body footer.ydf-footer .ydf-policy a{font-size:17px!important;line-height:1.55!important;color:#fcfffc!important;text-decoration:none!important;width:fit-content;max-width:100%}
+body footer.ydf-footer .ydf-policy a:hover{text-decoration:underline!important;color:#cdebb5!important}
+body footer.ydf-footer .ydf-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid rgba(244,255,246,.23);margin-top:28px;padding:24px 0 30px}
+body footer.ydf-footer .ydf-bottom p,body footer.ydf-footer .ydf-bottom span{margin:0!important;font-size:15px!important;line-height:1.5!important;color:#e9f6eb!important}
+body footer.ydf-footer a:focus-visible{outline:2px solid #c5eba7;outline-offset:4px}
+/* Bản V4 cũ có thể đã ẩn ba thẻ địa chỉ / điện thoại / email */
+body .ydc-body .ydc-contact-grid{display:grid!important}
+@media(max-width:1100px){
+  body footer.ydf-footer .ydf-container{width:calc(100% - 50px)}
+  body footer.ydf-footer .ydf-grid{grid-template-columns:1fr 1fr;gap:28px 0}
+  body footer.ydf-footer .ydf-column{padding:0 25px 14px}
+  body footer.ydf-footer .ydf-column:first-child{padding-left:0}
+  body footer.ydf-footer .ydf-column:nth-child(3){border-left:0;padding-left:0}
+  body footer.ydf-footer .ydf-heading{font-size:22px!important}
+}
+@media(max-width:680px){
+  body footer.ydf-footer{padding-top:34px!important}
+  body footer.ydf-footer .ydf-container{width:calc(100% - 36px);padding:0}
+  body footer.ydf-footer .ydf-grid{grid-template-columns:1fr;gap:22px}
+  body footer.ydf-footer .ydf-column,body footer.ydf-footer .ydf-column:first-child,body footer.ydf-footer .ydf-column:nth-child(3),body footer.ydf-footer .ydf-column:last-child{padding:0 0 24px;border-left:0!important;border-bottom:1px solid rgba(244,255,246,.19)}
+  body footer.ydf-footer .ydf-heading{font-size:21px!important;margin-bottom:14px!important}
+  body footer.ydf-footer .ydf-logo-fallback{font-size:38px}
+  body footer.ydf-footer .ydf-slogan{font-size:18px!important}
+  body footer.ydf-footer .ydf-values p,body footer.ydf-footer .ydf-contact-item,body footer.ydf-footer .ydf-policy a{font-size:15px!important}
+  body footer.ydf-footer .ydf-bottom{margin-top:0;flex-direction:column;align-items:flex-start;padding:16px 0 25px}
+}
+@media(prefers-reduced-motion:reduce){body footer.ydf-footer .ydf-social a{transition:none}}

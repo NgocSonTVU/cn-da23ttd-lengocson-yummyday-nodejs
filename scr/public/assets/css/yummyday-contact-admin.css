@@ -1,0 +1,43 @@
+/* YummyDay support inbox. Scope all rules to prevent collisions with Admin Pro. */
+#ydcaPanel{color:#1b4430;font-family:Nunito,system-ui,'Segoe UI',sans-serif;max-width:1320px;margin:0 auto}#ydcaPanel[hidden]{display:none!important}#ydcaPanel button,#ydcaPanel input,#ydcaPanel select,#ydcaPanel textarea{font:inherit}#ydcaPanel button{cursor:pointer}#ydcaPanel button:disabled{opacity:.55;cursor:wait}
+#ydcaPanel .ydca-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}#ydcaPanel h1{font-size:26px;margin:0;color:#13482e}#ydcaPanel .ydca-muted{color:#6a7f70;font-size:13px}#ydcaPanel .ydca-head p{margin:5px 0 0}#ydcaPanel .ydca-mini{border:1px solid #cfe0d1;border-radius:10px;padding:8px 13px;background:#f2f8ed;font-weight:800;color:#20583b}
+#ydcaPanel .ydca-layout{display:grid;grid-template-columns:minmax(265px,33%) minmax(0,1fr);gap:15px;align-items:start}#ydcaPanel .ydca-box{border:1px solid #dae6da;border-radius:18px;background:white;box-shadow:0 8px 22px #1f583013;overflow:hidden}#ydcaPanel .ydca-toolbar{padding:14px;display:grid;gap:9px;border-bottom:1px solid #e4eee4}#ydcaPanel .ydca-tabs{display:flex;gap:5px;flex-wrap:wrap}#ydcaPanel .ydca-tab{padding:7px 11px;background:#f4f8f1;border:1px solid #dce9d8;border-radius:10px;color:#345a3d;font-size:13px;font-weight:800}#ydcaPanel .ydca-tab.active{background:#195f3a;color:white}#ydcaPanel input,#ydcaPanel textarea{border:1px solid #cfddcd;border-radius:11px;padding:10px 12px;width:100%;outline:0}#ydcaPanel input:focus,#ydcaPanel textarea:focus{border-color:#2c8851;box-shadow:0 0 0 3px #2c88511d}#ydcaPanel .ydca-threads{max-height:520px;overflow:auto}#ydcaPanel .ydca-thread{padding:14px;border-bottom:1px solid #edf0ec;text-align:left;display:block;width:100%;background:white;border-left:4px solid transparent}#ydcaPanel .ydca-thread:hover{background:#f6faf2}#ydcaPanel .ydca-thread.selected{background:#eaf4e4;border-left-color:#267446}#ydcaPanel .ydca-thread b{display:block;color:#183f2c}#ydcaPanel .ydca-thread small{display:block;color:#607768;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ydcaPanel .ydca-pill{display:inline-flex;font-size:11px;line-height:1.3;padding:4px 8px;border-radius:20px;background:#ffeed3;color:#8c5609;font-weight:800}#ydcaPanel .ydca-pill.replied{background:#e6f2e7;color:#176340}#ydcaPanel .ydca-pill.closed{background:#ecefec;color:#64726b}#ydcaPanel .ydca-details{padding:16px;min-height:590px}#ydcaPanel .ydca-contact-card{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid #e5ece1;padding-bottom:13px}#ydcaPanel .ydca-contact-card h2{font-size:19px;margin:0 0 3px;color:#19452e}#ydcaPanel .ydca-contact-card p{margin:0;color:#607567;font-size:13px;overflow-wrap:anywhere}#ydcaPanel .ydca-messages{height:315px;overflow:auto;display:flex;flex-direction:column;gap:11px;margin:15px 0;padding:14px;background:#f7faf4;border-radius:13px;border:1px solid #e5ede1}#ydcaPanel .ydca-bubble{max-width:85%;font-size:13px;line-height:1.5;border-radius:13px;padding:10px 12px;white-space:pre-line;overflow-wrap:anywhere}#ydcaPanel .ydca-bubble.user{align-self:flex-end;background:#e0efd5}#ydcaPanel .ydca-bubble.admin{align-self:flex-start;background:#eaf3e9}#ydcaPanel .ydca-bubble.system{align-self:flex-start;background:#fff4e2}#ydcaPanel .ydca-bubble strong{display:block;margin-bottom:5px}#ydcaPanel .ydca-bubble small{display:block;margin-top:5px;text-align:right;color:#7a867c}#ydcaPanel textarea{min-height:87px;resize:vertical}#ydcaPanel .ydca-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}#ydcaPanel .ydca-primary{background:#1f6f42;color:#fff;border:0;border-radius:10px;padding:10px 17px;font-weight:900}#ydcaPanel .ydca-neutral{background:#f1f7ef;color:#245939;border:1px solid #d0e2d0;border-radius:10px;padding:9px 14px;font-weight:800}#ydcaPanel .ydca-feedback{border-bottom:1px solid #e6eee3;padding:15px}#ydcaPanel .ydca-feedback strong{display:block}#ydcaPanel .ydca-feedback p{white-space:pre-line;overflow-wrap:anywhere}#ydcaPanel .ydca-empty{padding:24px;color:#718374;text-align:center}#ydcaPanel .ydca-message{font-size:13px;color:#1b6e3c;padding-top:8px;min-height:18px}#ydcaPanel .ydca-badge{display:inline-block;background:#d65e35;color:white;border-radius:20px;padding:1px 7px;font-size:11px;margin-left:5px}
+@media(max-width:930px){#ydcaPanel .ydca-layout{grid-template-columns:1fr}#ydcaPanel .ydca-details{min-height:430px}#ydcaPanel .ydca-threads{max-height:270px}}
+
+
+/* YUMMYDAY_CHAT_V2 – căn theo góc nhìn Admin: khách gửi ở trái, Admin gửi ở phải */
+#ydcaPanel .ydca-messages{height:350px;gap:13px;background:#f8faf6;padding:18px}
+#ydcaPanel .ydca-bubble{max-width:81%;font-size:14px;line-height:1.6;padding:12px 15px;box-shadow:0 4px 12px rgba(20,65,30,.05);font-weight:500;border:1px solid #e4ebe0}
+#ydcaPanel .ydca-bubble.user{align-self:flex-start;background:#fff;color:#1f412e;border-radius:15px 15px 15px 4px}
+#ydcaPanel .ydca-bubble.admin{align-self:flex-end;background:#dceecf;color:#193d2a;border:1px solid #c9e4bb;border-radius:15px 15px 4px 15px}
+#ydcaPanel .ydca-bubble.system{align-self:center;background:#fff3e1;color:#725b35;border:1px dashed #ead4ab;max-width:94%;border-radius:13px}
+#ydcaPanel .ydca-bubble strong{font-weight:800;font-size:12.5px}
+#ydcaPanel .ydca-bubble small{font-size:11px;color:#68796f}
+#ydcaPanel .ydca-head h1{font-size:clamp(22px,2.2vw,27px);font-weight:800}
+#ydcaPanel .ydca-thread b{font-size:14px;font-weight:800}
+#ydcaPanel .ydca-thread small{font-size:12px}
+#ydcaPanel .ydca-details textarea{font-size:14px;line-height:1.6}
+
+/* YummyDay V24 – bold readable admin labels (white/green YummyDay theme) */
+#ydcaPanel{font-family:'Be Vietnam Pro',Nunito,system-ui,'Segoe UI',sans-serif;color:#17472e}
+#ydcaPanel .ydca-head h1{font-weight:850;color:#0e5132}
+#ydcaPanel .ydca-head p{font-weight:650;color:#345d47}
+#ydcaPanel .ydca-tab{font-weight:800;font-size:13px}
+#ydcaPanel .ydca-thread b{font-weight:850;font-size:14px;color:#10432c}
+#ydcaPanel .ydca-thread small{font-weight:600;color:#4d6655}
+#ydcaPanel .ydca-pill{font-weight:850}
+#ydcaPanel .ydca-contact-card h2{font-weight:850;color:#104e30}
+#ydcaPanel .ydca-contact-card p{font-weight:650;color:#4c6c54}
+#ydcaPanel .ydca-bubble strong{font-weight:850;font-size:13px}
+#ydcaPanel .ydca-empty{font-weight:650;color:#4c6e58}
+#ydcaPanel label,#ydcaPanel .ydca-primary,#ydcaPanel .ydca-neutral{font-weight:800}
+#ydcaPanel .ydca-feedback strong{font-weight:850}
+#ydcaPanel .ydca-head .ydca-mini{font-weight:800}
+
+
+/* YummyDay V25: professional reply-template controls */
+#ydcaPanel .ydca-template-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:9px 0 14px}
+#ydcaPanel .ydca-template-btn{border:1px solid #aed9b9;background:#eef8ed;color:#145235;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:800;transition:background .15s}
+#ydcaPanel .ydca-template-btn:hover{background:#d9f0dc}
+#ydcaPanel .ydca-template-btn:focus-visible{outline:3px solid #81c993;outline-offset:2px}
+#ydcaPanel .ydca-template-hint{font-size:12px;font-weight:600;color:#4d6e57}

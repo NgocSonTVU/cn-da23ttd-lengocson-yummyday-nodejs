@@ -1,0 +1,132 @@
+/* YUMMYDAY_INGREDIENT_SEVEN_V5
+   Bản tinh chỉnh sau sidebar V2 + mở rộng V3 + ảnh tròn V4.
+   Chỉ ảnh hưởng vùng chọn nguyên liệu trang chủ. Không đụng tới JS, dữ liệu hay backend.
+*/
+
+/* Giữ 2 phần: nhóm bên trái, lưới bên phải. Tăng không gian cho lưới. */
+body.page-home #ingredientSuggestions .yd-ing-catalog {
+  grid-template-columns: minmax(224px, 256px) minmax(0, 1fr) !important;
+  column-gap: clamp(14px, 1.45vw, 23px) !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-categories {
+  padding-right: 10px !important;
+}
+/* Với desktop >= 1500 px: đúng 7 ảnh / hàng. */
+@media (min-width: 1500px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 1320px) and (max-width: 1499.98px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 1100px) and (max-width: 1319.98px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 991px) and (max-width: 1099.98px) {
+  body.page-home #ingredientSuggestions .yd-ing-catalog {
+    grid-template-columns: 214px minmax(0, 1fr) !important;
+    column-gap: 13px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Thu gọn card ảnh tròn để hiển thị nhiều nguyên liệu hơn nhưng vẫn dễ tích chọn. */
+body.page-home #ingredientSuggestions .yd-ing-list {
+  column-gap: clamp(7px, 0.9vw, 14px) !important;
+  row-gap: 13px !important;
+  align-items: start !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-item {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-card,
+body.page-home #ingredientSuggestions .yd-ing-card:hover,
+body.page-home #ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card {
+  padding: 2px 2px 5px !important;
+  gap: 7px !important;
+  min-height: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-photo {
+  width: 94px !important;
+  height: 94px !important;
+  max-width: 100% !important;
+  border-width: 3px !important;
+  border-radius: 50% !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-name {
+  font-family: 'Segoe UI', Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.28 !important;
+  font-weight: 700 !important;
+  max-width: 148px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  overflow-wrap: break-word !important;
+}
+/* Dấu tích vẫn đi cùng ảnh tròn nhỏ hơn. */
+body.page-home #ingredientSuggestions .yd-ing-check {
+  top: -2px !important;
+  left: calc(50% + 23px) !important;
+  width: 25px !important;
+  height: 25px !important;
+  font-size: 16px !important;
+}
+
+/* Tablet: sidebar thành hàng cuộn ngang như bản hiện tại. */
+@media (max-width: 990px) {
+  body.page-home #ingredientSuggestions .yd-ing-catalog {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    column-gap: 10px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-photo {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-check {
+    left: calc(50% + 20px) !important;
+  }
+}
+@media (max-width: 720px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 9px !important;
+    row-gap: 14px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-photo {
+    width: 82px !important;
+    height: 82px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-name {font-size: 13px !important;}
+  body.page-home #ingredientSuggestions .yd-ing-check {
+    left: calc(50% + 18px) !important;
+    width: 23px !important;
+    height: 23px !important;
+  }
+}
+@media (max-width: 480px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 12px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-photo {
+    width: 88px !important;
+    height: 88px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.page-home #ingredientSuggestions .yd-ing-photo {transition: none !important;}
+}

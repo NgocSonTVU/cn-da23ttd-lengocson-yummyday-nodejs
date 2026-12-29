@@ -1,0 +1,36 @@
+/* YummyDay V65: mission cards and clickable feature navigation */
+.yd-about32 .ab-values-v65{gap:22px}
+.yd-about32 .ab-values-v65 .ab-value-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:300px;padding:25px 26px 27px;border:1px solid rgba(53,119,64,.11);border-radius:28px;box-shadow:0 13px 34px rgba(17,79,46,.055);transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease;background:linear-gradient(140deg,#f4faee 0%,#e7f5e4 100%)}
+.yd-about32 .ab-values-v65 .ab-value-card:nth-child(2){background:linear-gradient(140deg,#fff9e9,#fff0c6);border-color:rgba(210,153,31,.14)}
+.yd-about32 .ab-values-v65 .ab-value-card:nth-child(3){background:linear-gradient(140deg,#edf9f8,#e2f3ea);border-color:rgba(38,149,118,.14)}
+.yd-about32 .ab-values-v65 .ab-value-card::after{content:"";position:absolute;width:195px;height:195px;right:-73px;top:-75px;border-radius:50%;background:#fff8;z-index:-1}
+.yd-about32 .ab-values-v65 .ab-value-card:hover{transform:translateY(-8px);box-shadow:0 22px 42px rgba(17,79,46,.13);border-color:#94cfa5}
+.yd-about32 .ab-value-art{width:100px;height:100px;position:relative;display:grid;place-items:center;border-radius:31px;background:linear-gradient(145deg,#ffffff,#d7eecf);box-shadow:0 12px 24px rgba(57,134,75,.16),inset 0 1px 0 #fff;transform:rotate(-7deg);transition:transform .4s cubic-bezier(.2,.9,.2,1.4)}
+.yd-about32 .ab-value-card:hover .ab-value-art{transform:rotate(3deg) scale(1.08)}
+.yd-about32 .ab-value-art-love{background:linear-gradient(145deg,#fff,#ffe4ab);box-shadow:0 12px 24px #c9923c23}
+.yd-about32 .ab-value-art-learn{background:linear-gradient(145deg,#fff,#ccefe3);box-shadow:0 12px 24px #339d8421}
+.yd-about32 .ab-value-art-emoji{font-size:55px;line-height:1;filter:drop-shadow(0 5px 3px #0001);transform:rotate(7deg)}
+.yd-about32 .ab-value-art-orbit{position:absolute;right:-12px;top:-10px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#49a25f;box-shadow:0 4px 12px #0001;font-size:19px}
+.yd-about32 .ab-value-overline{display:block;font-size:11px;letter-spacing:.15em;font-weight:800;color:#4c9163;margin-bottom:8px}
+.yd-about32 .ab-value-card:nth-child(2) .ab-value-overline{color:#bb8018}
+.yd-about32 .ab-values-v65 .ab-value-card h3{font-size:20px;line-height:1.3;margin:0 0 10px;color:#154931}
+.yd-about32 .ab-values-v65 .ab-value-card p{font-size:14px;line-height:1.75;margin:0;color:#4c6152}
+.yd-about32 .ab-value-corner{position:absolute;right:23px;bottom:14px;color:#8dbd8d;font-size:30px;opacity:.65}
+.yd-about32 .ab-feature-hint{font-size:14px;color:#66816b;margin:13px 0 0}
+.yd-about32 .ab-feature-grid-v65{gap:18px}
+.yd-about32 .ab-feature-grid-v65 .ab-feature{display:flex;min-width:0;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;cursor:pointer;position:relative;padding:27px 19px 25px;border:1px solid #e5ebde!important;border-radius:23px;background:#fff;box-shadow:0 12px 27px #1a59300b;transition:transform .27s ease,box-shadow .27s ease,border-color .27s ease}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:nth-child(2){background:linear-gradient(180deg,#fff,#f4faed)}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:nth-child(3){background:linear-gradient(180deg,#fff,#f0f8ff)}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:nth-child(4){background:linear-gradient(180deg,#fff,#fff9ec)}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:hover,.yd-about32 .ab-feature-grid-v65 .ab-feature:focus-visible{transform:translateY(-9px);box-shadow:0 22px 40px #1a593026;border-color:#86bd91!important;outline:none}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:focus-visible{outline:3px solid #388a53;outline-offset:3px}
+.yd-about32 .ab-feature-grid-v65 .ab-feature-icon{font-size:40px;background:#ecf7ed;box-shadow:0 6px 18px #2b6b3520;transition:transform .3s ease;flex-shrink:0}
+.yd-about32 .ab-feature-grid-v65 .ab-feature:hover .ab-feature-icon{transform:scale(1.13) rotate(-7deg)}
+.yd-about32 .ab-feature-grid-v65 .ab-feature p{flex:1}
+.yd-about32 .ab-feature-cta{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:#217341;font-size:13px;font-weight:800}
+.yd-about32 .ab-feature-cta span{transition:transform .2s ease}
+.yd-about32 .ab-feature:hover .ab-feature-cta span{transform:translateX(6px)}
+@media(max-width:1020px){.yd-about32 .ab-values-v65 .ab-value-card{padding:22px 18px;min-height:320px}.yd-about32 .ab-values-v65 .ab-value-card h3{font-size:18px}}
+@media(max-width:760px){.yd-about32 .ab-values-v65 .ab-value-card{min-height:0;padding:24px;gap:16px}.yd-about32 .ab-feature-grid-v65{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.yd-about32 .ab-feature-grid-v65{grid-template-columns:1fr}.yd-about32 .ab-feature-grid-v65 .ab-feature{border:1px solid #e5ebde!important}}
+@media(prefers-reduced-motion:reduce){.yd-about32 .ab-values-v65 .ab-value-card,.yd-about32 .ab-value-art,.yd-about32 .ab-feature-grid-v65 .ab-feature,.yd-about32 .ab-feature-grid-v65 .ab-feature-icon,.yd-about32 .ab-feature-cta span{transition:none!important}}

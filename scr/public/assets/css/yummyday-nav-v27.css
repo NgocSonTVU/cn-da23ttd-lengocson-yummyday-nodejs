@@ -1,0 +1,39 @@
+/* YummyDay V27 - Dong bo thanh dieu huong va khoang cach, theo mau Trang chu. */
+:root{--yd-v27-header-width:1560px}
+body .navbar, body .yd-shared-header{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important}
+body.page-home .navbar > .container,
+.yd-shared-header .yd-shared-inner{width:min(var(--yd-v27-header-width),calc(100% - 44px))!important;max-width:var(--yd-v27-header-width)!important;margin-inline:auto!important}
+body.page-home .navbar .navbar-nav{column-gap:5px!important}
+.yd-shared-header .yd-shared-links{column-gap:5px!important;justify-content:center!important}
+body.page-home .navbar .navbar-nav .nav-link,
+.yd-shared-header .yd-shared-link{padding:10px 11px!important;gap:8px!important;font-size:13.6px!important;font-weight:750!important;white-space:nowrap!important;letter-spacing:-.12px}
+body.page-home .navbar .navbar-nav .nav-link svg,
+.yd-shared-header .yd-shared-link svg{flex-shrink:0!important}
+.yd-shared-header .yd-shared-auth{margin-left:auto;gap:8px!important}
+.yd-shared-header .yd-shared-search{width:clamp(150px,13.8vw,220px)!important;flex-basis:clamp(150px,13.8vw,220px)!important}
+body.page-home .navbar .navbar-brand,
+.yd-shared-header .yd-shared-brand{flex-basis:168px!important}
+body.page-home .navbar .yd-nav-logo,
+.yd-shared-header .yd-nav-logo{width:168px!important;max-height:45px!important;height:auto!important;object-fit:contain!important}
+.yd-shared-header .yd-shared-inner{min-height:76px!important}
+/* Giu menu tai khoan, tim kiem, yeu thich dong bo voi trang chu. */
+.yd-shared-header .yd-account-panel{font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important}
+@media (max-width:1500px) and (min-width:1171px){
+ body.page-home .navbar .navbar-nav{column-gap:2px!important}
+ .yd-shared-header .yd-shared-links{column-gap:2px!important}
+ body.page-home .navbar .navbar-nav .nav-link,.yd-shared-header .yd-shared-link{padding:9px 7px!important;font-size:12.5px!important}
+ body.page-home .navbar .navbar-brand,.yd-shared-header .yd-shared-brand{flex-basis:152px!important}
+ body.page-home .navbar .yd-nav-logo,.yd-shared-header .yd-nav-logo{width:152px!important}
+}
+@media (max-width:1170px){
+ body.page-home .navbar > .container,.yd-shared-header .yd-shared-inner{width:calc(100% - 28px)!important}
+ .yd-shared-header .yd-shared-brand{flex:1 0 auto!important}
+ .yd-shared-header .yd-shared-search{flex:1 1 220px!important;width:auto!important}
+ .yd-shared-header .yd-shared-links{align-items:stretch!important;gap:3px!important}
+ .yd-shared-header .yd-shared-link{font-size:14px!important;padding:11px 12px!important}
+}
+@media (max-width:600px){
+ .yd-shared-header .yd-shared-search{width:100%!important;flex:1 0 100%!important}
+ body.page-home .navbar .yd-nav-logo,.yd-shared-header .yd-nav-logo{width:146px!important}
+ body.page-home .navbar .navbar-brand{flex-basis:146px!important}
+}

@@ -1,0 +1,38 @@
+/* YummyDay V25: increase contrast of the two circled Admin labels */
+body.page-admin.yummyday-forest .sidebar .yd-v17-nav-title{
+  display:block!important;
+  font-family:'Be Vietnam Pro',system-ui,sans-serif!important;
+  color:#174d34!important;
+  opacity:1!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1.45!important;
+  letter-spacing:.75px!important;
+  text-transform:uppercase;
+  margin:19px 12px 10px!important;
+  padding:3px 0 3px 10px!important;
+  border-left:3px solid #78b487!important;
+}
+body.page-admin.yummyday-forest .top .yd-admin-identity{
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;justify-content:center!important;
+  gap:1px!important;opacity:1!important;
+}
+body.page-admin.yummyday-forest .top .yd-admin-identity small{
+  display:block!important;
+  font-family:'Be Vietnam Pro',system-ui,sans-serif!important;
+  color:#234f38!important;
+  font-size:12px!important;font-weight:850!important;
+  line-height:1.5!important;opacity:1!important;
+  visibility:visible!important;
+}
+body.page-admin.yummyday-forest .top .yd-admin-identity #adminName{
+  display:block!important;color:#103f2a!important;
+  font-family:'Be Vietnam Pro',system-ui,sans-serif!important;
+  font-size:16px!important;font-weight:850!important;
+  visibility:visible!important;
+}
+@media (max-width:600px){
+  body.page-admin.yummyday-forest .top .yd-admin-identity small{font-size:10px!important}
+  body.page-admin.yummyday-forest .top .yd-admin-identity #adminName{font-size:13px!important}
+}

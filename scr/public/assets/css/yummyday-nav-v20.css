@@ -1,0 +1,62 @@
+/* YummyDay V20: menu gon gon, dong bo tren tat ca trang cong khai.
+   Nap sau yummyday-nav-v19.css; khong thay doi cac chuc nang. */
+:root { --yd-nav-brand-size: 176px; }
+.yd-nav-logo,
+body.page-home .navbar .navbar-brand .yd-nav-logo,
+.yd-shared-header .yd-shared-brand .yd-nav-logo {
+  width: var(--yd-nav-brand-size) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+}
+body.page-home .navbar .navbar-brand,
+body.page-home .navbar > .container .navbar-brand,
+.yd-shared-header .yd-shared-brand {
+  flex: 0 0 var(--yd-nav-brand-size) !important;
+  min-width: 0 !important;
+}
+/* Giu lai icon Trang chu va Lien he; bo 4 icon nguoi dung da danh dau. */
+body.page-home .navbar .nav-link i.fa-utensils,
+body.page-home .navbar .nav-link i.fa-leaf,
+body.page-home .navbar .nav-link i.fa-kitchen-set,
+body.page-home .navbar .nav-link i.fa-circle-info,
+.yd-shared-header .yd-shared-methods-trigger > svg,
+.yd-shared-header .yd-shared-link[data-page="vegetarian"] > svg,
+.yd-shared-header .yd-shared-link[data-page="tools"] > svg,
+.yd-shared-header .yd-shared-link[data-page="about"] > svg {
+  display: none !important;
+}
+/* Cac loai mon trong dropdown hien thi ten thu gon, khong them icon trang tri. */
+.yd-shared-methods-panel .yd-method-icon,
+body.page-home #monNgonDropdown + .dropdown-menu .yd-method-icon {
+  display: none !important;
+}
+/* Cung mot kieu khoang cach va chu, nhu thanh Trang chu. */
+body.page-home .navbar .nav-link,
+.yd-shared-header .yd-shared-link {
+  gap: 7px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+.yd-shared-header .yd-shared-link { padding: 10px 9px !important; }
+body.page-home .navbar .navbar-brand { min-height: 52px !important; }
+.yd-shared-header .yd-shared-inner { min-height: 76px !important; }
+body .navbar { min-height: 76px !important; }
+/* Keep actual phone and home icons intact. */
+@media (min-width: 1171px) {
+  body.page-home .navbar > .container .navbar-brand { flex-basis: var(--yd-nav-brand-size) !important; }
+}
+@media (max-width: 1420px) and (min-width: 1171px) {
+  :root { --yd-nav-brand-size: 156px; }
+  .yd-shared-header .yd-shared-link { padding: 9px 7px !important; font-size: 12.5px !important; }
+  body.page-home .navbar .navbar-nav .nav-link { font-size: 12.5px !important; padding: 9px 7px !important; }
+}
+@media (max-width: 1170px) {
+  :root { --yd-nav-brand-size: 160px; }
+  .yd-shared-header .yd-shared-brand { flex: 1 0 auto !important; }
+}
+@media (max-width: 600px) {
+  :root { --yd-nav-brand-size: 145px; }
+  .yd-nav-logo { max-height: 42px !important; }
+}

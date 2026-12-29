@@ -1,0 +1,205 @@
+/* ============================================================
+   YummyDay | Đồng bộ chữ & tiếng Việt — 27/11/2026
+   Font Windows phổ biến, không dùng font bên ngoài, giữ logo viết tay.
+   Chỉ sửa chữ và khoảng cách trong các thành phần nội dung.
+   ============================================================ */
+:root {
+  --yd-text-font: "Segoe UI", Arial, Tahoma, sans-serif;
+  --yd-type-green: #174b30;
+  --yd-type-soft: #516b59;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, body.page-home, .yd-shared-header,
+body .nav, body .navbar, body .recipe-modal,
+body .modal-content, body footer {
+  font-family: var(--yd-text-font) !important;
+}
+body button, body input, body textarea, body select,
+body option, body .btn, body [role="button"] {
+  font-family: var(--yd-text-font) !important;
+}
+/* Không ép font của i.fa/bi và svg (biểu tượng vẫn dùng thư viện riêng). */
+body p, body li, body small, body label { overflow-wrap: break-word; }
+
+/* ===== Trang chủ: tiêu đề, thẻ món, thông tin nấu ăn ===== */
+body.page-home .home-section-heading h2,
+body.page-home #latestTitle,
+body.page-home #result-section .section-title,
+body.page-home .modern-ingredients .section-title,
+body.page-home .section-title {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.28 !important;
+}
+body.page-home .modern-hero-copy h1 {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.032em !important;
+  line-height: 1.13 !important;
+}
+body.page-home .home-section-heading p,
+body.page-home .modern-hero-copy p,
+body.page-home .home-food-meta,
+body.page-home .card-text {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.55 !important;
+}
+body.page-home .home-food-info h3,
+body.page-home .recipe-card .card-title,
+body.page-home .recipe-card h3,
+body.page-home .latest-recipe h3,
+body.page-home .recipe-title,
+body.page-home .favorite-recipe-title {
+  font-family: var(--yd-text-font) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.36 !important;
+  letter-spacing: -.018em !important;
+  overflow-wrap: anywhere;
+}
+body.page-home .home-new-label,
+body.page-home .badge-category,
+body.page-home .home-text-link,
+body.page-home .recipe-card .detail-btn,
+body.page-home .home-food-card button:not(.favorite-btn),
+body.page-home .modern-hero-cta,
+body.page-home .btn-suggest {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+body.page-home .home-food-meta,
+body.page-home .home-food-meta span {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+body.page-home .recipe-card .card-body p,
+body.page-home #result-section .card-text {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+body.page-home .recipe-modal .modal-title,
+body.page-home #recipeModal .modal-title,
+body.page-home #profileModal .modal-title {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.35 !important;
+}
+body.page-home .recipe-modal .modal-body,
+body.page-home .recipe-modal .modal-body p,
+body.page-home .recipe-modal .modal-body li,
+body.page-home .recipe-modal .modal-body td {
+  font-family: var(--yd-text-font) !important;
+  font-size: 15px;
+  font-weight: 400 !important;
+  line-height: 1.68 !important;
+}
+
+/* ===== Món chay: đồng nhất chữ trên thẻ công thức ===== */
+body .vegetarian-banner h1 {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+}
+body .vegetarian-banner p { font-weight: 400 !important; line-height: 1.6 !important; }
+body .headline h2 { font-family: var(--yd-text-font) !important; font-weight: 700 !important; letter-spacing: -.025em !important; }
+body .recipes .recipe h3,
+body .recipes .recipe .recipe-body h3 {
+  font-family: var(--yd-text-font) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -.015em !important;
+}
+body .recipes .recipe p,
+body .recipes .recipe .recipe-body p {
+  font-family: var(--yd-text-font) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+body .recipes .recipe .meta {
+  font-family: var(--yd-text-font) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+body .recipes .recipe .tag,
+body .recipes .recipe .detail,
+body .count {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+/* ===== Dụng cụ bếp: các thẻ dụng cụ và món liên quan ===== */
+body .tool h3,
+body .choose h2,
+body .tool-details h3,
+body .rec-grid .recipe strong {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.4 !important;
+}
+body .tool p,
+body .choose p,
+body .tool .small {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+body .tool .category,
+body .tool .btn,
+body .tool .have,
+body .chip,
+body .rec-grid .recipe a {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+
+/* ===== Thanh điều hướng thống nhất các trang ===== */
+body.page-home .navbar .nav-link,
+body .yd-shared-header .yd-shared-link,
+body .yd-shared-header .yd-shared-methods-panel a,
+body .yd-shared-header .yd-shared-user,
+body .yd-shared-header .yd-shared-admin,
+body .yd-shared-header .yd-shared-login {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.4 !important;
+}
+/* Giữ nguyên kiểu chữ viết tay và màu của logo YummyDay. */
+body .navbar-brand, body .yd-shared-brand, body .yd-logo,
+body .brand, body .footer-logo, body .yd-footer h2,
+body.page-home footer h3 {
+  font-family: "Brush Script MT", "Segoe Script", cursive !important;
+}
+/* Footer: rõ ràng, không viết quá đậm. */
+body footer p, body footer a, body footer li,
+body .yd-footer p, body .yd-footer a {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+body footer h4, body footer h5, body .yd-footer h3 {
+  font-family: var(--yd-text-font) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+/* Độ rõ trên màn hình nhỏ, không đè bố cục hay dữ liệu. */
+@media (max-width: 767px) {
+  body.page-home .home-food-info h3,
+  body .recipes .recipe h3 { font-size: 17px !important; }
+  body.page-home .home-section-heading h2 { line-height: 1.3 !important; }
+  body .tool h3 { font-size: 18px !important; }
+}

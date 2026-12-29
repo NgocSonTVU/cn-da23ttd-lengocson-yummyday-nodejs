@@ -1,0 +1,49 @@
+# Thông tin cấu hình riêng
+.env
+.env.*
+!.env.example
+.envrc
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+.npmrc
+credentials*.json
+service-account*.json
+.cloudflared/
+# Thư viện và môi trường cục bộ
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+# Sao lưu và tệp chạy riêng trên máy của tác giả
+*.bak
+*.backup
+*.zip
+*.rar
+*.7z
+*.dump
+*.sql.gz
+.yummyday*backup*
+backups/
+_BACKUP*/
+_LUU_TRU/
+_yummyday*backup*/
+_yummyday_runtime/
+PATCH/
+PATCH_*/
+# Ảnh do người dùng tải lên, cần thay bằng dữ liệu minh họa khi chia sẻ
+**/uploads/avatars/
+**/uploads/review-photos-v53/
+# Chỉ đưa bản SQL đã xử lý vào setup theo tên này
+*.sql
+!/setup/smart_recipe_db_demo.sql

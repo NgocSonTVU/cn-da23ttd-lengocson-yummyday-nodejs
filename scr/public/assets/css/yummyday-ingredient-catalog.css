@@ -1,0 +1,47 @@
+/* YUMMYDAY_INGREDIENT_CATALOG_V1: phân nhóm & tìm nguyên liệu, giữ tông xanh rừng–kem */
+#ingredientSuggestions .yd-ing-catalog { max-width:1170px; margin:0 auto; text-align:left; }
+#ingredientSuggestions .yd-ing-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:20px 0 14px; }
+#ingredientSuggestions .yd-ing-search-wrap { display:flex; gap:11px; align-items:center; min-width:260px; flex:1 1 430px; max-width:620px; background:#fff; border:1px solid #cadcca; color:#226345; border-radius:14px; padding:0 16px; min-height:50px; box-shadow:0 3px 12px rgba(17,74,45,.04); }
+#ingredientSuggestions .yd-ing-search-wrap:focus-within { outline:2px solid #6caa80; outline-offset:2px; }
+#ingredientSuggestions .yd-ing-search-wrap input { border:0; outline:0; background:transparent; color:#1b4630; font:inherit; font-size:15px; width:100%; min-width:0; height:48px; }
+#ingredientSuggestions .yd-ing-visible-count { color:#587761; font-size:14px; font-weight:600; white-space:nowrap; }
+#ingredientSuggestions .yd-ing-categories { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:19px; }
+#ingredientSuggestions .yd-ing-tab { display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:9px 13px; background:#fff; border:1px solid #d2e1d0; color:#254b35; font-size:14px; font-weight:650; line-height:1.3; cursor:pointer; transition:background .2s,border-color .2s,transform .2s; }
+#ingredientSuggestions .yd-ing-tab:hover { background:#e5f0e3; border-color:#99c6a3; transform:translateY(-1px); }
+#ingredientSuggestions .yd-ing-tab.is-active { color:#fff; background:#185b39; border-color:#185b39; }
+#ingredientSuggestions .yd-ing-tab small { font-size:12px; font-weight:700; opacity:.75; }
+#ingredientSuggestions .yd-ing-tab.is-active small { opacity:1; }
+#ingredientSuggestions .yd-ing-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:13px; }
+#ingredientSuggestions .yd-ing-item { position:relative; min-width:0; }
+#ingredientSuggestions .yd-ing-item .ingredient-checkbox { position:absolute; opacity:0; width:1px; height:1px; left:12px; top:12px; }
+#ingredientSuggestions .yd-ing-card { min-height:130px; height:100%; display:flex; align-items:center; flex-direction:column; justify-content:flex-start; padding:12px 6px 11px; gap:8px; position:relative; border-radius:16px; background:rgba(255,255,255,.85); border:1px solid #d8e6d6; box-shadow:0 4px 12px rgba(20,65,41,.045); cursor:pointer; text-align:center; transition:transform .2s,box-shadow .2s,border-color .2s,background .2s; }
+#ingredientSuggestions .yd-ing-card:hover { transform:translateY(-3px); border-color:#83ae88; box-shadow:0 8px 21px rgba(18,69,42,.12); }
+#ingredientSuggestions .yd-ing-photo { width:74px; height:74px; border-radius:50%; object-fit:cover; border:3px solid #fff; box-shadow:0 3px 8px rgba(18,69,42,.15); }
+#ingredientSuggestions .yd-ing-name { display:block; font-weight:650; line-height:1.35; font-size:14px; color:#244334; overflow-wrap:anywhere; }
+#ingredientSuggestions .yd-ing-check { display:none; position:absolute; top:8px; right:9px; width:22px; height:22px; font-size:13px; font-weight:800; align-items:center; justify-content:center; border-radius:50%; color:white; background:#1c7745; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+#ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card { border:2px solid #18834c; background:#e7f3e7; box-shadow:0 5px 15px rgba(27,117,71,.15); padding:11px 5px 10px; }
+#ingredientSuggestions .ingredient-checkbox:checked + .yd-ing-card .yd-ing-check { display:flex; }
+#ingredientSuggestions .ingredient-checkbox:focus-visible + .yd-ing-card { outline:3px solid #e8ad1c; outline-offset:3px; }
+#ingredientSuggestions .yd-ing-empty { grid-column:1/-1; text-align:center; color:#526e5b; padding:26px 10px; }
+#ingredientSuggestions .yd-ing-more-row { text-align:center; margin:17px 0 8px; }
+#ingredientSuggestions .yd-ing-more { border:1px solid #a5cbab; background:#f8fcf6; color:#1e6140; border-radius:999px; padding:10px 21px; font-weight:750; font-size:14px; }
+#ingredientSuggestions .yd-ing-more:hover { background:#e5f2e6; }
+#ingredientSuggestions .yd-ing-picked { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:7px; margin:8px 0 14px; }
+#ingredientSuggestions .yd-ing-picked-label { font-weight:700; color:#23533b; font-size:14px; }
+#ingredientSuggestions .yd-ing-picked-chip { padding:6px 10px; border-radius:999px; background:#e6f0e2; border:1px solid #bad5b8; color:#20553a; font-size:13px; font-weight:600; }
+#ingredientSuggestions .yd-ing-picked-chip span { font-size:16px; font-weight:800; margin-left:5px; }
+#ingredientSuggestions .yd-ing-clear { border:0; background:transparent; color:#9d4d21; font-size:13px; text-decoration:underline; cursor:pointer; }
+#ingredientSuggestions .selected-counter { color:#506e56; }
+@media(max-width:1100px){ #ingredientSuggestions .yd-ing-list {grid-template-columns:repeat(5,minmax(0,1fr));} }
+@media(max-width:850px){ #ingredientSuggestions .yd-ing-list {grid-template-columns:repeat(4,minmax(0,1fr));} }
+@media(max-width:620px){
+ #ingredientSuggestions .yd-ing-list {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+ #ingredientSuggestions .yd-ing-card {min-height:116px;padding:10px 4px;}
+ #ingredientSuggestions .yd-ing-photo {width:64px;height:64px;}
+ #ingredientSuggestions .yd-ing-name {font-size:12px;}
+ #ingredientSuggestions .yd-ing-toolbar {margin-top:11px;}
+ #ingredientSuggestions .yd-ing-visible-count {font-size:12px;}
+ #ingredientSuggestions .yd-ing-tab {font-size:12px;padding:8px 10px;gap:4px;}
+}
+@media(max-width:420px){ #ingredientSuggestions .yd-ing-list {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(prefers-reduced-motion:reduce){ #ingredientSuggestions .yd-ing-tab,#ingredientSuggestions .yd-ing-card {transition:none;} }

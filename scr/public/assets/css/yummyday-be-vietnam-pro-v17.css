@@ -1,0 +1,16 @@
+/* Be Vietnam Pro chung cho toan bo he thong YummyDay.
+   Tai qua Google Fonts khi co Internet; neu offline dung sans-serif fallback. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap');
+:root {--yd-font:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;}
+html body,
+html body button,html body input,html body select,html body textarea,
+html body a,html body label,html body p,html body span,
+html body h1,html body h2,html body h3,html body h4,
+html body small,html body strong,html body b,html body td,html body th,
+html body .nav-link,html body .navbar-brand,
+html body .btn,html body .form-control {
+ font-family:var(--yd-font)!important;
+}
+/* Khong ghi de bo font glyph Font Awesome / Bootstrap Icons */
+html body i.fa, html body i.fas,html body i.far,html body i.fab,
+html body [class^='fa-'],html body [class*=' fa-'] {font-family:'Font Awesome 6 Free','Font Awesome 5 Free',FontAwesome!important;}

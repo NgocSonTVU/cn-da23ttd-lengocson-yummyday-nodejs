@@ -1,0 +1,113 @@
+/* YummyDay V47 - Vegetarian recipes page. Namespaced: no global nav/footer changes. */
+:root { --ydveg-ink:#143f2b; --ydveg-green:#176b38; --ydveg-lime:#82bc27; --ydveg-soft:#f4f8ed; --ydveg-line:#e1eadb; --ydveg-muted:#697c6b; }
+.ydveg-page{max-width:1400px;margin:0 auto;padding:24px 22px 76px;color:var(--ydveg-ink)}
+.ydveg-page *{box-sizing:border-box}
+.ydveg-page{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.ydveg-page button,.ydveg-page input,.ydveg-page select{font:inherit}
+.ydveg-page button{cursor:pointer}
+.ydveg-page a:focus-visible,.ydveg-page button:focus-visible,.ydveg-page input:focus-visible,.ydveg-page select:focus-visible{outline:3px solid #76ac72;outline-offset:3px}
+/* Hero uses a cropped artwork from the approved V47 concept, not fake recipe records. */
+.ydveg-hero{position:relative;overflow:hidden;isolation:isolate;min-height:270px;padding:34px clamp(22px,4.4vw,65px);border-radius:28px;background:radial-gradient(circle at 30% 20%,#fcfff1,#ecf5db 56%,#d4edbb);box-shadow:0 12px 32px rgba(34,68,35,.09)}
+.ydveg-hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 4% 92%,#b7da9133,transparent 44%);pointer-events:none}
+.ydveg-hero-copy{position:relative;z-index:2;width:min(53%,650px);padding:3px 0}
+.ydveg-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#215d37;font-weight:800;letter-spacing:.025em;font-size:12px;background:#e0f1c0;border:1px solid #d4e8ab;border-radius:99px;padding:6px 14px}
+.ydveg-hero h1{font-size:clamp(31px,3.8vw,53px);font-weight:850;line-height:1.08;letter-spacing:-.04em;margin:14px 0 11px;color:#0c4d2b}
+.ydveg-hero h1 span{display:block;color:#23723b;font-weight:700;font-size:.75em;letter-spacing:-.025em;margin-top:7px}
+.ydveg-hero p{font-size:15px;color:#385846;line-height:1.6;margin:0;max-width:490px}
+.ydveg-hero-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ydveg-hero-points span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 12px;border-radius:99px;background:#fafff4e8;border:1px solid #dfead4;color:#285b39;font-size:12px;font-weight:750;box-shadow:0 2px 6px #2653270a}
+.ydveg-hero-points svg{width:17px;height:17px;stroke:#247a3e}
+.ydveg-hero-visual{position:absolute;z-index:1;right:0;top:0;bottom:0;width:55%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to right,transparent 0%,#000 21%,#000 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 21%,#000 100%)}
+.ydveg-hero-visual img{width:100%;height:100%;object-fit:cover;object-position:46% center;display:block}
+/* Scrollable category ribbon */
+.ydveg-tabs{margin:16px 0 22px;background:#f8fbf4;border:1px solid #edf1e6;border-radius:20px;padding:9px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#d0e4c5 transparent}
+.ydveg-tab{flex:0 0 auto;border:1px solid #e0eadc;background:white;color:#265b38;border-radius:999px;padding:10px 16px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:750;transition:background .18s,border-color .18s,box-shadow .18s}
+.ydveg-tab:hover{background:#eff8e9;border-color:#b7d6af}
+.ydveg-tab[aria-pressed="true"]{background:linear-gradient(100deg,#7caf22,#117b3a);border-color:#228947;color:#fff;box-shadow:0 4px 12px #246b332b}
+.ydveg-tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Content area */
+.ydveg-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin:21px 1px 15px}
+.ydveg-heading h2{margin:0;color:#154b2c;letter-spacing:-.035em;font-size:clamp(23px,2.2vw,31px);line-height:1.23;font-weight:820}
+.ydveg-heading h2:before{content:"";display:inline-block;vertical-align:middle;width:6px;height:27px;border-radius:8px;background:#2a9951;margin-right:11px}
+.ydveg-count{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;background:#e7f4de;border:1px solid #d8eccc;color:#236139;font-size:13px;font-weight:780;padding:7px 13px}
+.ydveg-layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:22px;align-items:start}
+.ydveg-sidebar{border:1px solid #e3eadf;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 7px 22px #2f563511}
+.ydveg-sidebar-title{padding:15px 17px;background:linear-gradient(100deg,#e8f5e0,#f5f9ed);font-weight:850;font-size:16px;display:flex;align-items:center;gap:8px;color:#235a35}
+.ydveg-filter-section{padding:15px 17px;border-bottom:1px solid #eaf0e7}
+.ydveg-filter-section h3{margin:0 0 12px;color:#284c30;font-weight:800;font-size:13px}
+.ydveg-options{display:grid;gap:9px}
+.ydveg-option{display:flex;align-items:center;gap:9px;font-size:13px;color:#415a43;line-height:1.38;cursor:pointer}
+.ydveg-option input{appearance:auto;accent-color:#188144;width:16px;height:16px;flex:0 0 16px;margin:0;cursor:pointer}
+.ydveg-filter-hint{display:block;font-size:11px;line-height:1.5;color:#859184;margin:10px 0 0}
+.ydveg-reset{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% - 34px);margin:16px 17px;border:1px solid #95cd7a;background:#f6fbed;color:#215d38;border-radius:999px;font-size:13px;font-weight:780;min-height:38px}
+.ydveg-reset:hover{background:#e7f4df}
+.ydveg-main{min-width:0}
+.ydveg-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ydveg-search{flex:1 1 290px;display:flex;align-items:center;gap:10px;border:1px solid #d4e2d3;border-radius:13px;background:#fff;padding:0 13px;min-height:44px;color:#477452;box-shadow:0 2px 7px #24432607}
+.ydveg-search svg{width:19px;height:19px;stroke:#448058;flex:0 0 auto}
+.ydveg-search input{flex:1;min-width:0;display:block;outline:none;border:0;box-shadow:none;background:transparent;font-size:14px;color:#1b422b;padding:11px 0}
+.ydveg-search input::placeholder{color:#89998d}
+.ydveg-tool-end{display:flex;align-items:center;gap:9px}
+.ydveg-sort{background:#fff;border:1px solid #d5e2d3;color:#355a40;border-radius:12px;min-height:44px;font-size:13px;padding:0 11px;max-width:195px}
+.ydveg-filter-toggle{display:none;background:#f4faee;border:1px solid #b9d6b4;color:#235e3a;border-radius:11px;font-size:13px;font-weight:780;padding:11px 13px;min-height:44px}
+.ydveg-sample-count{font-size:12px;color:#67796a;margin:0 0 13px;line-height:1.4}
+.ydveg-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.ydveg-card{min-width:0;border:1px solid #e4eae0;background:#fff;border-radius:17px;box-shadow:0 7px 19px #25482a15;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.ydveg-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #25482a26}
+.ydveg-photo{height:159px;background:#e3eddb;position:relative;overflow:hidden}
+.ydveg-photo-link{display:block;width:100%;height:100%}
+.ydveg-photo-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
+.ydveg-card:hover .ydveg-photo-link img{transform:scale(1.035)}
+.ydveg-photo-fallback{height:100%;display:grid;place-items:center;font-size:44px;background:linear-gradient(120deg,#ecf5e0,#d5edc1)}
+.ydveg-card-tag{pointer-events:none;position:absolute;top:10px;left:10px;border-radius:999px;background:#168144;color:white;font-size:11px;font-weight:760;padding:6px 10px;box-shadow:0 3px 10px #15412a32;max-width:calc(100% - 72px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ydveg-photo .yd-fav-btn.yd-fav-on-photo{right:10px;top:10px;width:37px;height:37px;min-width:37px;font-size:24px;padding:0;color:#d13b52;background:white;border:1px solid #fff;box-shadow:0 4px 13px #0c37283c}
+.ydveg-photo .yd-fav-btn.yd-fav-on-photo.is-saved{background:#fff0f3;border-color:#ffd3db}
+.ydveg-card-content{padding:11px 13px 13px;display:flex;flex-direction:column;gap:10px;flex:1}
+.ydveg-card h3{margin:0;font-size:14px;line-height:1.38;font-weight:800;color:#173d28;min-height:39px;overflow-wrap:anywhere}
+.ydveg-card h3 a:hover{color:#22804b;text-decoration:underline;text-underline-offset:3px}
+.ydveg-card-desc{font-size:12px;color:#697a6a;line-height:1.42;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ydveg-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 9px;color:#4f6854;font-size:12px;margin-top:auto;line-height:1.38}
+.ydveg-meta span{display:inline-flex;align-items:center;gap:5px}
+.ydveg-meta svg{width:15px;height:15px;stroke:#3c9862;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ydveg-meta i{width:1px;height:14px;background:#d8e5d8}
+.ydveg-empty{grid-column:1/-1;padding:52px 28px;text-align:center;background:#fff;border:1px dashed #cddfc7;border-radius:19px;color:#5a745d}
+.ydveg-empty strong{display:block;color:#265b39;font-size:18px;margin-bottom:7px}
+.ydveg-empty p{font-size:13px;margin:0 0 13px}
+.ydveg-empty button{border-radius:99px;background:#207c43;color:white;border:0;padding:9px 16px;font-weight:750}
+.ydveg-pagination[hidden]{display:none}
+.ydveg-pagination{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:22px;flex-wrap:wrap}
+.ydveg-pagination button{min-width:38px;height:38px;border:1px solid #e3eadd;background:#fff;color:#315942;border-radius:11px;font-weight:760;padding:0 11px}
+.ydveg-pagination button:hover:not(:disabled){border-color:#78af70;background:#f2faed}
+.ydveg-pagination button[aria-current="page"]{background:#1d8543;color:#fff;border-color:#1d8543}
+.ydveg-pagination button:disabled{opacity:.45;cursor:default}
+/* At smaller desktop widths, adapt grid instead of shrinking the global navigation. */
+@media(max-width:1290px){.ydveg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.ydveg-photo{height:180px}}
+@media(max-width:1000px){.ydveg-layout{grid-template-columns:minmax(0,1fr)}.ydveg-sidebar{display:none}.ydveg-sidebar.is-open{display:block;grid-row:1}.ydveg-filter-toggle{display:inline-flex;align-items:center}.ydveg-filter-section{padding:14px 18px}.ydveg-options{grid-template-columns:repeat(3,minmax(0,1fr))}.ydveg-hero-copy{width:58%}.ydveg-hero-visual{width:53%}}
+@media(max-width:760px){.ydveg-page{padding:18px 14px 56px}.ydveg-hero{min-height:260px;border-radius:23px;padding:23px 24px}.ydveg-hero-copy{width:65%}.ydveg-hero h1{font-size:34px}.ydveg-hero p{font-size:13px}.ydveg-hero-visual{width:50%;opacity:.82}.ydveg-hero-points{gap:5px}.ydveg-hero-points span{padding:5px 9px;font-size:11px}.ydveg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ydveg-photo{height:175px}.ydveg-tabs{margin:12px 0 16px}.ydveg-heading{margin-top:17px}}
+@media(max-width:540px){
+.ydveg-page{padding:12px 12px 40px}
+.ydveg-hero{min-height:392px;padding:18px 18px 172px;border-radius:20px}
+.ydveg-hero-copy{width:100%}
+.ydveg-hero h1{font-size:clamp(27px,7vw,35px);max-width:100%;margin:10px 0 8px}
+.ydveg-hero h1 span{font-size:.78em;max-width:100%}
+.ydveg-eyebrow{font-size:10px}
+.ydveg-hero p{max-width:100%;font-size:12px;line-height:1.45}
+.ydveg-hero-visual{opacity:1;width:100%;height:44%;top:auto;bottom:0;mask-image:linear-gradient(to bottom,transparent 0%,#000 18%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%)}
+.ydveg-hero-visual img{object-position:center center}
+.ydveg-hero-points{position:relative;z-index:3;gap:5px;margin-top:12px;max-width:100%}
+.ydveg-hero-points span{font-size:10px;padding:5px 8px}
+.ydveg-hero-points span:last-child{display:none}
+.ydveg-heading h2{font-size:21px}.ydveg-heading h2:before{height:20px}
+.ydveg-tab{padding:8px 12px;font-size:12px}
+.ydveg-tools{gap:8px}.ydveg-search{flex-basis:100%;min-height:43px}
+.ydveg-tool-end{width:100%;justify-content:space-between}.ydveg-sort{flex:1;max-width:none}
+.ydveg-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ydveg-photo{height:132px}.ydveg-card{border-radius:12px}.ydveg-card-content{padding:9px 10px 11px}
+.ydveg-card h3{font-size:12.5px;min-height:34px}.ydveg-card-desc{display:none}
+.ydveg-meta{font-size:11px;gap:3px 5px}.ydveg-meta i{height:11px}
+.ydveg-card-tag{font-size:10px;top:7px;left:7px;padding:4px 8px}
+.ydveg-photo .yd-fav-btn.yd-fav-on-photo{right:7px;top:7px;width:33px;height:33px;min-width:33px;font-size:20px}
+.ydveg-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.ydveg-hero{min-height:410px;padding-bottom:165px}.ydveg-cards{grid-template-columns:1fr}.ydveg-photo{height:195px}.ydveg-card-desc{display:-webkit-box}}
+@media(prefers-reduced-motion:reduce){.ydveg-page *{transition:none!important;scroll-behavior:auto!important}}

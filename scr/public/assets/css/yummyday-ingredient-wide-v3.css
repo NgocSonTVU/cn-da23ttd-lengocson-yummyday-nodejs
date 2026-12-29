@@ -1,0 +1,68 @@
+/* YUMMYDAY_INGREDIENT_WIDE_CATEGORIES_V3
+   Cho khu chon nguyen lieu rong gan sat hai mep, giu tone xanh rung - kem.
+   Giữ nguyên logic chọn nguyên liệu, API và dữ liệu MySQL.
+*/
+body.page-home section#ingredientSuggestions.modern-ingredients.container {
+  width: calc(100% - 36px) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 20px 0 32px !important;
+}
+body.page-home #ingredientSuggestions .modern-ingredients-inner {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 32px clamp(18px, 2.2vw, 38px) 30px !important;
+}
+body.page-home #ingredientSuggestions .yd-ing-catalog {
+  width: 100% !important;
+  max-width: none !important;
+  grid-template-columns: minmax(230px, 267px) minmax(0, 1fr) !important;
+  column-gap: 24px !important;
+}
+/* CSS dự phòng khi dữ liệu cũ vô tình trả lại nút Tất cả. */
+body.page-home #ingredientSuggestions .yd-ing-categories [data-ing-group="all"] { display:none !important; }
+/* Thẻ đủ gọn khi cửa sổ rộng; không để các ô quá to, thưa. */
+@media (min-width: 1600px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns: repeat(6, minmax(0,1fr)) !important;
+    gap: 15px !important;
+  }
+}
+@media (min-width: 1300px) and (max-width:1599.98px) {
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  }
+}
+@media (min-width: 991px) and (max-width:1299.98px) {
+  body.page-home #ingredientSuggestions .yd-ing-catalog {
+    grid-template-columns: minmax(210px,240px) minmax(0,1fr) !important;
+    column-gap: 16px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-list {
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  }
+}
+@media (max-width:990px) {
+  body.page-home section#ingredientSuggestions.modern-ingredients.container {
+    width:calc(100% - 22px) !important;
+    padding:14px 0 26px !important;
+  }
+  body.page-home #ingredientSuggestions .modern-ingredients-inner {
+    padding:24px 16px !important;
+  }
+  body.page-home #ingredientSuggestions .yd-ing-catalog {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-areas:"toolbar" "sidebar" "cards" "more" "picked" !important;
+  }
+}
+@media (max-width:575.98px) {
+  body.page-home section#ingredientSuggestions.modern-ingredients.container {
+    width:calc(100% - 16px) !important;
+    padding:10px 0 20px !important;
+  }
+  body.page-home #ingredientSuggestions .modern-ingredients-inner {
+    border-radius:18px !important;
+    padding:20px 12px !important;
+  }
+}

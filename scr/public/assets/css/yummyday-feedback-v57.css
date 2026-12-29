@@ -1,0 +1,38 @@
+/* YummyDay V57 - website feedback collected from Liên hệ (not recipe reviews). */
+.ydw-feedback,.ydw-feedback *{box-sizing:border-box}
+.ydw-feedback{position:relative;z-index:1;overflow:hidden;background:linear-gradient(145deg,#f8fbf5 0%,#f2f8ee 55%,#f9fbf6 100%);padding:70px 0 76px;color:#13472e}
+.ydw-feedback::before,.ydw-feedback::after{content:"";position:absolute;width:360px;height:260px;border-radius:50%;background:#e5f1dd;opacity:.55;filter:blur(50px);pointer-events:none}
+.ydw-feedback::before{left:-150px;bottom:-160px}.ydw-feedback::after{right:-160px;top:-155px}
+.ydw-feedback-inner{position:relative;z-index:1;max-width:1440px;padding:0 clamp(18px,5.8vw,88px);margin:auto}
+.ydw-head{display:flex;gap:28px;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.ydw-heading{min-width:0}.ydw-eyebrow{display:block;letter-spacing:.12em;color:#2f8550;font-size:12px;font-weight:850;margin-bottom:9px}
+.ydw-heading h2{margin:0 0 10px;color:#0b4e30;font-family:inherit;font-size:clamp(26px,2.8vw,38px);line-height:1.2;letter-spacing:-.035em;font-weight:900}
+.ydw-star-outline{display:inline-block;color:#28964a;font-weight:400;margin-right:8px}
+.ydw-heading p{margin:0;color:#496757;font-size:clamp(14px,1.3vw,16px);line-height:1.65}
+.ydw-rating-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 23px;border-radius:18px;background:#e7f4df;border:1px solid #cce4c5;box-shadow:0 9px 28px rgba(31,92,46,.06)}
+.ydw-rating-summary[hidden]{display:none!important}.ydw-rating-number{font-size:32px;font-weight:900;line-height:1;color:#0f5132}
+.ydw-rating-stars{--rating-fill:100%;background:linear-gradient(90deg,#e7a011 var(--rating-fill),#c8d5c5 var(--rating-fill));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:1px;font-size:22px}.ydw-rating-count{font-size:14px;color:#26553b;font-weight:800;border-left:1px solid #bcd4b5;padding-left:12px}
+.ydw-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.ydw-card{border:1px solid #e0e9dc;border-radius:19px;padding:19px 18px 20px;background:#fff;box-shadow:0 8px 26px rgba(28,76,47,.075);min-width:0;display:flex;flex-direction:column;gap:12px;transition:transform .18s ease,box-shadow .18s ease}
+.ydw-card:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(28,76,47,.12)}
+.ydw-card-head{display:flex;align-items:center;gap:10px;min-width:0}
+.ydw-avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c4e8b9,#e8f4dd);color:#0e6334;border:1px solid #b6dbb4;font-weight:900;font-size:19px}
+.ydw-card-name{font-weight:850;color:#113f2a;overflow-wrap:anywhere;line-height:1.35}.ydw-card-date{display:block;font-size:11px;color:#728477;margin-top:3px}
+.ydw-card-stars{color:#e4a00f;font-size:20px;letter-spacing:2px;line-height:1;white-space:nowrap}
+.ydw-card-comment{margin:0;color:#324a3a;line-height:1.65;font-size:14px;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.ydw-empty{grid-column:1/-1;text-align:center;padding:24px 18px;border-radius:15px;border:1px dashed #cbdac6;color:#687a6c;background:#ffffffb3;margin:0}
+.ydw-actions{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin-top:26px}
+.ydw-more,.ydw-leave{font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:100px;padding:12px 22px;font-size:14px;font-weight:850;min-height:44px;cursor:pointer}
+.ydw-more{border:1px solid #18663e;background:linear-gradient(115deg,#27854b,#0c6038);color:#fff;box-shadow:0 8px 19px rgba(20,79,44,.13)}
+.ydw-more[hidden]{display:none!important}.ydw-leave{border:1px solid #bedcc6;background:#fff;color:#1b6e3b}
+.ydw-more:hover{filter:brightness(1.06)}.ydw-leave:hover{background:#eaf4e7;color:#125832}
+.ydw-more:focus-visible,.ydw-leave:focus-visible{outline:3px solid #75b98c;outline-offset:3px}
+.ydc-public-consent{display:flex!important;align-items:flex-start;gap:11px;padding:12px 14px;border:1px solid #d6e7d2;border-radius:12px;background:#f4f9f1;font-size:13px;line-height:1.55;font-weight:500!important;color:#315a40;margin-bottom:13px;cursor:pointer}
+.ydc-public-consent input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#227743}.ydc-public-consent strong{font-weight:850}
+#ydcaPanel .ydca-public-status{display:block;font-size:12px;color:#715827;margin:9px 0 8px;font-weight:800}
+#ydcaPanel .ydca-public-status.published{color:#1b7740}#ydcaPanel .ydca-public-status.private{color:#768579}
+#ydcaPanel .ydca-publish-action{display:inline-block;border:1px solid #a5d2b3;border-radius:10px;background:#e9f7ed;color:#175934;font-size:13px;font-weight:850;padding:8px 13px;margin:3px 0 8px}
+#ydcaPanel .ydca-publish-action:hover{background:#dbefe1}#ydcaPanel .ydca-publish-error{display:block;color:#a63737;font-size:12px}
+@media(max-width:1120px){.ydw-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.ydw-feedback{padding:46px 0 52px}.ydw-cards{grid-template-columns:1fr}.ydw-card{padding:17px}.ydw-rating-summary{padding:14px 16px}.ydw-rating-stars{font-size:18px}.ydw-feedback-inner{padding:0 17px}.ydw-head{gap:18px}.ydw-actions{align-items:stretch;flex-direction:column}.ydw-actions a,.ydw-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.ydw-card{transition:none}.ydw-card:hover{transform:none}}

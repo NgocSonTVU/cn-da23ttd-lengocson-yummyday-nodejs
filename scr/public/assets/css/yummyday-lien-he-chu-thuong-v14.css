@@ -1,0 +1,30 @@
+/* V14: chữ thường, nét mảnh cho trường nhập và hành động ở trang Liên hệ.
+   Chỉ áp dụng ở trang này, không thay kiểu chữ tiêu đề, ngôi sao hoặc các trang khác. */
+#ydcRatingForm .ydc-rating-details label,
+#ydcRatingForm .ydc-rating-row > span,
+#ydcRatingForm label.ydc-rating-comment,
+#ydcContactForm .ydc-fields label,
+.ydc-chat-bottom #ydcRefreshChat {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+#ydcRatingForm .ydc-rating-details label,
+#ydcRatingForm .ydc-rating-row > span,
+#ydcRatingForm label.ydc-rating-comment,
+#ydcContactForm .ydc-fields label {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+.ydc-chat-bottom #ydcRefreshChat {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  #ydcRatingForm .ydc-rating-details label,
+  #ydcRatingForm .ydc-rating-row > span,
+  #ydcRatingForm label.ydc-rating-comment,
+  #ydcContactForm .ydc-fields label {font-size: 14px !important;}
+}

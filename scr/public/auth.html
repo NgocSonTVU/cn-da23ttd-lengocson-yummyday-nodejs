@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Đăng nhập hoặc đăng ký YummyDay bằng email OTP để khám phá món ăn phù hợp nguyên liệu bạn có.">
+<title>Đăng nhập & Đăng ký | YummyDay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/yummyday-auth-v38.css?v=44">
+<script defer src="/assets/js/yummyday-auth-v38.js?v=44"></script>
+</head>
+<body>
+<main class="auth-layout">
+  <aside class="story-panel" id="storyPanel" aria-label="Khám phá YummyDay">
+    <img id="storyPhoto" class="story-photo" src="/images/hero-01-com-gia-dinh.webp" alt="Bữa cơm Việt ấm cúng với nhiều món ăn" loading="eager">
+    <div class="photo-shade"></div>
+    <div class="story-top">
+      <a class="back-home" href="/index.html"><span aria-hidden="true">←</span> Về trang chủ</a>
+      <span class="brand-mini">Yummy<span>Day</span></span>
+    </div>
+    <div class="story-copy">
+      <span class="eyebrow"><span class="leaf-mark">✦</span> ẨM THỰC KẾT NỐI YÊU THƯƠNG</span>
+      <h1 id="storyHeading">Món ngon bắt đầu từ <em>những gì bạn có.</em></h1>
+      <p id="storyDescription">Biến những nguyên liệu quen thuộc thành bữa ăn đáng nhớ. Khám phá công thức, lưu món yêu thích và chia sẻ đánh giá cùng cộng đồng YummyDay.</p>
+      <div class="feature-row">
+        <span>✓ Gợi ý theo nguyên liệu</span>
+        <span>✓ Công thức dễ làm</span>
+        <span>✓ Đánh giá món ăn</span>
+      </div>
+    </div>
+    <div class="story-footer"><span>Know · Love · Share</span><span>Mỗi ngày một món ngon</span></div>
+  </aside>
+  <section class="form-panel">
+    <div class="form-top"><a class="mobile-back" href="/index.html">← Trang chủ</a></div>
+    <div class="auth-card" id="authCard">
+      <a href="/index.html" class="auth-brand" aria-label="YummyDay – Trang chủ">Yummy<span>Day</span></a>
+      <h2 id="authHeading">Chào mừng bạn trở lại!</h2>
+      <p class="auth-lead" id="authLead">Đăng nhập để xem công thức và lưu món yêu thích.</p>
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Đăng nhập và đăng ký">
+        <button type="button" id="tabLogin" class="active" role="tab" aria-selected="true" aria-controls="loginForm">Đăng nhập</button>
+        <button type="button" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerForm">Đăng ký</button>
+      </div>
+      <div class="auth-feedback" id="authFeedback" role="status" aria-live="polite" hidden></div>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <label for="logUsername">Số điện thoại, email hoặc tên đăng nhập</label>
+        <div class="field-wrap"><span class="field-icon" aria-hidden="true">☎</span><input id="logUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="190" placeholder="Nhập số điện thoại hoặc email" required></div>
+        <div class="label-line"><label for="logPass">Mật khẩu</label></div>
+        <div class="pass-wrap"><span class="field-icon" aria-hidden="true">♢</span><input id="logPass" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu của bạn" required><button class="pass-eye" type="button" data-toggle-pass="logPass" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <!-- YUMMYDAY_FORGOT_PASSWORD_V44: nho gon nhu trang dang nhap thuc te -->
+        <div class="forgot-link-row"><button type="button" id="btnForgotOpen" class="forgot-link">Quên mật khẩu?</button></div>
+        <button class="btn-submit" type="submit" id="btnLogin">Đăng nhập <span aria-hidden="true">→</span></button>
+
+<p class="help-line">Chưa có tài khoản? <button type="button" class="text-link" id="registerShortcut" onclick="document.getElementById('tabRegister').click()">Đăng ký miễn phí</button></p>
+      </form>
+      <form id="registerForm" autocomplete="on" novalidate hidden>
+        <div class="hint-card"><span aria-hidden="true">✉</span><span>Đăng ký bằng email. Chúng mình sẽ gửi mã OTP 6 số để xác minh tài khoản.</span></div>
+        <label for="regName">Tên hiển thị</label>
+        <input id="regName" name="full_name" type="text" autocomplete="name" minlength="2" maxlength="100" placeholder="Tên mọi người sẽ thấy trên YummyDay" required>
+        <label for="regPhone">Số điện thoại <small>· dùng để đăng nhập</small></label>
+        <input id="regPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ví dụ: 0912 345 678" required>
+        <label for="regEmail">Email nhận mã xác minh</label>
+        <input id="regEmail" name="email" type="email" autocomplete="email" maxlength="190" placeholder="tenban@gmail.com" required>
+        <select id="regChannel" aria-label="Phương thức xác minh" hidden><option value="email" selected>Email</option></select>
+        <label for="regPass">Mật khẩu</label>
+        <div class="pass-wrap"><span class="field-icon" aria-hidden="true">♢</span><input id="regPass" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Tạo mật khẩu an toàn" aria-describedby="passHint" required><button class="pass-eye" type="button" data-toggle-pass="regPass" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <p class="pass-hint" id="passHint">Ít nhất 8 ký tự; nên kết hợp chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+        <label for="regConfirm">Xác nhận mật khẩu</label>
+        <div class="pass-wrap"><span class="field-icon" aria-hidden="true">♢</span><input id="regConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Nhập lại mật khẩu" required><button class="pass-eye" type="button" data-toggle-pass="regConfirm" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <button class="btn-submit" type="submit" id="btnRegister">Gửi mã xác minh (OTP) <span aria-hidden="true">→</span></button>
+        <p class="help-line">Đã có tài khoản? <button type="button" class="text-link" onclick="document.getElementById('tabLogin').click()">Đăng nhập</button></p>
+      </form>
+      <form id="verifyForm" autocomplete="off" hidden>
+        <button id="btnBackVerify" class="verify-back" type="button">← Quay lại đăng ký</button>
+        <div class="verify-emblem" aria-hidden="true">✉</div>
+        <p id="verifyDescription" class="verify-desc">Mã xác minh đã được gửi đến email của bạn. Có hiệu lực trong 10 phút.</p>
+        <label id="otpLabel">Mã xác minh 6 chữ số</label>
+        <input id="otpCode" type="hidden" value="">
+        <div class="otp-boxes" role="group" aria-labelledby="otpLabel">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="Chữ số OTP thứ 1" data-otp="0">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 2" data-otp="1">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 3" data-otp="2">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 4" data-otp="3">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 5" data-otp="4">
+          <input class="otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 6" data-otp="5">
+        </div>
+        <button class="btn-submit" id="btnVerify" type="submit">Xác minh & hoàn tất đăng ký <span aria-hidden="true">→</span></button>
+        <div class="resend-line">Chưa nhận được email? <button id="btnResend" class="text-link" type="button">Gửi lại OTP</button><span id="resendTimer" aria-live="polite"></span></div>
+        <p class="resend-tip">Bạn hãy kiểm tra cả thư mục Spam / Thư rác.</p>
+      </form>
+      <!-- YUMMYDAY_FORGOT_PASSWORD_V44_BEGIN -->
+      <form id="forgotRequestForm" autocomplete="on" hidden>
+        <button type="button" class="verify-back" id="btnForgotBackLogin">← Quay lại đăng nhập</button>
+        <div class="forgot-emblem" aria-hidden="true">✉</div>
+        <p class="forgot-intro">Nhập email đã đăng ký YummyDay để nhận mã OTP gồm 6 chữ số. Bạn không cần nhớ mật khẩu cũ.</p>
+        <label for="forgotEmail">Email tài khoản của bạn</label>
+        <div class="field-wrap"><span class="field-icon" aria-hidden="true">✉</span><input id="forgotEmail" name="email" type="email" autocomplete="email" maxlength="190" inputmode="email" placeholder="Ví dụ: tenban@gmail.com" required></div>
+        <button type="submit" class="btn-submit" id="btnForgotSend">Gửi mã xác minh (OTP) <span aria-hidden="true">→</span></button>
+        <p class="resend-tip">Mã có hiệu lực 10 phút. Không chia sẻ mã OTP cho người khác.</p>
+      </form>
+      <form id="forgotVerifyForm" autocomplete="off" hidden>
+        <button type="button" class="verify-back" id="btnForgotBackEmail">← Đổi email nhận mã</button>
+        <div class="forgot-emblem" aria-hidden="true">✉</div>
+        <p class="forgot-intro" id="forgotVerifyDesc">Nếu email đã được đăng ký, hãy kiểm tra hộp thư và thư mục Spam để nhận mã OTP.</p>
+        <label id="forgotOtpLabel">Mã xác minh 6 chữ số</label>
+        <input id="forgotOtpCode" type="hidden" value="">
+        <div class="otp-boxes" role="group" aria-labelledby="forgotOtpLabel">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-label="Chữ số OTP thứ 1">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 2">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 3">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 4">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 5">
+          <input class="otp-digit forgot-otp-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="Chữ số OTP thứ 6">
+        </div>
+        <button type="submit" class="btn-submit" id="btnForgotVerify">Xác minh mã OTP <span aria-hidden="true">→</span></button>
+        <div class="resend-line">Chưa nhận được mã? <button id="btnForgotResend" class="text-link" type="button">Gửi lại mã</button><span id="forgotResendTimer" aria-live="polite"></span></div>
+        <p class="resend-tip">Mã chỉ dùng được một lần. Kiểm tra cả thư mục Spam / Thư rác.</p>
+      </form>
+      <form id="forgotResetForm" autocomplete="off" hidden>
+        <button type="button" class="verify-back" id="btnForgotBackStart">← Bắt đầu lại</button>
+        <div class="forgot-emblem done" aria-hidden="true">✓</div>
+        <p class="forgot-intro">Email đã được xác minh. Hãy tạo mật khẩu mới để bảo vệ tài khoản của bạn.</p>
+        <label for="forgotNewPass">Mật khẩu mới</label>
+        <div class="pass-wrap"><span class="field-icon" aria-hidden="true">♢</span><input id="forgotNewPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Nhập mật khẩu mới" required><button type="button" class="pass-eye" data-toggle-pass="forgotNewPass" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <p class="pass-hint">Ít nhất 8 ký tự, tối đa 72 byte; nên có chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+        <label for="forgotConfirmPass">Nhập lại mật khẩu mới</label>
+        <div class="pass-wrap"><span class="field-icon" aria-hidden="true">♢</span><input id="forgotConfirmPass" type="password" autocomplete="new-password" minlength="8" maxlength="72" placeholder="Xác nhận mật khẩu mới" required><button type="button" class="pass-eye" data-toggle-pass="forgotConfirmPass" aria-label="Hiện mật khẩu">Hiện</button></div>
+        <button type="submit" class="btn-submit" id="btnForgotUpdate">Cập nhật mật khẩu <span aria-hidden="true">→</span></button>
+        <p class="resend-tip">Sau khi cập nhật, bạn sẽ quay về trang đăng nhập và tự nhập mật khẩu mới.</p>
+      </form>
+      <!-- YUMMYDAY_FORGOT_PASSWORD_V44_END -->
+      <p class="auth-foot">Bằng việc tiếp tục, bạn đồng ý với quy định sử dụng và bảo mật thông tin của YummyDay.</p>
+    </div>
+    <div class="form-bottom">Được tạo nên để mỗi bữa ăn thêm trọn vẹn <span aria-hidden="true">♥</span></div>
+  </section>
+</main>
+</body>
+</html>

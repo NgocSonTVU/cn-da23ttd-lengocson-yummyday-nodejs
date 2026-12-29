@@ -1,0 +1,75 @@
+/* YummyDay Admin V17: thiet ke trang quan tri YummyDay, phong cach sidebar trang */
+body.page-admin.yummyday-forest {--yd17-bg:#f4f8f4;--yd17-border:#e0ebe2;--yd17-ink:#173e2a;--yd17-muted:#718578;--yd17-strong:#17623c;background:var(--yd17-bg)!important;color:var(--yd17-ink)!important;}
+body.page-admin .app{min-height:100vh;align-items:stretch}
+body.page-admin.yummyday-forest .sidebar{position:sticky;top:0;align-self:flex-start;width:258px;min-height:100vh;max-height:100vh;overflow-y:auto;flex:0 0 258px;background:#fff!important;color:#234c36!important;border-right:1px solid #e5eee5!important;padding:20px 13px!important;box-shadow:7px 0 30px #12361d09;gap:2px;display:flex;flex-direction:column}
+body.page-admin.yummyday-forest .sidebar .logo{font-size:26px!important;color:#12432b!important;letter-spacing:-.8px;white-space:nowrap;margin:6px 13px 15px!important;font-weight:900}
+body.page-admin.yummyday-forest .sidebar .logo span{color:#73a92d!important}
+body.page-admin .sidebar .logo small{display:block;font-size:9px;letter-spacing:2.1px;font-weight:700;color:#90a395;margin-top:3px}
+body.page-admin .yd-v17-nav-title{font-size:10px;color:#9aaa9d;font-weight:800;letter-spacing:1.05px;margin:19px 13px 9px}
+body.page-admin.yummyday-forest .sidebar .yd-nav-home{justify-content:flex-start!important;background:#f5faf4!important;border:1px solid #e3efe4!important;box-shadow:none!important;color:#35604b!important;font-size:13px!important;margin:0 3px 7px!important;min-height:42px!important}
+body.page-admin.yummyday-forest .navbtn{display:flex;align-items:center;gap:10px;min-height:45px;font-size:13.2px!important;font-weight:700!important;padding:11px 12px!important;margin:2px 0!important;border-radius:11px!important;line-height:1.45;color:#466955!important;background:transparent!important;box-shadow:none!important;white-space:normal}
+body.page-admin.yummyday-forest .navbtn span{flex:1;text-align:left}
+body.page-admin.yummyday-forest .navbtn.active{color:#155f35!important;background:#e6f7e1!important;box-shadow:inset 3px 0 #348a52!important}
+body.page-admin.yummyday-forest .navbtn:hover{background:#f0f7ed!important;color:#1a6639!important;transform:none!important}
+body.page-admin .yd-v17-side-foot{font-size:11px;color:#a1b0a6;text-align:center;line-height:1.65;border-top:1px solid #edf3ed;padding:16px 6px 3px;margin-top:auto}
+body.page-admin.yummyday-forest main{min-width:0;flex:1}
+body.page-admin.yummyday-forest .top{min-height:78px!important;background:#fff!important;border-bottom:1px solid var(--yd17-border)!important;padding:14px 30px!important;box-shadow:0 3px 20px #143b1c07}
+body.page-admin.yummyday-forest .top>strong{font-size:17px!important;color:var(--yd17-ink)!important}
+body.page-admin.yummyday-forest .content{max-width:1740px!important;padding:27px 31px 65px!important;margin:0 auto}
+body.page-admin.yummyday-forest .head{margin-bottom:19px}
+body.page-admin.yummyday-forest .head h1{font-size:25px!important;font-weight:850!important;color:var(--yd17-ink)!important;margin:4px 0 0!important}
+body.page-admin.yummyday-forest .head p{font-size:13px;color:var(--yd17-muted);margin-top:5px}
+body.page-admin.yummyday-forest .card,body.page-admin.yummyday-forest .stat,
+body.page-admin.yummyday-forest .ydp-card{background:#fff!important;border:1px solid var(--yd17-border)!important;box-shadow:0 8px 22px #14341e0a!important;border-radius:16px!important}
+body.page-admin.yummyday-forest .stat{border-top:1px solid var(--yd17-border)!important;min-height:121px;padding:20px!important;background:linear-gradient(125deg,#fff,#f8fff8)!important}
+body.page-admin.yummyday-forest .stat small{font-size:13px;font-weight:750;color:#4d795d}
+body.page-admin.yummyday-forest .stat strong{font-weight:850;font-size:34px;color:#145735}
+body.page-admin.yummyday-forest .btn.primary{background:linear-gradient(120deg,#1b7147,#248f49)!important;border-color:#1b7147!important;color:white!important;border-radius:11px}
+body.page-admin.yummyday-forest .btn{border-radius:10px}
+body.page-admin.yummyday-forest th{background:#f5faf5!important;color:#58725f!important;font-size:12px!important;text-transform:uppercase;letter-spacing:.3px}
+body.page-admin.yummyday-forest td{font-size:13px!important;color:#355441}
+body.page-admin.yummyday-forest td,body.page-admin.yummyday-forest th{padding:13px 12px!important;border-bottom:1px solid #ebf1eb!important}
+body.page-admin.yummyday-forest tr:hover td{background:#fcfffc}
+body.page-admin.yummyday-forest .photo,body.page-admin.yummyday-forest .thumb{width:55px;height:55px;border-radius:11px;background:#f0f8ef}
+body.page-admin.yummyday-forest .tools{gap:14px;padding:4px 0 9px}
+body.page-admin.yummyday-forest .input,body.page-admin.yummyday-forest select{border-color:#d9e6da!important;border-radius:10px!important;font-size:13px!important}
+body.page-admin.yummyday-forest .actions .btn{padding:7px 11px!important;background:#eef4ff;color:#386aba;border:1px solid #dce8fe}
+body.page-admin.yummyday-forest .actions .btn.danger{background:#fff0f0;color:#c04d4d;border-color:#ffe2e2}
+body.page-admin.yummyday-forest .ydp-sect{margin-top:19px}
+body.page-admin.yummyday-forest .ydp-groupsum{margin-top:18px}
+body.page-admin .yd-v17-breadcrumb{font-size:12px;font-weight:700;color:#76a083}
+body.page-admin .yd-v17-cms-view .card{margin-bottom:18px}
+body.page-admin .yd-v17-cms-view .head{margin-bottom:20px}
+body.page-admin .yd-v17-cms-view[hidden]{display:none!important}
+body.page-admin .yd-v17-form{max-width:1040px;padding:27px!important}
+body.page-admin .yd-v17-form .field{margin-bottom:20px}
+body.page-admin .yd-v17-form label{font-size:13px;color:#24533b}
+body.page-admin .yd-v17-form textarea{line-height:1.85;min-height:260px;resize:vertical}
+body.page-admin .yd-v17-filter{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:750;color:#45634e}
+body.page-admin .yd-v17-filter select{min-width:180px}
+body.page-admin .yd-v17-banner-thumb{display:block;width:105px;height:64px;object-fit:cover;border-radius:9px;border:1px solid #e1e9de;background:#eff5ed}
+body.page-admin .yd-v17-preview{display:block;max-width:420px;width:100%;height:180px;object-fit:cover;border-radius:12px;border:1px solid #e1e9de}
+body.page-admin .yd-v17-preview[hidden]{display:none!important}
+body.page-admin .yd-v17-pill{display:inline-flex;border-radius:20px;padding:4px 9px;background:#edf7eb;color:#276d41;font-weight:750;font-size:11px}
+body.page-admin .yd-v17-switch{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;font-weight:700;color:#38704b;cursor:pointer}
+body.page-admin .yd-v17-switch input{appearance:none;width:38px;height:22px;border-radius:22px;border:1px solid #ccd7cc;background:#cdd6cb;position:relative;cursor:pointer;flex:none;transition:background .15s}
+body.page-admin .yd-v17-switch input:before{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002;transition:transform .15s}
+body.page-admin .yd-v17-switch input:checked{background:#22844d;border-color:#22844d}
+body.page-admin .yd-v17-switch input:checked:before{transform:translateX(16px)}
+body.page-admin .yd-v17-switch input:focus-visible{outline:2px solid #40945a;outline-offset:3px}
+body.page-admin .yd-v17-switch .yd-v17-switch-label{font-size:12px}
+body.page-admin .yd-v17-switch input:not(:checked)+.yd-v17-switch-label{color:#8b9990}
+body.page-admin .yd-v17-banner-dialog{max-width:750px}
+body.page-admin .yd-v17-banner-dialog .modal-head{background:#f5faf5}
+body.page-admin .yd-v17-banner-dialog .field label{font-size:13px}
+body.page-admin .yd-v17-action-buttons{display:flex;gap:6px;flex-wrap:nowrap}
+body.page-admin .yd-v17-action-buttons .btn{font-size:12px;padding:7px 9px}
+body.page-admin .yd-v17-action-buttons .yd-v17-delete{color:#b84b4b;border-color:#f4dddd;background:#fff5f5}
+body.page-admin #yd-v17-recent{margin-top:19px}
+body.page-admin #yd-v17-recent ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+body.page-admin #yd-v17-recent li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf2ed;padding:7px 0;color:#376248;font-size:13px}
+@media(max-width:990px){body.page-admin.yummyday-forest .sidebar{width:224px;flex-basis:224px}body.page-admin.yummyday-forest .content{padding:20px 17px 35px!important}}
+@media(max-width:700px){body.page-admin.yummyday-forest .app{display:block}body.page-admin.yummyday-forest .sidebar{width:100%!important;max-height:none;min-height:0!important;position:relative;flex-direction:row;overflow-x:auto;gap:5px;padding:8px!important;border-bottom:1px solid var(--yd17-border)!important}body.page-admin.yummyday-forest .sidebar .yd-v17-nav-title,body.page-admin .yd-v17-side-foot{display:none!important}body.page-admin.yummyday-forest .sidebar .logo{font-size:17px!important;margin:9px!important}body.page-admin.yummyday-forest .sidebar .logo small{display:none}body.page-admin.yummyday-forest .sidebar .yd-nav-home{display:none!important}body.page-admin.yummyday-forest .sidebar .navbtn{flex:none;white-space:nowrap;font-size:12px!important;padding:8px 10px!important;min-height:37px}body.page-admin.yummyday-forest .top{min-height:58px!important;padding:10px!important}body.page-admin.yummyday-forest .content{padding:16px 10px!important}body.page-admin .yd-v17-action-buttons{flex-wrap:wrap}body.page-admin .yd-v17-cms-view .head h1{font-size:21px!important}}
+/* Canh hang bo loc banner tren desktop */
+body.page-admin .yd-v17-filter{white-space:nowrap}
+body.page-admin .yd-v17-filter select{max-width:290px}

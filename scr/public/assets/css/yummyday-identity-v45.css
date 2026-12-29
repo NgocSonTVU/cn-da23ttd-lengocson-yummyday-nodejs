@@ -1,0 +1,77 @@
+/* YummyDay V45 — 2-line account identity, consistent on every public page. */
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable {
+  --yd-bar-account: clamp(225px, 18vw, 272px);
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger {
+  height: 54px!important;
+  min-height: 54px!important;
+  gap: 9px!important;
+  padding: 6px 10px 6px 6px!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-avatar {
+  width: 36px!important;
+  min-width: 36px!important;
+  height: 36px!important;
+  flex-basis: 36px!important;
+  font-size: 15px!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-text {
+  display: flex!important;
+  flex: 1 1 auto!important;
+  flex-direction: column!important;
+  min-width: 0!important;
+  align-items: flex-start!important;
+  justify-content: center!important;
+  gap: 2px!important;
+  text-align: left!important;
+  white-space: normal!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-text > .yd-account-name {
+  display: block!important;
+  flex: 0 1 auto!important;
+  width: 100%!important;
+  max-width: none!important;
+  min-width: 0!important;
+  overflow: visible!important;
+  text-overflow: clip!important;
+  white-space: normal!important;
+  overflow-wrap: anywhere!important;
+  word-break: normal!important;
+  line-height: 1.24!important;
+  font-size: 13.1px!important;
+  font-weight: 800!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-role {
+  display: block!important;
+  width: 100%!important;
+  color: #64816a!important;
+  font-size: 11px!important;
+  font-weight: 600!important;
+  line-height: 1.15!important;
+  letter-spacing: 0!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger:has(.yd-account-name) {
+  height: auto!important;
+  min-height: 54px!important;
+}
+/* Prevent the longer name from squeezing menu links on mid-size laptops. */
+@media (max-width: 1550px) and (min-width: 1251px) {
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable {
+    --yd-bar-logo: 145px;
+    --yd-bar-search: 140px;
+    --yd-bar-favorite: 122px;
+    --yd-bar-account: 222px;
+    --yd-bar-gap: 8px;
+    --yd-link-size: 12.3px;
+    --yd-link-padding: 9px 7px;
+    --yd-link-gap: 1px;
+  }
+}
+@media (max-width: 1250px) {
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable { --yd-bar-account: 260px; }
+}
+@media (max-width: 480px) {
+  html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger {
+    min-height: 54px!important;
+  }
+}

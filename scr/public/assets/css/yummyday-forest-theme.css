@@ -1,0 +1,347 @@
+/* ===========================================================
+   YUMMYDAY · FOREST GREEN THEME
+   Trích màu chính từ ảnh người dùng cung cấp:
+   #1C5D35 · #1C5431 · #1A442E · #1D392B · #1F2E29
+   Nền sáng phối bổ sung: #F5F8F3 · #E8F1E8 · #DCE8DC
+   Đây chỉ là CSS, không thay API, form hoặc dữ liệu.
+   =========================================================== */
+:root {
+  --forest-500: #1C5D35;
+  --forest-600: #1C5431;
+  --forest-700: #1A442E;
+  --forest-800: #1D392B;
+  --forest-900: #1F2E29;
+  --forest-soft: #E8F1E8;
+  --forest-line: #DCE8DC;
+  --forest-bg: #F5F8F3;
+  --forest-muted: #607568;
+  --primary-yellow: #1C5D35;
+  --dark-brown: #1F2E29;
+  --light-cream: #F5F8F3;
+  --text-dark: #1F2E29;
+  --gold: #1C5D35;
+  --brown: #1F2E29;
+  --bg: #F5F8F3;
+  --line: #DCE8DC;
+  --muted: #607568;
+  --bs-warning: #1C5D35;
+  --bs-warning-rgb: 28,93,53;
+  --bs-primary: #1C5D35;
+  --bs-primary-rgb: 28,93,53;
+  --bs-body-color: #1F2E29;
+}
+html { scroll-behavior: smooth; }
+body.yummyday-forest { background-color: var(--forest-bg); color: var(--forest-900); }
+body.yummyday-forest :is(button,a,input,select,textarea):focus-visible {
+  outline: 3px solid #5F9371;
+  outline-offset: 2px;
+}
+body.yummyday-forest input[type="checkbox"],
+body.yummyday-forest input[type="radio"] { accent-color: var(--forest-500); }
+body.yummyday-forest a { text-underline-offset: 3px; }
+body.yummyday-forest :is(.form-control,.form-select,.input) {
+  border-color: #CCDCCF;
+}
+body.yummyday-forest :is(.form-control,.form-select,.input):focus {
+  border-color: var(--forest-500);
+  box-shadow: 0 0 0 0.2rem rgba(28,93,53,.14);
+  outline: none;
+}
+body.yummyday-forest .btn-warning,
+body.yummyday-forest .btn-primary-custom,
+body.yummyday-forest .btn-brand,
+body.yummyday-forest .btn-suggest {
+  background-color: var(--forest-500) !important;
+  border-color: var(--forest-500) !important;
+  color: #fff !important;
+}
+body.yummyday-forest :is(.btn-warning,.btn-primary-custom,.btn-brand,.btn-suggest):hover {
+  background-color: var(--forest-700) !important;
+  border-color: var(--forest-700) !important;
+  color: #fff !important;
+}
+body.yummyday-forest .text-warning,
+body.yummyday-forest .text-primary { color: var(--forest-500) !important; }
+body.yummyday-forest .border-warning { border-color: var(--forest-500) !important; }
+body.yummyday-forest .bg-warning { background-color: var(--forest-soft) !important; color: var(--forest-900) !important; }
+
+/* TRANG CHỦ - navbar, hero, nguyên liệu, kết quả */
+body.page-home .navbar {
+  background-color: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--forest-line);
+  box-shadow: 0 4px 20px rgba(27,68,46,.055);
+}
+body.page-home .navbar-brand { color: var(--forest-500) !important; }
+body.page-home .navbar .nav-link { color: var(--forest-900); }
+body.page-home .navbar .nav-link:hover,
+body.page-home .navbar .nav-link.show { color: var(--forest-500) !important; }
+body.page-home .btn-register { background: var(--forest-700); color: white; }
+body.page-home .btn-register:hover { background: var(--forest-500); color: white; }
+body.page-home .hero-section {
+  background: linear-gradient(122deg, #1C5D35 0%, #1A442E 55%, #1F2E29 100%);
+  color: white;
+  padding: 66px 0 74px;
+}
+body.page-home .hero-section h1,
+body.page-home .hero-section p { color: #fff; }
+body.page-home .heroSwiper .swiper-slide-active img {
+  box-shadow: 0 22px 42px rgba(7,26,16,.28);
+}
+body.page-home .heroSwiper :is(.swiper-button-prev,.swiper-button-next) {
+  background: rgba(15,41,29,.72);
+  border: 1px solid rgba(255,255,255,.28);
+  color: white !important;
+}
+body.page-home .section-title { color: var(--forest-900); }
+body.page-home .section-title::before { background: #BFDAC5; opacity: .65; }
+/* =========================================
+   YUMMYDAY - ADMIN FOREST GREEN THEME
+   Đồng bộ toàn bộ giao diện Admin
+   ========================================= */
+
+/* 1. Bảng màu chính */
+body.page-admin {
+    --gold: #1C5D35;
+    --brown: #1A442E;
+    --bg: #F4F8F3;
+    --line: #D9E5D9;
+    --muted: #687F70;
+
+    background: #F4F8F3;
+    color: #24382C;
+}
+
+/* 2. Thanh menu bên trái */
+body.page-admin .sidebar {
+    background: #1A442E !important;
+    border-right: 1px solid #2D5840;
+}
+
+/* Logo YummyDay */
+body.page-admin .logo {
+    color: #FFFFFF !important;
+}
+
+body.page-admin .logo span {
+    color: #A8D5A6 !important;
+}
+
+/* Các mục menu */
+body.page-admin .navbtn {
+    background: transparent;
+    color: #E0EDE3 !important;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+/* Khi di chuột */
+body.page-admin .navbtn:hover {
+    background: #2B6244 !important;
+    color: #FFFFFF !important;
+}
+
+/* Mục đang được chọn */
+body.page-admin .navbtn.active {
+    background: #DDEBDD !important;
+    color: #164A2C !important;
+    font-weight: 700;
+    border-left: 4px solid #8FBC8F;
+}
+
+/* Phần cuối thanh menu */
+body.page-admin .navfooter {
+    border-top: 1px solid #416C50;
+}
+
+body.page-admin .navfooter .btn {
+    background: #28533A;
+    border-color: #477456;
+    color: #FFFFFF !important;
+}
+
+body.page-admin .navfooter .btn:hover {
+    background: #34734A;
+}
+
+/* 3. Thanh header phía trên */
+body.page-admin .top {
+    background: #1F392B !important;
+    border-bottom: 1px solid #315841;
+    color: #FFFFFF !important;
+}
+
+body.page-admin .top strong,
+body.page-admin .top b,
+body.page-admin .top #heading,
+body.page-admin .top #adminName {
+    color: #FFFFFF !important;
+}
+
+body.page-admin .top small {
+    color: #C5DCC9 !important;
+}
+
+/* 4. Khu vực nội dung chính */
+body.page-admin main,
+body.page-admin .content {
+    background: #F4F8F3;
+}
+
+body.page-admin .head h1 {
+    color: #1A442E !important;
+}
+
+body.page-admin .head p {
+    color: #657B6C;
+}
+
+/* 5. Thẻ thống kê */
+body.page-admin .stat,
+body.page-admin .card {
+    background: #FFFFFF;
+    border: 1px solid #DCE7DD;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(20, 65, 38, 0.06);
+}
+
+body.page-admin .stat {
+    border-top: 4px solid #2B7550;
+}
+
+body.page-admin .stat strong {
+    color: #1C5D35 !important;
+}
+
+body.page-admin .stat small {
+    color: #607767;
+}
+
+body.page-admin .card h2 {
+    color: #1A442E !important;
+}
+
+/* 6. Nút bấm */
+body.page-admin .btn.primary,
+body.page-admin button.btn.primary {
+    background: #1C5D35 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #1C5D35 !important;
+    border-radius: 10px;
+    transition: 0.25s;
+}
+
+body.page-admin .btn.primary:hover {
+    background: #143E28 !important;
+    border-color: #143E28 !important;
+    color: #FFFFFF !important;
+}
+
+body.page-admin .btn:not(.primary):not(.danger) {
+    border-color: #D7E4D9;
+}
+
+body.page-admin .content .btn:not(.primary):not(.danger):hover {
+    background: #E6F0E7;
+    color: #1C5D35;
+}
+
+/* 7. Bảng dữ liệu */
+body.page-admin table th {
+    background: #E8F1E8 !important;
+    color: #1A442E !important;
+    font-weight: 700;
+}
+
+body.page-admin table td {
+    border-bottom: 1px solid #E2EAE2;
+}
+
+body.page-admin table tbody tr:hover {
+    background: #F5FAF5;
+}
+
+/* 8. Form nhập dữ liệu */
+body.page-admin .input,
+body.page-admin input,
+body.page-admin select,
+body.page-admin textarea {
+    accent-color: #1C5D35;
+}
+
+body.page-admin .input:focus {
+    border-color: #2C7950;
+    outline: 2px solid #A8D5A6;
+    outline-offset: 1px;
+}
+
+/* 9. Cửa sổ thêm, sửa món ăn */
+body.page-admin dialog {
+    border: 1px solid #C9DCCB;
+    border-radius: 18px;
+}
+
+body.page-admin .modal-head {
+    background: #E7F1E7 !important;
+    border-bottom: 1px solid #C9DECD;
+}
+
+body.page-admin .modal-head h2 {
+    color: #1A442E !important;
+}
+
+body.page-admin .modal-foot {
+    background: #F7FAF7;
+    border-top: 1px solid #DCE7DD;
+}
+
+/* 10. Thẻ chọn nguyên liệu */
+body.page-admin .ing-choice {
+    border: 1px solid #D9E5D9;
+    background: #FFFFFF;
+}
+
+body.page-admin .ing-choice:has(input:checked) {
+    background: #E6F3E8 !important;
+    border: 2px solid #1C5D35 !important;
+}
+
+body.page-admin .ing-grid {
+    border-color: #D6E5D7;
+}
+
+/* 11. Nhãn và trạng thái */
+body.page-admin .pill {
+    background: #E5EFE6;
+    color: #1A442E;
+}
+
+body.page-admin .pill.admin {
+    background: #CFE5D2;
+    color: #185332;
+}
+
+body.page-admin .pill.off {
+    background: #FBE6E6;
+    color: #A23434;
+}
+
+/* 12. Thanh cuộn */
+body.page-admin ::-webkit-scrollbar {
+    width: 9px;
+}
+
+body.page-admin ::-webkit-scrollbar-thumb {
+    background: #A6C5AC;
+    border-radius: 12px;
+}
+
+body.page-admin ::-webkit-scrollbar-track {
+    background: #EDF3ED;
+}
+
+/* 13. Màu khi bôi đen chữ */
+body.page-admin ::selection {
+    background: #B7DCC0;
+    color: #173E29;
+}

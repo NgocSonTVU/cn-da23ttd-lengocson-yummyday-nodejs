@@ -1,0 +1,262 @@
+/* YummyDay v29: the same home-style navigation geometry on every public page. */
+html.yd-nav-stable-page{overflow-y:scroll;scrollbar-gutter:stable}
+html.yd-nav-stable-page:has(body.modal-open){overflow-y:hidden}
+html.yd-nav-stable-page body.modal-open{padding-right:0!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable{
+ --yd-bar-logo:176px;--yd-bar-search:clamp(175px,14vw,232px);
+ --yd-bar-favorite:132px;--yd-bar-account:140px;--yd-bar-gap:clamp(8px,1vw,18px);
+ --yd-link-size:13.6px;--yd-link-padding:10px 11px;--yd-link-gap:5px;
+ position:sticky!important;top:0!important;z-index:120!important;
+ width:100%!important;min-height:76px!important;margin:0!important;padding:8px 0!important;
+ border:0!important;background:#f6faf5!important;color:#16492e!important;
+ box-shadow:0 2px 12px rgba(20,65,35,.06)!important;
+ font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;line-height:1.3!important;
+ transform:none!important;transition:none!important;animation:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable,html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable *{box-sizing:border-box!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(a,button,input,summary){
+ font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif!important;
+ -webkit-tap-highlight-color:transparent;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable > :is(.container,.yd-shared-inner){
+ display:grid!important;grid-template-columns:var(--yd-bar-logo) minmax(0,1fr) auto!important;
+ align-items:center!important;column-gap:var(--yd-bar-gap)!important;row-gap:0!important;
+ width:calc(100% - 44px)!important;max-width:1560px!important;min-height:60px!important;
+ margin:0 auto!important;padding:0!important;border:0!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-brand,.yd-shared-brand){
+ grid-column:1!important;grid-row:1!important;display:flex!important;align-items:center!important;
+ width:var(--yd-bar-logo)!important;min-width:0!important;max-width:var(--yd-bar-logo)!important;
+ flex:0 0 var(--yd-bar-logo)!important;min-height:52px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;text-decoration:none!important;transform:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-brand,.yd-shared-brand) .yd-nav-logo{
+ display:block!important;width:var(--yd-bar-logo)!important;max-width:100%!important;
+ height:auto!important;max-height:46px!important;object-fit:contain!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#navbarNav,#ydSharedLinks){
+ grid-column:2!important;grid-row:1!important;justify-self:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;flex-wrap:nowrap!important;flex-direction:row!important;
+ width:max-content!important;min-width:0!important;max-width:none!important;
+ margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+ column-gap:var(--yd-link-gap)!important;row-gap:0!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .navbar-nav{
+ display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:var(--yd-link-gap)!important;width:max-content!important;margin:0!important;padding:0!important;list-style:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-item,.yd-shared-methods){
+ position:relative;flex:0 0 auto!important;margin:0!important;padding:0!important;border:0!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-link,.yd-shared-link){
+ --yd-item-bg:transparent;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;gap:8px!important;min-height:38px!important;height:38px!important;width:auto!important;
+ min-width:max-content!important;margin:0!important;padding:var(--yd-link-padding)!important;border:0!important;
+ border-radius:999px!important;background:var(--yd-item-bg)!important;color:#16492e!important;-webkit-text-fill-color:currentColor!important;
+ font-size:var(--yd-link-size)!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.12px!important;
+ white-space:nowrap!important;text-decoration:none!important;word-break:normal!important;
+ transform:none!important;transition:none!important;animation:none!important;box-shadow:none!important;cursor:pointer;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-link,.yd-shared-link):is(.current,.yd-nav-active,[aria-current="page"],.show),
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-shared-methods[open] > .yd-shared-link{--yd-item-bg:#e7f0dc}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-link,.yd-shared-link):hover{
+ background:var(--yd-item-bg)!important;color:#16492e!important;transform:none!important;box-shadow:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-link,.yd-shared-link):is(:active,.yd-nav-pressed){
+ background:#dcebcf!important;box-shadow:inset 0 0 0 1px #bed5af!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(a,button,summary):focus-visible{outline:2px solid #267845!important;outline-offset:3px!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable summary{list-style:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable summary::-webkit-details-marker{display:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable summary::marker{content:''!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .dropdown-toggle::after{display:none!important;content:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-icon{
+ display:inline-block!important;flex:0 0 17px!important;width:17px!important;height:17px!important;
+ margin:0!important;vertical-align:middle;pointer-events:none;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-icon--chevron{flex-basis:10px!important;width:10px!important;height:10px!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-icon--search{flex-basis:19px!important;width:19px!important;height:19px!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-icon--heart{flex-basis:18px!important;width:18px!important;height:18px!important;color:#e33153!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-label{
+ display:inline!important;width:auto!important;min-width:0!important;margin:0!important;
+ font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;text-align:inherit!important;
+}
+/* Identical reserved slots keep the menu still while account/favorite data loads. */
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth){
+ grid-column:3!important;grid-row:1!important;display:grid!important;
+ grid-template-columns:var(--yd-bar-search) var(--yd-bar-favorite) var(--yd-bar-account)!important;
+ align-items:center!important;justify-content:end!important;gap:8px!important;
+ width:auto!important;min-width:0!important;margin:0!important;padding:0!important;flex:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) #ydSharedAccount{display:contents!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) > *{margin:0!important;min-width:0!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm){
+ grid-column:1!important;grid-row:1!important;display:flex!important;align-items:stretch!important;
+ flex:none!important;width:var(--yd-bar-search)!important;min-width:0!important;max-width:none!important;
+ height:40px!important;min-height:40px!important;margin:0!important;padding:0!important;
+ border:1px solid #d5dfcb!important;border-radius:999px!important;background:#fffefa!important;
+ box-shadow:none!important;overflow:hidden!important;transform:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm) input{
+ display:block!important;flex:1 1 auto!important;width:0!important;min-width:0!important;height:100%!important;
+ margin:0!important;padding:8px 0 8px 13px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#19482e!important;font-size:14px!important;font-weight:400!important;
+ line-height:1.3!important;box-shadow:none!important;outline:none!important;appearance:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm) input::placeholder{color:#6b706c!important;opacity:1!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm) button{
+ display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;
+ width:40px!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;
+ border-radius:0!important;background:transparent!important;color:#19482e!important;
+ box-shadow:none!important;transform:none!important;transition:none!important;cursor:pointer;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm) button:is(:active,.yd-nav-pressed){background:#e7f0dc!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm):focus-within{outline:2px solid #80a686!important;outline-offset:2px!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-header-favorite{
+ grid-column:2!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 var(--yd-bar-favorite)!important;width:var(--yd-bar-favorite)!important;min-width:var(--yd-bar-favorite)!important;
+ height:42px!important;min-height:42px!important;gap:6px!important;margin:0!important;padding:8px 10px!important;
+ border:1px solid #c6ddc6!important;border-radius:999px!important;background:#f6fbf1!important;color:#195634!important;
+ font-size:13px!important;font-weight:750!important;line-height:1.3!important;text-decoration:none!important;
+ white-space:nowrap!important;box-shadow:none!important;transform:none!important;transition:none!important;cursor:pointer;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-header-favorite:hover{background:#f6fbf1!important;box-shadow:none!important;transform:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-header-favorite:is(:active,.yd-nav-pressed){background:#e1efd9!important;box-shadow:inset 0 0 0 1px #b8d3ae!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-fav-count,
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-fav-count[hidden]{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 20px!important;width:20px!important;min-width:20px!important;height:20px!important;padding:0!important;margin:0!important;
+ border-radius:999px!important;background:#d53248!important;color:#fff!important;
+ font-size:11px!important;font-weight:800!important;line-height:1!important;font-variant-numeric:tabular-nums;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-fav-count[hidden]{visibility:hidden!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu{grid-column:3!important;grid-row:1!important;position:relative!important;width:var(--yd-bar-account)!important;min-width:0!important;margin:0!important;z-index:150}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+ width:100%!important;height:42px!important;min-height:42px!important;margin:0!important;padding:5px 9px 5px 5px!important;
+ border:1px solid #c6ddc8!important;border-radius:999px!important;background:#eaf3e5!important;color:#174d30!important;
+ font-size:13px!important;font-weight:750!important;line-height:1.3!important;white-space:nowrap!important;
+ box-shadow:none!important;transform:none!important;transition:none!important;cursor:pointer;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger:hover{background:#eaf3e5!important;transform:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu[open] > .yd-account-trigger,
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-trigger:is(:active,.yd-nav-pressed){background:#deecd7!important;box-shadow:inset 0 0 0 1px #b7d0ac!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-avatar{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 29px!important;width:29px!important;min-width:29px!important;height:29px!important;
+ border-radius:50%!important;background:#206e3d!important;color:#fff!important;font-size:13px!important;font-weight:800!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-name{flex:1 1 auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel{
+ --yd-panel-bg:#fff;--yd-panel-ink:#194a2e;--yd-panel-border:#c8d4c4;--yd-panel-radius:999px;
+ position:absolute!important;inset:auto 0 auto auto!important;top:calc(100% + 10px)!important;
+ display:flex;flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+ width:252px!important;max-width:calc(100vw - 28px)!important;margin:0!important;padding:8px!important;
+ border:1px solid #dbe8d6!important;border-radius:15px!important;background:#fff!important;
+ color:#194a2e!important;box-shadow:0 18px 38px #16412b30!important;z-index:200!important;
+ transform:none!important;transition:none!important;animation:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu:not([open]) > .yd-account-panel{display:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu[open] > .yd-account-panel{display:flex!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel > :is(#openProfile,#logoutUser,a,button){
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;
+ width:100%!important;min-width:0!important;max-width:none!important;min-height:38px!important;
+ margin:0!important;padding:9px 12px!important;border:1px solid var(--yd-panel-border)!important;border-radius:var(--yd-panel-radius)!important;
+ background:var(--yd-panel-bg)!important;color:var(--yd-panel-ink)!important;
+ font-family:inherit!important;font-size:13px!important;font-weight:650!important;line-height:1.3!important;
+ white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;text-align:left!important;text-decoration:none!important;
+ box-shadow:none!important;transform:none!important;transition:none!important;cursor:pointer;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel > :is(#openProfile,#logoutUser,a,button):hover{
+ background:var(--yd-panel-bg)!important;color:var(--yd-panel-ink)!important;border-color:var(--yd-panel-border)!important;transform:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel > :is(#openProfile,#logoutUser,a,button):is(:active,.yd-nav-pressed){box-shadow:inset 0 0 0 2px currentColor!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel > :is(.yd-account-admin,a[href="admin.html"]){--yd-panel-bg:#257d3a;--yd-panel-border:#257d3a;--yd-panel-ink:#fff;--yd-panel-radius:14px}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel > :is(.yd-menu-logout,#logoutUser){--yd-panel-bg:#fff;--yd-panel-border:#eacac6;--yd-panel-ink:#cc3d3d}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-panel .yd-nav-label{flex:1 1 auto!important;width:auto!important;font-size:inherit!important;text-align:left!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register){
+ grid-column:2 / 4!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ height:42px!important;width:100%!important;margin:0!important;padding:9px 14px!important;
+ border:1px solid #c6ddc8!important;border-radius:999px!important;background:#eaf3e5!important;color:#174d30!important;
+ font-size:13px!important;font-weight:750!important;line-height:1.3!important;text-decoration:none!important;transform:none!important;transition:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register):hover{background:#eaf3e5!important;color:#174d30!important;transform:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register):is(:active,.yd-nav-pressed){background:#deecd7!important}
+/* Click opens menus. Their absolute positioning never changes the header row. */
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.dropdown-menu,.yd-shared-methods-panel){
+ position:absolute!important;inset:auto auto auto 0!important;top:calc(100% + 12px)!important;
+ width:220px!important;min-width:220px!important;max-height:min(65vh,480px)!important;overflow-y:auto!important;
+ margin:0!important;padding:8px!important;border:1px solid #dbe8d6!important;border-radius:15px!important;
+ background:#fff!important;box-shadow:0 18px 38px #16412b30!important;
+ transform:none!important;transition:none!important;animation:none!important;z-index:200!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .dropdown-menu:not(.show),
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-shared-methods:not([open]) > .yd-shared-methods-panel{display:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .dropdown-menu.show,
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-shared-methods[open] > .yd-shared-methods-panel{display:block!important;opacity:1!important;visibility:visible!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.dropdown-item,.yd-shared-methods-panel > a){
+ display:flex!important;align-items:center!important;width:100%!important;min-height:38px!important;
+ margin:0!important;padding:9px 12px!important;border:0!important;border-radius:9px!important;
+ background:transparent!important;color:#194a2e!important;font-size:13px!important;font-weight:650!important;
+ line-height:1.3!important;text-decoration:none!important;transform:none!important;transition:none!important;
+}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.dropdown-item,.yd-shared-methods-panel > a):hover{background:transparent!important;color:#194a2e!important;transform:none!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.dropdown-item,.yd-shared-methods-panel > a):is(:active,.yd-nav-pressed){background:#e7f0dc!important}
+html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-toggler,.yd-shared-menu-button){display:none!important}
+/* Spread six desktop links across the full middle track, including equal end gaps. */
+@media (min-width:1251px){
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable > :is(.container,.yd-shared-inner){column-gap:0!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#navbarNav,#ydSharedLinks){
+  justify-self:stretch!important;width:100%!important;column-gap:0!important;
+ }
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#ydSharedLinks,.navbar-nav){
+  justify-content:space-evenly!important;gap:0!important;width:100%!important;
+ }
+}
+@media (max-width:1500px) and (min-width:1251px){
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable{--yd-link-size:12.5px;--yd-link-padding:9px 7px;--yd-link-gap:2px}
+}
+@media (max-width:1420px) and (min-width:1251px){
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable{--yd-bar-logo:156px;--yd-bar-search:150px;--yd-bar-favorite:124px;--yd-bar-account:136px;--yd-bar-gap:8px}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-header-favorite{font-size:12.5px!important;padding-inline:7px!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu > .yd-account-trigger{font-size:12.5px!important;gap:6px!important;padding-right:8px!important}
+}
+@media (max-width:1250px){
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable{--yd-bar-logo:166px;--yd-link-size:14px;--yd-link-padding:11px 12px;padding:10px 0!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable > :is(.container,.yd-shared-inner){
+  grid-template-columns:minmax(0,1fr) auto!important;row-gap:10px!important;column-gap:10px!important;
+  width:calc(100% - 28px)!important;min-height:44px!important;
+ }
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-brand,.yd-shared-brand){min-height:44px!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-toggler,.yd-shared-menu-button){
+  grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:40px!important;margin:0!important;padding:8px!important;
+  border:1px solid #bfd1b9!important;border-radius:10px!important;background:#ecf3e6!important;color:#194a2e!important;
+  box-shadow:none!important;transform:none!important;transition:none!important;
+ }
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.navbar-toggler,.yd-shared-menu-button):is(:active,.yd-nav-pressed){background:#dcebcf!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .yd-nav-icon--menu{width:22px!important;height:22px!important;flex-basis:22px!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth){
+  grid-column:1 / -1!important;grid-row:2!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  width:100%!important;max-width:none!important;gap:8px!important;
+ }
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(#headerSearchForm,#ydSharedSearchForm){grid-column:1 / -1!important;grid-row:1!important;width:100%!important;max-width:none!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-header-favorite{grid-column:1!important;grid-row:2!important;width:100%!important;min-width:0!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) .yd-account-menu{grid-column:2!important;grid-row:2!important;width:100%!important;max-width:none!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#auth-section,.yd-shared-auth) :is(.yd-shared-login,#auth-section > .btn-register){grid-column:1 / -1!important;grid-row:2!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#navbarNav,#ydSharedLinks){
+  grid-column:1 / -1!important;grid-row:3!important;display:none!important;justify-self:stretch!important;
+  width:100%!important;min-width:0!important;height:auto!important;max-height:60vh!important;overflow-y:auto!important;
+  margin:0!important;padding:8px!important;border:1px solid #dbe8d6!important;border-radius:14px!important;background:#fffdf7!important;
+ }
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(#navbarNav.show,#navbarNav.collapsing,#ydSharedLinks.open){display:block!important;transition:none!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable .navbar-nav{display:flex!important;align-items:stretch!important;flex-direction:column!important;width:100%!important;gap:3px!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-item,.yd-shared-methods){display:block!important;width:100%!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.nav-link,.yd-shared-link){display:flex!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;height:42px!important}
+ html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable :is(.dropdown-menu,.yd-shared-methods-panel){
+  position:static!important;inset:auto!important;width:100%!important;min-width:0!important;max-height:250px!important;
+  margin:4px 0!important;box-shadow:none!important;
+ }
+}
+@media (prefers-reduced-motion:reduce){html body :is(#ydHomeHeader,#ydSharedHeader).yd-nav-stable *{transition:none!important;animation:none!important}}
